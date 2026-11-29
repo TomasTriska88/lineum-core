@@ -641,3 +641,13 @@ console.log(JSON.stringify({runtime:"ECMAScript V8 binary64",N,c,A,k,w,bLeft:b(c
 ```
 
 Only output adapters differ from the executed isolated evaluator. All numerical expressions and assertions are identical.
+
+## 21. Owner hypothesis: sequential constituent rearrangement (v0.8.2)
+
+**Status:** hypothesis intake / continuity recovery, 2026-11-29. No new experiment, mechanism selection, or law change.
+
+The project owner recalls an early Lineum idea: constituents of an extended object may respond locally toward regions containing more constituents, moving successively rather than translating the entire body as a rigid unit. The object can stretch and progressively rearrange. The original historical date and formulation have not yet been independently recovered; this entry preserves the newly restated hypothesis, not proof of its historical priority or validity.
+
+Keep three alternatives distinct: actual transport of identifiable constituents; local destruction/reformation of constituent patterns with retained object-level identity; and apparent motion of an observer-weighted field with no constituent transport. Section 20 already demonstrates the third confound for a selected amplitude centroid, not the first or second. Its phase inversion is not a comparison of established identical physical bodies. An observed stretch or shift alone cannot distinguish the alternatives. Local density, particle identity, object identity, and attraction are not yet operationally established by that fixture. Attraction of an isolated constituent and response to a distant aggregate remain unresolved. No physical gravity or dark-matter validation is claimed.
+
+**Continuity:** preserve the existing split of ownership in Sections 19–20. Observer-confound work may independently quantify source/sink versus intercell transfer under the existing controls; stable object/constituent tracking and attraction belong to the separate envelope/wake/attraction programme and remain subject to its P2 recovery gate. The newly stated idea is an open variant, not authorization to insert a density-attraction term or bypass the recovery gate. Next permitted step is recovery and review of the owning prior-art evidence, then a frozen discriminating protocol before execution. No new code, full-suite run, or CI claim in this documentation-only checkpoint.
