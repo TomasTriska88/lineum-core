@@ -908,3 +908,42 @@ print("RESULT",json.dumps(dict(rows=rows,verdict="PASS")),flush=True)
 ```
 
 Reproduce with one-thread environment variables and `python -I -B probe.py replay.py`; exact historical source is the companion specified above. The callback is read-only and carries the original source through all 1000 historical steps. Record actual outputs including any failure before selecting another scientific step.
+
+## 27. Consecutive historical phase-defect continuity readout: executed receipt (v0.11.1)
+
+**Status:** PASS of the frozen observer-only protocol, 2026-11-29. Run `historical-spacetime-winding-20261129-seed23`; protocol commit `c902b8fe1decafd7d7a1b61741fc15ce71da9107`. Local isolated Linux CPython 3.13.5, NumPy 2.3.5, SciPy 1.17.0; command `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -I -B probe.py replay.py`; exit 0. Exact copied original runner SHA-256 a6cc5a8a1e83444c8256ccd5bd6dae6071717f25624ff33ebc3e3d0ac89730da; probe SHA-256 72e42f6d730e7a44fd5609bb04fb279873fea2c6cc5ae2c7388cc006a8631b16. Temporary isolated scratch, no dependencies installed, no repository checkout, no host/live Grid operation. The original source hash and all four original array hashes passed: steps 746fe3acf26d52e4ff309aaa2b8daf9e2294cd8754396a7b817733963df192fc, old 91cd3da41c8eb75c7e8305a67da0d152abb3a958300aabc0e1e1feecf307b878, new 7ccb5c0febfc8c67e5d37f8468a8c5dde680bd518d41d8c1423cb45abcfeb38f, maxima 0bc4758a0c0ed0eec64a59ac9061418208d0b1325cf19e1e395a739cb4714db8. Thus the read-only callback did not change those retained historical observables.
+
+**Known-answer controls:** six of six passed. Columns and exact values:
+```csv
+lane,sign,interior_lateral,positive0,negative0,positive1,negative1,idle,vertical,turn,side,complex,max_integer_error,min_branch_margin,min_amplitude
+fixed,1,0,2,2,2,2,285,4,0,0,0,2.8271597168564594e-16,0.12532398649154652,0.1000000001237819
+moving,1,2,2,2,2,2,283,2,4,0,0,2.8271597168564594e-16,0.12532398649154652,0.1000000001237819
+null,1,0,0,0,0,0,289,0,0,0,0,0.0,3.141592653589793,0.10000000012378191
+fixed,-1,0,2,2,2,2,285,4,0,0,0,2.220446049250313e-16,0.12532398649154652,0.1000000001237819
+moving,-1,2,2,2,2,2,283,2,4,0,0,2.220446049250313e-16,0.12532398649154652,0.1000000001237819
+null,-1,0,0,0,0,0,289,0,0,0,0,0.0,3.141592653589793,0.10000000012378191
+```
+Periodic seam contributions are retained in full counts but excluded from the synthetic interior location assertion, as frozen. The intended signed interior winding and its prescribed zero/one-cell displacement were recovered.
+
+**Complete historical rows:** all 15 consecutive intervals passed independent principal-angle vs normalized-complex-link winding equality, finite nonzero sample amplitudes, branch-margin and integer-residual gates, and exact oriented face closure in all 245760 cubes. No exclusions or threshold changes.
+```csv
+start,end,positive0,negative0,positive1,negative1,idle,vertical,turn,side,complex,max_integer_error,min_branch_margin,min_amplitude
+1,2,2294,2294,1967,1967,11319,3519,1463,72,11,3.5339496460705744e-16,0.0001264795744781999,0.00016947651436288104
+2,3,1967,1967,1691,1691,12145,3119,1073,44,3,3.5339496460705744e-16,0.0001264795744781999,0.0002633259213296562
+3,4,1691,1691,1483,1483,12775,2757,820,25,7,3.5339496460705744e-16,0.00023704156436377133,0.0003833012877983232
+4,5,1483,1483,1310,1310,13198,2424,733,26,3,3.5339496460705744e-16,1.1423395235965472e-05,0.0003833012877983232
+5,6,1310,1310,1176,1176,13578,2188,590,25,3,3.3306690738754696e-16,1.1423395235965472e-05,0.0003510721120480789
+6,7,1176,1176,1031,1031,13867,1915,584,18,0,3.5339496460705744e-16,3.3490833627247696e-05,0.00027193291292730896
+7,8,1031,1031,941,941,14177,1749,444,13,1,3.5339496460705744e-16,2.0966632123364803e-05,0.00022841010915296747
+8,9,941,941,839,839,14366,1554,452,12,0,3.3306690738754696e-16,2.0966632123364803e-05,0.00022841010915296747
+9,10,839,839,768,768,14596,1433,344,9,2,3.3306690738754696e-16,0.00016528875067756132,0.0004197366300328062
+10,11,768,768,703,703,14728,1299,338,16,3,3.3306690738754696e-16,0.0010914698097668207,0.0005670948866849657
+11,12,703,703,644,644,14895,1212,268,8,1,3.5339496460705744e-16,2.9691457448244307e-05,0.00035330029523973107
+12,13,644,644,580,580,15002,1079,288,14,1,3.5339496460705744e-16,2.9691457448244307e-05,0.00035330029523973107
+13,14,580,580,537,537,15146,1009,216,13,0,3.3306690738754696e-16,0.00024935513175705637,0.0010679110286027898
+14,15,537,537,506,506,15219,929,228,8,0,3.5339496460705744e-16,0.0005830559711448302,0.0008783475973567178
+15,16,506,506,481,481,15309,905,164,6,0,3.5339496460705744e-16,0.0005830559711448302,0.0008783475973567178
+```
+Total cube classes in that order: 210320, 27091, 8005, 309, 35. These are counts of space-time sampling cubes, **not counts of distinct particles or tracked identities**. All 15 intervals contain lateral connections; complex cells are retained without arbitrary path assignment. Maximum integer residual 3.5339496460705744e-16; minimum branch margin 1.1423395235965472e-05 rad, above frozen 1e-10; smallest sampled amplitude 0.00016947651436288104, nonzero. Positive and negative winding counts both decline from 2294 to 481 between steps 1 and 16. Total absolute winding count falls from 4588 to 962 (3626 fewer), not evidence of a stable object population.
+
+**Independent check and interpretation:** each oriented principal link appears on two faces of its enclosing cube with opposite signs, so the real face sums telescope before rounding. Exact integer face closure verifies arithmetic consistency of the sampled links rather than dynamical conservation of matter. The second angle-link construction and known positions in the prescribed controls test implementation equivalence and detection correctness independently of the natural run. The two constructions share the same sampled fields and principal-branch convention. Lateral phase-defect connections are observed on an evolving historical trajectory, not solely on imposed toy snapshots. This advances the readout from Section 25 into a reproduced historical simulation; the initial random phase field and legacy update generated the changing patterns without prescribed defect positions. The observed disappearance/change of defects and ambiguous connections prevent identifying a stable particle, attributing a unique identity, or claiming net directed transport. Temporal aliasing/interpolation, resolution, source/dissipation and the historical runaway trajectory remain limitations. The reported counts do not measure actual spatial mass flow, conserved energy, or attraction. The P2 exact-runtime gate and its separate collective identity and attraction programme remain unresolved; the historical 2025 replay cannot substitute for them. No Core law, code, whitepaper, production state, dependencies, or full repository test/CI changed or run. ClickUp mode unsynchronized. Next: return to P2 recovery; retain this measured readout as a candidate diagnostic, not permission to infer motion of matter or run new object-level experiments before their gates.
