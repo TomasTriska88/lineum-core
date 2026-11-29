@@ -780,3 +780,34 @@ console.log(JSON.stringify({cases:rows.length,maxI,maxW,maxEven,rows,verdict:"PA
 ```
 
 **Next gate:** run exactly the frozen harness, retain the result and analytic oracle before advancing. Preserve all P2 prerequisites; no reinterpretation of a prescribed moving pattern as a spontaneously moving particle. ClickUp mode unsynchronized; no task priority decision or private material in this fixture.
+
+## 25. Amplitude-matched observer collision: executed receipt (v0.10.1)
+
+**Status:** PASS of frozen known-answer screen, 2026-11-29. Protocol commit `6d17f4d0bfcf949b45b0a1ca9a17af759d5fc489`, Section 24, run `amplitude-phase-position-collision-20261129`. Executed the frozen harness in isolated ECMAScript V8 binary64, replacing only the final console output adapter with text. 60/60 cases passed; all 15,360 elementary-square winding comparisons matched the geometric oracle (256 per case). No thresholds changed. Max squared-amplitude error 4.440892098500626e-16, max winding-to-integer error 4.417437057588218e-17, max phase-even intensity error 2.220446049250313e-16.
+
+**Machine-readable receipt:** grouped losslessly by frame and lane. The four centroid columns correspond in order to (sign=+1, rotation=0), (+1,1.0471975511965976), (-1,0), (-1,1.0471975511965976). Each non-null case returned exactly one defect at integer square coordinates (defect_x,defect_y) with winding and total equal to the sign. Null cases returned empty defects and total 0. No other defects. This reconstructs all sixty rows.
+
+```csv
+t,lane,c_pos_0,c_pos_rot,c_neg_0,c_neg_rot,defect_x,defect_y
+0,fixed,5.854872140346746,5.854872140346747,5.854872140346746,5.854872140346748,5,8
+0,moving,5.854872140346746,5.854872140346747,5.854872140346746,5.854872140346748,5,8
+0,null,5.854872140346747,5.854872140346747,5.854872140346747,5.854872140346747,,
+1,fixed,6.71203301668857,6.712033016688571,6.71203301668857,6.712033016688571,5,8
+1,moving,6.712033016688569,6.712033016688571,6.712033016688569,6.712033016688569,6,8
+1,null,6.71203301668857,6.712033016688569,6.71203301668857,6.712033016688569,,
+2,fixed,7.570597390878321,7.570597390878324,7.570597390878321,7.570597390878323,5,8
+2,moving,7.570597390878323,7.5705973908783255,7.570597390878323,7.570597390878321,7,8
+2,null,7.570597390878321,7.570597390878323,7.570597390878321,7.570597390878323,,
+3,fixed,8.429402609121668,8.429402609121668,8.429402609121668,8.429402609121668,5,8
+3,moving,8.429402609121668,8.429402609121672,8.429402609121668,8.429402609121668,8,8
+3,null,8.429402609121668,8.429402609121668,8.429402609121668,8.429402609121668,,
+4,fixed,9.287966983311419,9.287966983311419,9.287966983311419,9.287966983311419,5,8
+4,moving,9.287966983311417,9.287966983311419,9.287966983311417,9.287966983311419,9,8
+4,null,9.287966983311419,9.287966983311419,9.287966983311419,9.287966983311419,,
+```
+
+**Independent mathematical oracle:** multiplication by positive amplitude and uniform unit phase rotation cannot change the degree of the mapped loop about zero. The unnormalized affine vector (x-cx,y-cy) maps each unit square to an axis-aligned unit square translated by (-cx,-cy); the only square containing the origin has lower corner (floor(cx),floor(cy)). The other loops exclude zero. The directions traced along the straight affine edges change continuously through angles of magnitude below pi, because no edge intersects zero. Thus principal directed phase increments recover +1 for the containing square and zero elsewhere. Conjugation reflects the loop and reverses the sign. Constant direction maps every loop to a single direction with degree zero. The prescribed positive amplitude makes the intensity identical across all three lanes by construction, independently of the winding calculation. This is a geometric known-answer check, not a proof of natural defect dynamics or a formal-prover run.
+
+**Narrow verdict:** the intensity centroid advances about 3.433 cells in every case; the defect advances zero cells, four cells, or is absent, depending on the prescribed configuration. Therefore even a complete intensity-only movie, including its phase-even diagnostic, cannot uniquely identify the underlying phase-defect displacement in this input class. A readout of phase winding discriminates the elementary known locations under these controls. The pattern was imposed, not evolved. A conserved winding count and a sequence of positions alone do not establish persistent particle identity, actual causal transport, collective repair, energy or mass conservation, attraction, or physical gravity.
+
+**Impact and next gate:** supports Sections 19-23 as observer limitations, adds a constructive non-identifiability example without treating reformation of a complete pattern as necessarily illusory. Owner's clarified field-process hypothesis remains open; compatible in principle with the registered collective-turnover variant, not evidence for it. Actual P2 collective observer audit, self-maintenance and attraction still belong to their existing programme after exact runner/RNG recovery; this known-answer screen neither replaces nor advances its locked stages. No Core code, equations, whitepapers, dependency or production changes. No full repository suite or CI run. ClickUp mode unsynchronized. Next: return to the owning P2 technical recovery gate or use these readout controls only in an explicitly frozen, non-overlapping observer protocol; no physical mechanism selection from this receipt alone.
