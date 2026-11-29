@@ -72,3 +72,108 @@ Metrics for each snapshot and angle:
 - Maximum unit-amplitude deviation; exact archive replay hashes remain mandatory.
 
 Frozen decision: if any nonzero angle yields old RMS > 1e-6 while link difference <= 1e-12 and winding mismatches = 0, the raw legacy map fails reference invariance on the tested snapshot. New-map RMS <= 1e-12 at all angles is required to pass that reference-invariance screen. Any violation of independent link/winding checks blocks interpretation. No finite precision claim at exact branch-cut ties; report observed violations rather than adjust thresholds. A failure says only the old map is not an invariant physical path map, not that no underlying structure exists. A pass cannot establish transport, stable particles or a physical law. No live system change, no canonical audit. Machine-readable result to be retained in this owning report with procedure, environment and actual metrics before subsequent experiments.
+
+## 8. Reference-angle discriminator: executed receipt (v0.2.1)
+
+**Status:** frozen screen executed, legacy map fails reference invariance at all four snapshots; newer readout passes within the tested domain.  
+**Preregistration:** 11f15facb212a1827d34950ccc6452faa6f9a0a4, unchanged Section 7.  
+**Execution:** isolated Linux CPython 3.13.5, NumPy 2.3.5, SciPy 1.17.0; no package installation, repository checkout, current engine or live system operation. Local command: `python -u probe.py` with the exact recovery script copied as `replay.py` beside it. Exit 0. No changes to the evolution, seed, thresholds, or sampling.  
+**Source SHA-256:** a6cc5a8a1e83444c8256ccd5bd6dae6071717f25624ff33ebc3e3d0ac89730da; instrumented replay SHA-256 1ae1494842f37fe890df15ce35111f427b60fc41744c382dd49a10514adffc0c. Probe SHA-256 5a3c72d7ab9f09e5803ec3e3674c9b230c43dc082c1466eab528685eebdd2573. Local JSON receipt SHA-256 5f5388346221bb5f07dd6457261849c5a92ae46cab424bcf2097a3cdcb6f2d3d; the full numerical rows are retained below, and the script regenerates the receipt (environment string may differ). All four exact archive hashes in Section 3 passed again.
+
+The old readout is not a map of invariant physical paths: changing the reference of the frozen observation without altering relative phases changes its values by 125.4–172.7% of the baseline L2 norm. The thresholded active mask changes membership at 5.84–10.55% of all cells. The new readout's largest RMS change is 6.062439340591192e-17. Direct complex neighbour-product changes are at most 2.482534153247273e-16, with zero differing winding cells in every comparison. The four zero-angle rows have zero old/new RMS and relative L2, mask change, link difference and winding mismatches. Maximum unit-amplitude deviation is 2.220446049250313e-16 in every row.
+
+Nonzero-angle rows (angles in radians, complete grid, dimensionless):
+
+| step | angle | old RMS | new RMS | old rel L2 | new rel L2 | mask fraction | max link difference | winding mismatches |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|1.5707963267948966|0.7529705289365031|5.755292924772132e-17|1.4856602414518079|1.2783064942904674e-16|0.10479736328125|1.7772239894833365e-16|0|
+|1|3.141592653589793|0.8752459387489488|6.062439340591192e-17|1.7269176451408381|1.3465266984002504e-16|0.09234619140625|2.482534153247273e-16|0|
+|1|4.71238898038469|0.7574075771121969|5.842560798677128e-17|1.494414828531524|1.2976895372413343e-16|0.10400390625|2.482534153247273e-16|0|
+|25|1.5707963267948966|0.5899108556847229|4.288273922075071e-17|1.516079205922554|1.5619623838224265e-16|0.09686279296875|1.7772239894833365e-16|0|
+|25|3.141592653589793|0.6472744587205383|4.461649199016438e-17|1.663504473488533|1.6251126549543997e-16|0.1025390625|2.482534153247273e-16|0|
+|25|4.71238898038469|0.5936644379609032|4.4008483325731785e-17|1.5257259652282986|1.6029665262289688e-16|0.09002685546875|2.482534153247273e-16|0|
+|100|1.5707963267948966|0.4096389353708114|2.9955788373361237e-17|1.4414369971511334|2.1087177185912372e-16|0.09820556640625|1.7772239894833365e-16|0|
+|100|3.141592653589793|0.42810982658953795|3.082773520982737e-17|1.5064323471388619|2.1700978338734241e-16|0.10552978515625|2.482534153247273e-16|0|
+|100|4.71238898038469|0.4167461908974179|3.0849224340282505e-17|1.4664459994203725|2.171610546861748e-16|0.0977783203125|2.482534153247273e-16|0|
+|1000|1.5707963267948966|0.2149325508964322|1.543977310333762e-17|1.2541704530571658|3.6319543682671895e-16|0.05841064453125|1.5700924586837752e-16|0|
+|1000|3.141592653589793|0.22859916766084434|1.726843106175141e-17|1.33391764289739|4.062116276455582e-16|0.06512451171875|2.2729511820139823e-16|0|
+|1000|4.71238898038469|0.2523946186894803|1.8331467167059062e-17|1.472768419444794|4.312178152394889e-16|0.077392578125|2.482534153247273e-16|0|
+
+Independent analytic check: conjugate(z_i exp(i a)) z_j exp(i a) = conjugate(z_i) z_j, because the two common phase factors cancel. This is a relative-phase identity, not a proof of global phase symmetry for the full historical update. The measured link products and periodic plaquette winding use this different representation rather than the old directional second derivative of angle labels. They support the premise that the reference change leaves relative phase unchanged. The new central-difference curl is not thereby proved to identify every vortex; it has distinct sampling and aliasing behavior. One seed, four dependent snapshots and one historical unbounded trajectory do not justify a population or stability claim. No transport intervention was performed; no external physical measurement, current-engine test, new field term, or whitepaper promotion.
+
+Frozen verdict: LEGACY_REFERENCE_INVARIANCE_FAIL (12/12 nonzero comparisons); NEW_REFERENCE_INVARIANCE_PASS (16/16); INDEPENDENT_LINK_AND_WINDING_PASS (16/16); physical channels remain UNRESOLVED. A reference-dependent contour can be persistent if the phase pattern is persistent. This does not exclude reference-invariant interfaces or relative-phase gradients from carrying useful information, but a causal propagation experiment must not label routes using the raw legacy contour.
+
+Next gate: select a bounded current-Core transport observable derived from the implemented update, compare with existing retained channel/transport evidence, and preregister a probe with matched controls before any further mechanism execution. Do not repeat this reference-angle discriminator as a new discovery.
+
+### Exact executed probe
+
+```python
+import json
+from pathlib import Path
+import hashlib
+import sys
+import numpy as np
+import scipy
+
+source = Path(__file__).with_name('replay.py').read_bytes()
+assert hashlib.sha1(b'blob '+str(len(source)).encode()+b'\0'+source).hexdigest() == '8ec8114420ca4ca67e43e0fc667ec01d1b781dc0'
+rows = []
+
+def observers(z, kappa):
+    p = np.angle(z)
+    x, y = np.gradient(p)
+    old = (np.gradient(y, axis=1) - np.gradient(x, axis=0)) * kappa
+    dx = 0.5 * np.angle(np.exp(1j * (np.roll(p, -1, axis=1) - np.roll(p, 1, axis=1))))
+    dy = 0.5 * np.angle(np.exp(1j * (np.roll(p, -1, axis=0) - np.roll(p, 1, axis=0))))
+    new = (0.5 * (np.roll(dy, -1, axis=1) - np.roll(dy, 1, axis=1))
+           - 0.5 * (np.roll(dx, -1, axis=0) - np.roll(dx, 1, axis=0))) * kappa
+    return old, new
+
+def links(z):
+    return [np.conj(z) * np.roll(z, -1, axis=j) for j in (0,1)]
+
+def winding(l):
+    y,x = map(np.angle,l)
+    return np.rint((x + np.roll(y,-1,axis=1) - np.roll(x,-1,axis=0) - y)/(2*np.pi)).astype(np.int64)
+
+def rms(a):
+    return float(np.sqrt(np.mean(a*a)))
+
+def relative(d, b):
+    denom = np.linalg.norm(b)
+    return float(np.linalg.norm(d)/denom) if denom else None
+
+def observe(t, phase, kappa):
+    z = np.exp(1j*phase)
+    o,n = observers(z,kappa)
+    l = links(z)
+    w = winding(l)
+    for a in (0,np.pi/2,np.pi,3*np.pi/2):
+        za = z*np.exp(1j*a)
+        oa,na = observers(za,kappa)
+        la = links(za)
+        wa = winding(la)
+        d = {'step':t,'angle_rad':float(a),'old_rms':rms(oa-o),'new_rms':rms(na-n),
+             'old_rel_l2':relative(oa-o,o),'new_rel_l2':relative(na-n,n),
+             'old_mask_change_fraction':float(np.mean((np.abs(oa)>0.1)!=(np.abs(o)>0.1))),
+             'max_link_diff':float(max(np.max(np.abs(la[j]-l[j])) for j in (0,1))),
+             'winding_mismatches':int(np.count_nonzero(wa!=w)),
+             'max_unit_amplitude_deviation':float(np.max(np.abs(np.abs(za)-1)))}
+        rows.append(d)
+        print(json.dumps(d,allow_nan=False),flush=True)
+
+needle=b'    particles = (amp > 0.12) & (amp == maximum_filter(amp, size=3))\n'
+assert source.count(needle)==1
+instrumented=source.replace(needle,b'    if i+1 in (1, 25, 100, 1000):\n        observe(i+1, phase, kappa)\n'+needle)
+exec(compile(instrumented,'historical_rotation_observer_replay.py','exec'),{'observe':observe})
+assert len(rows)==16
+nonzero=[r for r in rows if r['angle_rad']!=0]
+assert all(r['max_link_diff']<=1e-12 and r['winding_mismatches']==0 for r in rows)
+summary={'run_id':'historical-reference-angle-20261129-seed23','python':sys.version,'numpy':np.__version__,'scipy':scipy.__version__,
+         'source_sha256':hashlib.sha256(source).hexdigest(),'instrumented_sha256':hashlib.sha256(instrumented).hexdigest(),
+         'archive_hash_assertions':'PASS','rows':rows,'old_fail_snapshots':sorted({r['step'] for r in nonzero if r['old_rms']>1e-6}),
+         'new_reference_invariant':all(r['new_rms']<=1e-12 for r in rows),'links_and_winding_invariant':True}
+output=Path(__file__).with_name('result.json')
+output.write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
+print('RECEIPT_SHA256',hashlib.sha256(output.read_bytes()).hexdigest(),flush=True)
+```
