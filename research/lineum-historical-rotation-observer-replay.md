@@ -192,3 +192,41 @@ Define uniform-reference mean M = integral_0^(2*pi) S(a) da/(2*pi), and squared 
 Freeze six deterministic fixtures in the declared stencil order: uniform [0.3,0.3,0.3,0.3]; smooth horizontal ramp [-0.2,0.2,0,0]; smooth vertical ramp [0,0,-0.2,0.2]; directional contrast [0,0,0.2,0.2]; cancelling matched pairs [0,0.2,0,0.2]; mixed [0.1,1.3,-1.7,2.4]. For each, compare common shifts 0, 0.37, pi, 5.1 radians and axis exchange (swap the first and last pairs). Record M, Q from interval integration, Q from the independently derived pairwise formula, and maximum discrepancies across all transformations. Floating-point acceptance: |M| <= 1e-12; |Q_interval-Q_pair| <= 1e-12; invariant Q under common shift and axis swap <= 1e-12; Q >= -1e-12. Uniform and cancelling pairs must give |Q| <= 1e-12, ramp and directional contrast must give Q > 1e-6. Mixed fixture must give Q > 1e-6. No parameter tuning or threshold replacement if any check fails. The smooth ramps are samples of a globally linear, nonsingular local phase field (zero phase curvature and winding locally), not samples of physical flows. These controls distinguish the new diagnostic from a pure curvature or vortex detector.
 
 Interpretation frozen: passing establishes the exact reference-independent squared legacy readout only within the stated stencil/math, not actual channels, physical utility, stability, or information transport. A positive smooth-ramp result prohibits interpreting this quantity as rotation or curvature alone. A null result on matching pairs means it is not a universal detector of phase gradients. A subsequent test must compare it with ordinary circular-gradient strength and physically derived transport, with equal-capacity controls, before adding any new observer to Core. No runtime, package or canonical whitepaper change. Retain executable check and numerical results in this report before advancing.
+
+## 10. Full-reference integration: analytic and known-answer result (v0.3.1)
+
+**Status:** PASS_MATHEMATICAL_SCREEN; physical utility remains UNRESOLVED.  
+**Frozen protocol:** Section 9, commit 839683ee46644447b4b0aa3c620df4cdd6b361e4.  
+**Execution:** ECMAScript V8 binary64, isolated arithmetic only. Six fixtures, four shifts, two axis assignments: 48/48 checks passed. No simulation replay, installation, current Core modification, or physical measurement. No thresholds changed.
+
+For a pair of wrapped angles with directed circular separation d in [0,2*pi), their ordinary signed difference has magnitude d over fraction 1-d/(2*pi) of reference choices, and magnitude 2*pi-d over fraction d/(2*pi). Thus its expected square is d*(2*pi-d). For zero-sum stencil coefficients, expanding the sum of pairwise squared differences gives the stated Q identity. Uniform integration over a complete period is reference-invariant by a change of integration variable. Axis exchange negates S and preserves Q; signed integration M is identically zero. This derivation is independent of the numerical interval partition, though both use the same frozen stencil and mathematical assumptions.
+
+| Fixture | Q interval | Q pair |
+|---|---:|---:|
+| uniform | 0 | 0 |
+| horizontal ramp | 0.039269908169872275 | 0.03926990816987245 |
+| vertical ramp | 0.039269908169872275 | 0.03926990816987245 |
+| directional contrast | 0.07603981633974456 | 0.0760398163397449 |
+| cancelling matched pairs | 0 | 0 |
+| mixed | 0.2770505842315749 | 0.27705058423157497 |
+
+Across all 48 rows: max absolute signed mean 3.7770412801015033e-16; max absolute interval/pair disagreement 3.469446951953614e-16; max baseline discrepancy under common shift 3.3306690738754696e-16 and axis exchange (including shifts) 3.3306690738754696e-16. All below the frozen 1e-12 tolerance. All Q nonnegative within tolerance; uniform and cancelling pairs null; both linear ramps, contrast and mixed positive under frozen criteria.
+
+**Interpretation:** the reference-integrated squared legacy observer is a nontrivial, exact reference-invariant local phase-pattern diagnostic. It is not a vortex detector, not a pure curvature detector (linear ramps are positive), not a universal gradient detector (identical horizontal and vertical pairs cancel), and not a physical current. Its nonlocal-in-stencil phase-distance weighting amplifies small nonzero differences relative to ordinary squared phase distance; even the reference-independent version may be redundant or less useful than conventional circular-gradient measures. This is a reason to compare, not a reason to promote it. The raw reference-dependent contours remain available as exploratory visualizations without undoing the corrected rotation observer. The result does not establish that the old historical ribbons represent physical filaments, learned paths, or any transport mechanism. No current engine, canonical equations, production or whitepaper edits.
+
+**Next gate:** compare the exact diagnostic with phase-gradient and winding maps on the same frozen historical fields, including matched smooth-ramp controls and the previous unbounded-trajectory limitation, before selecting any causal transport experiment on bounded current dynamics. Compare independent predictive value against conventional local phase differences; do not infer transport from overlap or apparent contour persistence alone. Preserve one owning report. Full repository tests and CI were not executed as part of this arithmetic check.
+
+### Reproduction of the executed arithmetic check
+
+Run the following standalone ECMAScript in an ordinary V8 environment. It regenerates all 48 rows, the baseline table and maxima without any project-specific dependency or field evolution.
+
+```javascript
+const T=2*Math.PI,mod=x=>((x%T)+T)%T,W=x=>mod(x+Math.PI)-Math.PI,c=[.125,.125,-.125,-.125];
+const fixtures={uniform:[.3,.3,.3,.3],horizontal_ramp:[-.2,.2,0,0],vertical_ramp:[0,0,-.2,.2],directional_contrast:[0,0,.2,.2],cancelled_pairs:[0,.2,0,.2],mixed:[.1,1.3,-1.7,2.4]};
+function interval(t){const cuts=[0,T,...t.map(x=>mod(Math.PI-x))].sort((a,b)=>a-b);let m=0,q=0;for(let i=1;i<cuts.length;i++){const lo=cuts[i-1],hi=cuts[i];if(hi===lo)continue;const s=t.reduce((r,x,j)=>r+c[j]*W(x+(lo+hi)/2),0),w=(hi-lo)/T;m+=w*s;q+=w*s*s}return {m,q}}
+function pair(t){let q=0;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const d=mod(t[i]-t[j]);q-=c[i]*c[j]*d*(T-d)}return q}
+const rows=[];let max={mean:0,agreement:0,shift:0,swap:0};for(const [name,t] of Object.entries(fixtures)){const baseline=interval(t).q;for(const shift of [0,.37,Math.PI,5.1])for(const swap of [false,true]){const v=(swap?[t[2],t[3],t[0],t[1]]:t).map(x=>x+shift);const {m,q}=interval(v),p=pair(v);max.mean=Math.max(max.mean,Math.abs(m));max.agreement=Math.max(max.agreement,Math.abs(q-p));max[swap?"swap":"shift"]=Math.max(max[swap?"swap":"shift"],Math.abs(q-baseline));if(Math.abs(m)>1e-12||Math.abs(q-p)>1e-12||Math.abs(q-baseline)>1e-12||q< -1e-12)throw Error("frozen test failed");if(["uniform","cancelled_pairs"].includes(name)?Math.abs(q)>1e-12:q<=1e-6)throw Error("fixture gate");rows.push({name,shift,swap,m,q,p})}}
+console.log(JSON.stringify({runtime:"ECMAScript V8 binary64",n:rows.length,max,baselines:rows.filter(r=>r.shift===0&&!r.swap),rows,verdict:"PASS"}));
+```
+
+The printed output adapter is the only difference from the executed isolated evaluator; all numerical expressions, fixtures and assertions are identical.
