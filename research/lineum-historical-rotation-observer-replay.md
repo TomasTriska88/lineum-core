@@ -56,3 +56,19 @@ Do not start a mechanism experiment before this recovery is committed and indepe
 ## 6. Checkpoint classification
 
 Recovery comparison: PASS_EXACT_ARCHIVED_ARRAYS. Physical channel claim: UNRESOLVED. Historical dynamical boundedness: not demonstrated, runaway observed. Exact original 2025 animation reproduction: UNVERIFIED. Full repository test suite and canonical simulation: not run, no current engine changes. No private source, device measurement, or application state is required to reproduce this public historical test.
+
+## 7. Frozen reference-angle discriminator (v0.2.0)
+
+**Status:** preregistered, not executed. Run ID: historical-reference-angle-20261129-seed23.
+Source: recovery commit 26614805bf01fb83647c0175d5501de4026cd38a, exact replay script blob 8ec8114420ca4ca67e43e0fc667ec01d1b781dc0. Execute the exact replay once, instrumenting only the readout immediately before the unique line starting with four spaces and "particles =". Require the existing four archive hash assertions to pass. At post-evolution steps 1, 25, 100, 1000, use the same frozen phase and kappa. Do not feed transformed values back into evolution. All quantities are dimensionless model diagnostics.
+
+For each frozen snapshot let z = exp(i*phase), and let z_a = z*exp(i*a) for a = 0, pi/2, pi, 3*pi/2. Evaluate the historical old and new observers with angle(z_a) using their original edge conventions and kappa=0.5. Independent invariant comparison: nearest-neighbour complex products conj(z_a)*roll(z_a,-1,axis=j) for j=0,1. These preserve relative phase under a common rotation by direct complex multiplication, without differentiating angle labels. Also sum wrapped directed nearest-neighbour phase increments around periodic elementary squares and round to integer winding. Do not claim this is the current Core transport law. The test only changes the reference of the frozen readout, not the physical state.
+
+Metrics for each snapshot and angle:
+- RMS(old_a - old_0), RMS(new_a - new_0) over the complete grid, including original observer edge behavior.
+- Relative L2 difference for old and new (divide by baseline L2 norm; if zero, report null).
+- Fraction of old cells with abs(old)>0.1 whose mask differs from baseline, measured across all grid cells; threshold fixed from prior negative-control audit, not fitted.
+- Maximum absolute complex-link difference over both directions, and count of differing integer winding cells.
+- Maximum unit-amplitude deviation; exact archive replay hashes remain mandatory.
+
+Frozen decision: if any nonzero angle yields old RMS > 1e-6 while link difference <= 1e-12 and winding mismatches = 0, the raw legacy map fails reference invariance on the tested snapshot. New-map RMS <= 1e-12 at all angles is required to pass that reference-invariance screen. Any violation of independent link/winding checks blocks interpretation. No finite precision claim at exact branch-cut ties; report observed violations rather than adjust thresholds. A failure says only the old map is not an invariant physical path map, not that no underlying structure exists. A pass cannot establish transport, stable particles or a physical law. No live system change, no canonical audit. Machine-readable result to be retained in this owning report with procedure, environment and actual metrics before subsequent experiments.
