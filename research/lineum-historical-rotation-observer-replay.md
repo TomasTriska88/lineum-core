@@ -651,3 +651,60 @@ The project owner recalls an early Lineum idea: constituents of an extended obje
 Keep three alternatives distinct: actual transport of identifiable constituents; local destruction/reformation of constituent patterns with retained object-level identity; and apparent motion of an observer-weighted field with no constituent transport. Section 20 already demonstrates the third confound for a selected amplitude centroid, not the first or second. Its phase inversion is not a comparison of established identical physical bodies. An observed stretch or shift alone cannot distinguish the alternatives. Local density, particle identity, object identity, and attraction are not yet operationally established by that fixture. Attraction of an isolated constituent and response to a distant aggregate remain unresolved. No physical gravity or dark-matter validation is claimed.
 
 **Continuity:** preserve the existing split of ownership in Sections 19–20. Observer-confound work may independently quantify source/sink versus intercell transfer under the existing controls; stable object/constituent tracking and attraction belong to the separate envelope/wake/attraction programme and remain subject to its P2 recovery gate. The newly stated idea is an open variant, not authorization to insert a density-attraction term or bypass the recovery gate. Next permitted step is recovery and review of the owning prior-art evidence, then a frozen discriminating protocol before execution. No new code, full-suite run, or CI claim in this documentation-only checkpoint.
+
+## 22. Phase-even control and local diffusion ledger (v0.9.0)
+
+**Status:** frozen protocol, not executed. Run ID `phi-phase-even-ledger-20261129`. Scope is the same standalone observer-confound programme, not an object-level attraction experiment. The separate P2 programme is blocked at exact runtime recovery (checkpoint 1ed90b08dfbee2a94aee52407418c7d3be6a8304); today's isolated interpreter inventory found Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, no installed Python 3.11 or 3.12 in the inspected PATH/uv list, and the historical raw source URL remained unavailable to the web read route. Do not equate this with a global repository outage or a new numerical negative. The historical RNG mismatch remains open. Do not run P2 or change equations. Current authorized counterpart intake was checked for overlapping work; this narrow accounting control remains on the existing public observer lane and is not a new shared-field mechanism. ClickUp status not reverified; no operational-priority decision.
+
+**Question:** Can the phase-dependent shift in Section 20 survive averaging the two opposite initial phases, and what fraction of the raw first-moment change is a pairwise redistribution versus a local intensity change? Distinguish a numeric squared-amplitude ledger from matter, physical energy or momentum. Freeze the same N=17 periodic lattice, c=8, initial two lobes at (c-2,c),(c+2,c), A=.2, phi=.2+.01*(x-c)^2, k=.5, mu=0, dt=1, drift=-.004 or 0, dissipation .005, D=.05 or 0; no noise, caps or subsequent coupling. Source pin a20e0c776b3319cea42baa41f33162cf4d420bba, math.py blob bb877021810691223a0eb960a45493a2e351112a, CPU kinematic step. Pair each sign with the zero-pulse background under the same parameters.
+
+**Exact mathematical budget:** for scalar imaginary component u after local source, interaction and damping, let w=D*k*k*dt, delta_i=w*sum_neighbors(u_j-u_i). Then (u_i+delta_i)^2-u_i^2 = F_i+S_i+T_i, where F_i=w*sum_neighbors(u_j^2-u_i^2), S_i=-w*sum_neighbors((u_j-u_i)^2), T_i=delta_i^2. F is antisymmetric on each bond and sums to zero over the periodic grid; S and T are local numerical loss/correction terms, not independently established physical energy. Background-subtract each term. Compute norm and first moment sum((x-c)*q) separately, not fractions of a ratio whose denominator changes. Check the pointwise ledger and both sums against direct output. Independently predict the phase-even excess: because the frozen interaction is odd in the input, additive forcing is common, and the remaining map is linear, outputs are B+P and B-P. Averaging the two background-subtracted intensities gives P^2, which must match the zero-drift matched output pointwise. This analytic oracle does not require the flux accounting decomposition. A positive redistribution magnitude with zero first moment is allowed: symmetric spreading is not directed movement.
+
+**Frozen assertions:** absolute tolerance 1e-12 for all pointwise, norm, moment, and phase-even comparisons. All outputs finite and abs(u)<1. Both raw signed offsets on D=.05 reproduce Section 20 within 1e-12, and opposite signs. D=0 has exactly zero diffusion, but source-only phase shifts must exceed 1e-4 cell with drift on, and be zero within tolerance off. Require flux sum zero, and record its moment and L1 magnitude, local stage moment, S and T moments, and actual final offset/norm for all eight matched sign/drift/D cases. For D=.05 require nonzero L1 of excess flux (>1e-4), no requirement for nonzero flux moment. Do not fit thresholds, change source or infer particle identity. If phase averaging fails, retain discrepancy; if it passes, scope conclusion to this mirror pair and frozen linear/odd substep, not all phases, nonlinear time evolution or physical bodies.
+
+**Executable frozen harness (standalone ECMAScript binary64; no dependencies):**
+
+```javascript
+const N=17,c=8,A=.2,k=.5,dt=1;
+const grid=f=>Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>f(x,y))), mod=i=>(i+N)%N;
+const phi=x=>.2+.01*(x-c)**2;
+const b=(x,d)=>{const l=Math.max(0,x-1),h=Math.min(N-1,x+1),v=d*(phi(h)-phi(l))/(h-l)*k;return v/(1+Math.abs(v)/10)};
+const nbr=(g,x,y)=>[g[mod(y-1)][x],g[mod(y+1)][x],g[y][mod(x-1)],g[y][mod(x+1)]];
+const sub=(a,b)=>grid((x,y)=>a[y][x]-b[y][x]), sq=a=>grid((x,y)=>a[y][x]**2);
+const total=a=>{let n=0,m=0,l1=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const q=a[y][x];if(!Number.isFinite(q))throw Error("nonfinite");n+=q;m+=(x-c)*q;l1+=Math.abs(q)}return {n,m,l1}};
+const maxabs=a=>Math.max(...a.flat().map(Math.abs)), close=(x,y)=>{if(Math.abs(x-y)>1e-12)throw Error("tolerance")};
+function calc(sign,d,D){
+ const z=grid((x,y)=>y===c&&Math.abs(x-c)===2?sign*A:0);
+ const add=grid((x,y)=>z[y][x]+b(x,d));
+ const u=grid((x,y)=>{const f=.1*Math.tanh(.04*phi(x)*k/.1),v=f*z[y][x];return (add[y][x]+v/(1+Math.abs(v)/10))*.995});
+ const w=D*k*k*dt;
+ const delta=grid((x,y)=>w*nbr(u,x,y).reduce((s,v)=>s+v-u[y][x],0));
+ const out=grid((x,y)=>u[y][x]+delta[y][x]);
+ const F=grid((x,y)=>w*nbr(u,x,y).reduce((s,v)=>s+v*v-u[y][x]**2,0));
+ const S=grid((x,y)=>-w*nbr(u,x,y).reduce((s,v)=>s+(v-u[y][x])**2,0));
+ const T=sq(delta);
+ if(maxabs(u)>=1||maxabs(out)>=1)throw Error("bound");
+ return {z,add,u,out,F,S,T};
+}
+const rows=[];let maxLedger=0,maxEven=0;
+for(const D of [.05,0])for(const d of [-.004,0]){
+ const B=calc(0,d,D),even=[];
+ for(const sign of [1,-1]){
+  const R=calc(sign,d,D),init=sub(sq(R.z),sq(B.z)),src=sub(sq(R.add),sq(B.add)),pre=sub(sq(R.u),sq(B.u)),q=sub(sq(R.out),sq(B.out)),F=sub(R.F,B.F),S=sub(R.S,B.S),T=sub(R.T,B.T);
+  const residual=grid((x,y)=>q[y][x]-pre[y][x]-F[y][x]-S[y][x]-T[y][x]);maxLedger=Math.max(maxLedger,maxabs(residual));close(maxabs(residual),0);
+  const n=total(q),p=total(pre),f=total(F),s=total(S),t=total(T),source=total(src);
+  close(f.n,0);close(n.n-p.n,f.n+s.n+t.n);close(n.m-p.m,f.m+s.m+t.m);
+  if(!(n.n>0))throw Error("norm");
+  if(D===0){close(f.l1+s.l1+t.l1,0)}else if(!(f.l1>1e-4))throw Error("redistribution control");
+  const offset=n.m/n.n;
+  if(d===0)close(offset,0);else if(D===.05)close(offset,-sign*.001774175741669);else if(Math.abs(offset)<=1e-4)throw Error("source-only gate");
+  if(d===0)close(source.m,0);else if(Math.abs(source.m/source.n)<=1e-4)throw Error("source stage gate");
+  rows.push({D,d,sign,sourceMoment:source.m,localMoment:p.m-total(init).m,preNorm:p.n,preMoment:p.m,fluxNorm:f.n,fluxMoment:f.m,fluxL1:f.l1,sinkNorm:s.n,sinkMoment:s.m,timeCorrectionNorm:t.n,timeCorrectionMoment:t.m,finalNorm:n.n,finalMoment:n.m,offset});
+  even.push(q);
+ }
+ const off=sq(calc(1,0,D).out),e=grid((x,y)=>(even[0][y][x]+even[1][y][x])/2-off[y][x]);maxEven=Math.max(maxEven,maxabs(e));close(maxabs(e),0);
+}
+console.log(JSON.stringify({rows,maxLedger,maxEven,verdict:"PASS"}));
+```
+
+**Next gate:** run exactly the frozen harness in a safe isolated runtime, retain all rows, errors, independent analytic check and limitations here before another decision. If it passes, the evidence is an observer/accounting discriminator only; the object's real constituent motion, P2 replay, attraction and external gravity tests remain unresolved.
