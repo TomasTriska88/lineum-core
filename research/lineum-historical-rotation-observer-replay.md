@@ -811,3 +811,100 @@ t,lane,c_pos_0,c_pos_rot,c_neg_0,c_neg_rot,defect_x,defect_y
 **Narrow verdict:** the intensity centroid advances about 3.433 cells in every case; the defect advances zero cells, four cells, or is absent, depending on the prescribed configuration. Therefore even a complete intensity-only movie, including its phase-even diagnostic, cannot uniquely identify the underlying phase-defect displacement in this input class. A readout of phase winding discriminates the elementary known locations under these controls. The pattern was imposed, not evolved. A conserved winding count and a sequence of positions alone do not establish persistent particle identity, actual causal transport, collective repair, energy or mass conservation, attraction, or physical gravity.
 
 **Impact and next gate:** supports Sections 19-23 as observer limitations, adds a constructive non-identifiability example without treating reformation of a complete pattern as necessarily illusory. Owner's clarified field-process hypothesis remains open; compatible in principle with the registered collective-turnover variant, not evidence for it. Actual P2 collective observer audit, self-maintenance and attraction still belong to their existing programme after exact runner/RNG recovery; this known-answer screen neither replaces nor advances its locked stages. No Core code, equations, whitepapers, dependency or production changes. No full repository suite or CI run. ClickUp mode unsynchronized. Next: return to the owning P2 technical recovery gate or use these readout controls only in an explicitly frozen, non-overlapping observer protocol; no physical mechanism selection from this receipt alone.
+
+## 26. Consecutive historical phase-defect continuity readout (v0.11.0)
+
+**Status:** frozen protocol, not executed. Run ID `historical-spacetime-winding-20261129-seed23`. The P2 exact-runtime recovery remains blocked (1ed90b08dfbee2a94aee52407418c7d3be6a8304). A current read of the original P2 runtime metadata supplies version numbers but no OS, compiler or binary provenance; the isolated runtime inventory still has CPython 3.13.5, NumPy 2.3.5, SciPy 1.17.0, no installed 3.11/3.12. Do not weaken the historical P2 RNG gate. Instead use the independently recovered and already byte-replayed **distinct historical 2025** trajectory in Sections 1–8, as an observer-only diagnostic. This is not the P2 collective baseline, a new mechanism, a stable-particle identification, or a gravity test. The historical trajectory is known to amplify without bound (Section 3), and its amplitude-maximum-triggered Phi injection is retained unchanged. Current source pin: companion blob 8ec8114420ca4ca67e43e0fc667ec01d1b781dc0, SHA-256 a6cc5a8a1e83444c8256ccd5bd6dae6071717f25624ff33ebc3e3d0ac89730da. Run the exact companion, requiring all four archived array hashes, inserting a read-only callback at the unique pre-particle-injection line for consecutive post-evolution steps 1 through 16 inclusive. No RNG draw, update, seed, mask or feedback is changed. Full replay is only a provenance check; measure the 15 early intervals, selected before execution and not a stability claim.
+
+**Question:** Can the known-answer phase winding readout distinguish unchanged winding squares from nontrivial lateral phase-defect connections between consecutive natural historical snapshots? A phase defect is a signed integer winding of the sampled complex field, not a labeled material particle. Construct principal link angles on the two periodic spatial axes and between successive sampled frames. On a cube, the six oriented plaquette windings must sum to zero (discrete telescoping of edge angles), provided there is no undefined phase or ambiguous branch tie. This is a geometric accounting identity, not a physical conservation law or a proof of continuous trajectories between frames. Count cubes with two unit face crossings: vertical only (top/bottom), one temporal and one spatial side (turn), two spatial sides (side), and nonzero other cubes (complex). No arbitrary assignment of individual identities through complex cubes. Counts describe a discretely sampled phase configuration; no inference of physical transport, stable collective, energy, gravity, or continuous-time path.
+
+**Frozen checks:** for both signs of a known fixed and one-cell moving vortex on a 17x17 grid, and the constant-phase null, independently confirm interior spatial winding positions (5,8) and (6,8) when applicable, no fixed interior side crossings, nonzero moving interior side crossings, and zero null activity. Use the same positive amplitude envelope and phase direction as Section 24 at t=0,1. Periodic seam artifacts excluded from the synthetic location check (one-cell interior slice); full cube closure is still checked. For historical samples require finite nonzero magnitudes, phase link margin from absolute pi > 1e-10, integer residual <= 1e-10, exact equality of integer winding arrays from independently computed wrapped-angle-difference links versus conjugate-product links, exact cube closure, and full four-array historical hashes. No minimum historical lateral activity asserted: a zero count, ties, or failed check must be retained rather than retuned. Report per interval winding positive/negative counts at both endpoints, cube-class counts, max integer residual, min branch margin, min amplitude. No persistence or particle criterion. This does not bypass the P2 collective/attraction ownership gate. No production, private-system or equation change; ClickUp unsynchronized.
+
+**Executable adapter (Python 3, NumPy and SciPy already available in isolated replay environment):**
+
+```python
+import hashlib, json, pathlib, sys
+import numpy as np
+from collections import Counter
+
+eps = 1e-10
+def wrap(a):
+    return (a + np.pi) % (2*np.pi) - np.pi
+
+def audit(a,b):
+    if not (np.isfinite(a).all() and np.isfinite(b).all()):
+        raise AssertionError("nonfinite")
+    amin = float(min(np.abs(a).min(), np.abs(b).min()))
+    assert amin > 0
+    a,b = a/np.abs(a),b/np.abs(b)
+    def links(z,v,method):
+        pairs = [(z,np.roll(z,-1,1)),(z,np.roll(z,-1,0)),
+                 (v,np.roll(v,-1,1)),(v,np.roll(v,-1,0)),(z,v)]
+        if method == 0:
+            return [np.angle(np.conj(p)*q) for p,q in pairs]
+        return [wrap(np.angle(q)-np.angle(p)) for p,q in pairs]
+    def faces(ls):
+        x0,y0,x1,y1,t = ls
+        xy0 = x0+np.roll(y0,-1,1)-np.roll(x0,-1,0)-y0
+        xy1 = x1+np.roll(y1,-1,1)-np.roll(x1,-1,0)-y1
+        xt = x0+np.roll(t,-1,1)-x1-t
+        yt = y0+np.roll(t,-1,0)-y1-t
+        f = np.stack([xy0,xy1,xt,yt])/(2*np.pi)
+        w = np.rint(f).astype(np.int64)
+        return w, float(np.max(np.abs(f-w)))
+    L=links(a,b,0); margin=float(min(np.pi-np.abs(q).max() for q in L))
+    assert margin > eps
+    w,e=faces(L); other,e2=faces(links(a,b,1))
+    assert max(e,e2)<=eps and np.array_equal(w,other)
+    xy0,xy1,xt,yt=w
+    f=np.stack([-xy0,xy1,np.roll(yt,-1,1),-yt,-np.roll(xt,-1,0),xt])
+    assert np.all(f.sum(axis=0)==0)
+    n=np.abs(f).sum(axis=0); temporal=np.abs(f[:2]).sum(axis=0)
+    classes=np.zeros(n.shape,dtype=np.int64)
+    classes[(n==2)&(temporal==2)]=1
+    classes[(n==2)&(temporal==1)]=2
+    classes[(n==2)&(temporal==0)]=3
+    classes[(n!=0)&(n!=2)]=4
+    counts=[int(np.count_nonzero(classes==k)) for k in range(5)]
+    assert sum(counts)==a.size
+    summary=dict(positive0=int((xy0>0).sum()),negative0=int((xy0<0).sum()),
+                 positive1=int((xy1>0).sum()),negative1=int((xy1<0).sum()),
+                 idle=counts[0],vertical=counts[1],turn=counts[2],
+                 side=counts[3],complex=counts[4],max_integer_error=max(e,e2),
+                 min_branch_margin=margin,min_amplitude=amin)
+    return summary,w,classes
+y,x=np.indices((17,17))
+for s in (1,-1):
+    for lane in ("fixed","moving","null"):
+        def frame(t):
+            cx=5.5+t if lane=="moving" else 5.5
+            z=(x-cx)+1j*s*(y-8.5) if lane!="null" else np.ones(x.shape,complex)
+            return (.1+np.exp(-((x-5.5-t)**2+(y-8.5)**2)/8))*z/np.abs(z)
+        r,w,cl=audit(frame(0),frame(1))
+        interior=np.s_[1:-1,1:-1]
+        for j in (0,1):
+            expect=np.zeros((17,17),dtype=int)
+            if lane!="null": expect[8,5+(j if lane=="moving" else 0)]=s
+            assert np.array_equal(w[j][interior],expect[interior])
+        lateral=int(np.isin(cl[interior],[2,3,4]).sum())
+        assert (lateral>0) if lane=="moving" else (lateral==0)
+        if lane=="null": assert r["idle"]==289
+        print("CONTROL",json.dumps(dict(lane=lane,sign=s,interior_lateral=lateral,**r)),flush=True)
+rows=[]; prev=None
+def capture(t,z):
+    global prev
+    if t>16: return
+    if prev is not None:
+        r,_,_=audit(prev,z)
+        rows.append(dict(start=t-1,end=t,**r))
+    prev=z.copy()
+src=pathlib.Path(sys.argv[1]).read_bytes()
+assert hashlib.sha256(src).hexdigest()=="a6cc5a8a1e83444c8256ccd5bd6dae6071717f25624ff33ebc3e3d0ac89730da"
+needle=b"    particles = (amp > 0.12)"
+assert src.count(needle)==1
+exec(compile(src.replace(needle,b"    capture(i+1,psi)\n"+needle),"historical_replay.py","exec"),{"capture":capture})
+assert len(rows)==15
+print("RESULT",json.dumps(dict(rows=rows,verdict="PASS")),flush=True)
+```
+
+Reproduce with one-thread environment variables and `python -I -B probe.py replay.py`; exact historical source is the companion specified above. The callback is read-only and carries the original source through all 1000 historical steps. Record actual outputs including any failure before selecting another scientific step.
