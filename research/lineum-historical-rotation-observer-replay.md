@@ -510,3 +510,69 @@ Source pin develop 4307ce48eb119bd5c788ac7a5b0788e457aa2ee7, lineum_core/math.py
 N=25, target (4,4), remote source (16,16) at toroidal Manhattan distance 24. Baseline initial Psi=1+0i everywhere, Phi=.2, Mu=0. Perturbation changes only remote Psi to 4+0i. Paired two-step trajectories in three conditions: enabled Mu with cutoff=.1 (global threshold), enabled Mu with cutoff=0 (local writing control), and disabled Mu with cutoff=.1 (write-off control). Keep all other parameters fixed. Record target Psi complex values, Phi, Mu, global maximum pre-coupling norm, and target norm before conversion at steps 1 and 2. At step 1 all target Psi/Phi pairs must match within 1e-12, and local target pre-coupling norms must match. In global case target Mu difference magnitude must exceed .001 at step 1, and target Psi difference magnitude must exceed 1e-7 at step 2. Both controls must have target Mu, Phi and Psi differences <=1e-12 at both steps. Independently evaluate step-1 Mu oracle eta*kappa*max(e_target-cutoff*e_max,0)*(1-rho), or eta*kappa*e_target*(1-rho) for cutoff=0, or zero with writes disabled. Require errors <=1e-12. Bound ordinary spatial dependence: in this particular deterministic path without global threshold, Psi has radius at most 2 per step due to Phi gradient then Psi diffusion; Phi has radius at most 3 due to following Phi diffusion; Mu depends locally on pre-coupling Psi with radius <=2. Thus two-step support <=6 in toroidal Manhattan distance, far below 24. No significance inference or physical signal speed claim. Report negative or positive as frozen; no tuning.
 
 Interpretation: a detected remote response in the global branch and not local/write-off branches identifies an existing global arithmetic shortcut, not an emergent geometric connection. A spatially local control does not preclude effective geometry at later times. Any future causal transport or dimension claim must control this global threshold as well as FFT-based spectral propagation and other nonlocal input/observer operations. This is a new bounded confound test, not a repeat of previous historical readouts or private experiments. Keep the physics unchanged.
+
+## 18. Remote Mu threshold causality: executed result (v0.7.1)
+
+**Status:** PASS of preregistered confound test. Programmed global arithmetic dependency identified; emergent spatial shortcut remains unestablished.
+**Protocol:** cdb4357285f071e7d513da00b0a05ff25477b977, Section 17.
+**Execution:** ECMAScript V8 binary64, deterministic source-derived complex-pair arithmetic, isolated translation of the selected CPU path. All frozen assertions passed. No tuning. No native full repository execution or CI.
+
+The remote perturbation is 24 toroidal Manhattan cells from the target. Without global threshold dependence, the two-step dependency support is at most six cells in this path. This bound concerns the explicit discrete update, not physical signal speed.
+
+| Condition | Step | abs(delta Psi) | delta Phi | delta Mu |
+|---|---:|---:|---:|---:|
+| Global cutoff .1 | 1 | 0 | 0 | -0.0022451711190023906 |
+| Global cutoff .1 | 2 | 0.000008922877818506869 | -8.904746412463638e-9 | -0.004489515614637384 |
+| Local cutoff 0 | 1 | 0 | 0 | 0 |
+| Local cutoff 0 | 2 | 0 | 0 | 0 |
+| Mu writing disabled | 1 | 0 | 0 | 0 |
+| Mu writing disabled | 2 | 0 | 0 | 0 |
+
+Step-1 global threshold baseline maximum pre-coupling squared Psi norm = 0.9979536260303322, remote perturbation maximum = 14.79202844652777, target pre-coupling norm unchanged = 0.9979536260303322. Thus baseline target Mu increases to 0.0022451711190023906 whereas perturbed target Mu remains zero. All six step-1 Mu oracle comparisons agree exactly in binary64. The step-2 target Psi feedback difference is real in this fixture; target imaginary Psi remains zero. No clipping or numerical instability occurs. All three conditions produce the expected step-1 local Psi/Phi equality; all local/write-off controls produce exact zero target differences at both steps.
+
+**Interpretation:** This is an existing, explicitly programmed nonlocal threshold, not a geometric path. A distant activity maximum changes which cells acquire memory, and that difference affects later Psi/Phi. The dependence does not carry a localized waveform or demonstrate a continuous additional coordinate. Do not equate it with emergent shortcuts, quantum nonlocality, physical instantaneous signaling or a third spatial dimension. It is not a new field law. Mu is not redundant. Distinguish the effect of stored Mu from its globally conditioned writing. The two-step experiment excludes local propagation as the explanation of this particular distant response, and the two controls isolate the global write threshold in the translated path. It does not exclude other mechanisms in other regimes.
+
+**Cross-research decision:** control the global threshold in all future causal connectivity comparisons. The next useful gate is a bounded local-cutoff comparison of input-to-output transfer with matched initial field amplitude/phase and terrain, separating gain from propagation delay and testing whether learned material permits distinct routes beyond a comparable static local medium. No new equations, no edits to current runtime, no promotion of the dimensional hypothesis. Any full native claim requires independent execution of the pinned implementation; this experiment is a translation, not a native integration test. The separate spectral wave operator has different dependency structure and was not tested.
+
+### Exact reproduction (standalone ECMAScript)
+
+```javascript
+const N=25,k=.5,dt=1,D=.05,eta=.005,rho=.0001,mc=.001,drift=-.004,w=D*k*k*dt,wp=.05*.05*k*k;
+const grid=f=>Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>f(x,y))),mod=i=>(i+N)%N;
+const lap=(a,x,y)=>a[mod(y-1)][x]+a[mod(y+1)][x]+a[y][mod(x-1)]+a[y][mod(x+1)]-4*a[y][x];
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+function step(s,enabled,cutoff){
+ const {r,i,p,m}=s;
+ const local=(x,y,j)=>{
+  const yl=Math.max(0,y-1),yh=Math.min(N-1,y+1),xl=Math.max(0,x-1),xh=Math.min(N-1,x+1);
+  const gy=(p[yh][x]-p[yl][x])/(yh-yl),gx=(p[y][xh]-p[y][xl])/(xh-xl);
+  const mult=1+m[y][x],br=drift*gy*k*mult,bi=drift*gx*k*mult,den=1+Math.hypot(br,bi)/10;
+  const f=.1*Math.tanh(.04*clamp(p[y][x],0,10)*k*mult/.1),ir=f*r[y][x],ii=f*i[y][x],id=1+Math.hypot(ir,ii)/10;
+  return ((j===0?r[y][x]:i[y][x])+(j===0?br:bi)/den*dt+(j===0?ir:ii)/id*dt)*(1-.005*dt);
+ };
+ const a=grid((x,y)=>local(x,y,0)),b=grid((x,y)=>local(x,y,1));
+ const R=grid((x,y)=>a[y][x]+w*lap(a,x,y)),I=grid((x,y)=>b[y][x]+w*lap(b,x,y));
+ const e=grid((x,y)=>Math.hypot(R[y][x],I[y][x])**2),emax=Math.max(...e.flat());
+ const scale=grid((x,y)=>Math.sqrt(Math.max(e[y][x]-mc*e[y][x]*k*dt,0))/(Math.sqrt(e[y][x])+1e-12));
+ const pp=grid((x,y)=>p[y][x]+mc*e[y][x]*k*dt),floor=cutoff>0&&cutoff<1?cutoff*emax:cutoff;
+ const out={r:grid((x,y)=>R[y][x]*scale[y][x]),i:grid((x,y)=>I[y][x]*scale[y][x]),p:grid((x,y)=>clamp(pp[y][x]+wp*lap(pp,x,y),0,1e6)),m:grid((x,y)=>{if(!enabled)return m[y][x];const v=m[y][x]+eta*Math.max(e[y][x]-floor,0)*k*(1+m[y][x])*dt;return clamp(v-rho*v*dt,0,10)})};
+ const maxPsi=Math.max(...out.r.flat().map((v,j)=>Math.hypot(v,out.i.flat()[j]))),maxPhi=Math.max(...out.p.flat()),maxMu=Math.max(...out.m.flat());
+ if(!(maxPsi<10&&maxPhi<10&&maxMu<10&&Math.min(...out.p.flat())>=0&&Math.min(...out.m.flat())>=0))throw Error("bounds");
+ return {out,receipt:{r:out.r[4][4],i:out.i[4][4],p:out.p[4][4],m:out.m[4][4],emax,eTarget:e[4][4],maxPsi,maxPhi,maxMu}};
+}
+const rows=[];for(const [name,enabled,cutoff] of [["global",true,.1],["local",true,0],["off",false,.1]]){
+ let A={r:grid(()=>1),i:grid(()=>0),p:grid(()=>.2),m:grid(()=>0)},B={...A,r:grid((x,y)=>x===16&&y===16?4:1)};
+ for(let t=1;t<=2;t++){
+  const a=step(A,enabled,cutoff),b=step(B,enabled,cutoff);A=a.out;B=b.out;
+  const ar=a.receipt,br=b.receipt,dp=Math.hypot(br.r-ar.r,br.i-ar.i),dm=br.m-ar.m,dphi=br.p-ar.p;
+  let oracleError=null;
+  if(t===1){const oracle=z=>enabled?eta*k*Math.max(z.eTarget-cutoff*z.emax,0)*(1-rho):0;oracleError=Math.max(Math.abs(ar.m-oracle(ar)),Math.abs(br.m-oracle(br)));if(dp>1e-12||Math.abs(dphi)>1e-12||Math.abs(ar.eTarget-br.eTarget)>1e-12||oracleError>1e-12)throw Error("first step");}
+  if(name==="global"&&((t===1&&Math.abs(dm)<=.001)||(t===2&&dp<=1e-7)))throw Error("global gate");
+  if(name!=="global"&&(dp>1e-12||Math.abs(dm)>1e-12||Math.abs(dphi)>1e-12))throw Error("control");
+  rows.push({name,t,base:ar,perturbed:br,dp,dm,dphi,oracleError});
+ }
+}
+console.log(JSON.stringify({runtime:"ECMAScript V8 binary64",N,w,wp,rows,verdict:"PASS"}));
+```
+
+Only the output adapter differs from executed evaluator. The table retains all target pair differences; the reproduction emits all individual target values, maxima, and oracle residuals.
