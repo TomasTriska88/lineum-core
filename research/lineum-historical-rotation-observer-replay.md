@@ -589,3 +589,55 @@ Source pin develop a20e0c776b3319cea42baa41f33162cf4d420bba, lineum_core/math.py
 Frozen fixtures N=17, centre c=8, Phi=.2+.01*(x-c)^2, one-sided gradients at boundary and centred interior. Initial two equal lobes of imaginary Psi at (c-2,c) and (c+2,c), values +.2 or -.2 in the two phase cases, zero elsewhere. Compare each sign with no-pulse background on same Phi and with drift off. Drift=-.004 on, 0 off. Record excess squared amplitude weights (pulse run squared value minus no-pulse background squared value). The centre x is the weighted mean of these excess values, which may be signed; require positive total excess and finite values. At additive source stage no intercell transport occurs. The exact oracle for the background-subtracted centroid offset is 2*(s*.2)*(b_left*(left-c)+b_right*(right-c))/(2*.2^2), since b_left=-b_right; here s=+1 or -1. Require each on centroid offset magnitude >1e-4, agreement with oracle <=1e-12, and opposite signs. Off offsets zero <=1e-12. For the pre-coupling output, require reflected excess maps of + and - agree <=1e-12 and mirrored nonzero centroid offsets >1e-4; all off offsets <=1e-12. Use same no-pulse background for both signs per drift condition. Independently evaluate the no-transport additive-stage oracle without relying on the grid loop. Bound max abs(Psi)<1, no numerical clipping. No fitted parameters, thresholds or interpretation after measurement.
 
 Decision rule: a phase-dependent apparent centroid shift from a purely additive source establishes that a moving squared-amplitude centroid alone is insufficient evidence of attraction or transport; this does not exclude emergent gravity in other regimes or imply that phase-related states represent identical physical bodies. Retain the distinct phase, amplitude, and actual causal transport observables. Future gravity testing belongs to existing attraction programme once recovery gates are met, not a duplicate full particle programme here. Keep this observer-confound work in this report and retain all hypotheses for cross-reference.
+
+## 20. Phi-gradient source versus apparent motion: executed result (v0.8.1)
+
+**Status:** PASS of preregistered observer-confound controls; gravity and hidden-matter hypotheses remain unestablished.
+**Protocol:** bb872c717203e2249929cf019f2a0ac32d851a8c, Section 19.
+**Execution:** ECMAScript V8 binary64, isolated source-derived arithmetic for deterministic CPU pre-coupling substep. All frozen assertions passed. No tuning. No native full Core suite or CI run.
+
+| Drift | Initial imaginary phase sign | source-stage centroid offset (cells) | analytic oracle | pre-coupling centroid offset (cells) | pre-coupling excess squared norm |
+|---:|---:|---:|---:|---:|---:|
+| -.004 | +1 | -0.001599987200102265 | -0.0015999872001023995 | -0.0017741757416689856 | 0.07221704008181669 |
+| -.004 | -1 | 0.001599987200102265 | 0.0015999872001023995 | 0.0017741757416690452 | 0.07221704008181669 |
+| 0 | +1 | 0 | 0 | 2.979163482176048e-17 | 0.0722170400818167 |
+| 0 | -1 | 0 | 0 | 2.979163482176048e-17 | 0.0722170400818167 |
+
+Both initial pulse lobes have squared magnitude .04. Additive forcing at left is 0.00007999936000511998 and right -0.00007999936000511998 in imaginary component. For positive initial phase, source-stage background-subtracted left/right weights become 0.04003199974400205 and 0.03996800025599796; negative phase swaps them. Total excess remains 0.08000000000000002 in all four cases. The source-stage analytic centroid formula agrees within 1.35e-16 cells. The maximum pre-coupling mirrored-map error is 2.541098841762901e-21 on and 0 off. All bounds passed. Displacements are tiny and in computational cells, not physical metres or acceleration.
+
+**Decision:** an apparent spatial shift in the squared-amplitude centroid occurs already in a purely cell-local additive substep, before anything is transported between cells. Its direction reverses under phase inversion at fixed initial squared magnitude, Phi, kappa and mu. It persists after the selected interaction, dissipation and diffusion operations. This is a constructive counterexample to identifying centroid displacement with material motion, not proof against emergent gravity. The two phase patterns have not been established as physically identical bodies. The component result is not an equivalence-principle violation in nature. Background-subtracted weights need not be positive pointwise; total excess is positive in these fixtures. No gravitational acceleration, force law, stable particle identity, dark-matter halo or lensing prediction has been measured.
+
+**Cross-research decision:** the existing native radial-locking negative evidence remains unchanged; do not promote Phi gradient to verified gravity solely from a visually moving maximum. The existing separate envelope/wake/attraction programme owns object-level tests and its recovery gate. The observer programme may compare phase-insensitive transport and source/sink accounting independently, with matched input and local cutoff controls, without duplicating that programme. Owner hypotheses about mean-based memory, self-organized isolation and shared Phi remain open, not selected mechanisms. No change to laws, runtime or whitepapers.
+
+### Exact reproduction (standalone ECMAScript)
+
+```javascript
+const N=17,c=8,A=.2,k=.5,mu=0,dt=1,D=.05,w=D*k*k*dt;
+const grid=f=>Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>f(x,y))),mod=i=>(i+N)%N;
+const phi=grid(x=>.2+.01*(x-c)**2);
+const b=(x,d)=>{const l=Math.max(0,x-1),h=Math.min(N-1,x+1),v=d*(phi[c][h]-phi[c][l])/(h-l)*k*(1+mu);return v/(1+Math.abs(v)/10)};
+function calc(sign,d){
+ const z=grid((x,y)=>y===c&&Math.abs(x-c)===2?sign*A:0);
+ const add=grid((x,y)=>z[y][x]+dt*b(x,d));
+ const pre=grid((x,y)=>{const f=.1*Math.tanh(.04*phi[y][x]*k*(1+mu)/.1),v=f*z[y][x];return (add[y][x]+dt*v/(1+Math.abs(v)/10))*(1-.005*dt)});
+ const out=grid((x,y)=>pre[y][x]+w*(pre[mod(y-1)][x]+pre[mod(y+1)][x]+pre[y][mod(x-1)]+pre[y][mod(x+1)]-4*pre[y][x]));
+ if(Math.max(...add.flat().map(Math.abs),...out.flat().map(Math.abs))>=1)throw Error("bounds");
+ return {add,out};
+}
+function excess(a,z){const g=grid((x,y)=>a[y][x]**2-z[y][x]**2);let sum=0,moment=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){sum+=g[y][x];moment+=(x-c)*g[y][x]}if(!(sum>0))throw Error("norm");return {g,sum,offset:moment/sum}}
+const rows=[];for(const d of [-.004,0]){
+ const bg=calc(0,d),records=[];
+ for(const sign of [1,-1]){
+  const a=calc(sign,d),src=excess(a.add,bg.add),out=excess(a.out,bg.out);
+  const oracle=2*sign*A*(b(c-2,d)*(-2)+b(c+2,d)*2)/(2*A*A);
+  if(Math.abs(src.offset-oracle)>1e-12|| (d!==0?(Math.abs(src.offset)<=1e-4||Math.abs(out.offset)<=1e-4):(Math.abs(src.offset)>1e-12||Math.abs(out.offset)>1e-12)))throw Error("gate");
+  records.push(out);rows.push({drift:d,sign,sourceOffset:src.offset,oracle,sourceNorm:src.sum,finalOffset:out.offset,finalNorm:out.sum,sourceLeft:src.g[c][c-2],sourceRight:src.g[c][c+2]})
+ }
+ let err=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)err=Math.max(err,Math.abs(records[0].g[y][x]-records[1].g[y][N-1-x]));
+ if(err>1e-12||Math.abs(records[0].offset+records[1].offset)>1e-12)throw Error("mirror gate");
+ console.log(JSON.stringify({drift:d,mirrorError:err}));
+}
+console.log(JSON.stringify({runtime:"ECMAScript V8 binary64",N,c,A,k,w,bLeft:b(c-2,-.004),bRight:b(c+2,-.004),rows,verdict:"PASS"}));
+```
+
+Only output adapters differ from the executed isolated evaluator. All numerical expressions and assertions are identical.
