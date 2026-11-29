@@ -356,3 +356,62 @@ Frozen analytic control: a periodic N=32 square grid, dt=1, D=.05, kappa=.5, amp
 Numerical cross-check: generate the grid phases by the integer residue m*(x +/- y) mod N before multiplication by 2*pi/N. Evaluate the original interior legacy stencil S(a)=kappa/4*(W(theta_xminus+a)+W(theta_xplus+a)-W(theta_yminus+a)-W(theta_yplus+a)) for 32 equally spaced angle references, W wrap to [-pi,pi). Require max abs(S) <=1e-12 on interior 2..29 in both axes for all three states; verify equality of the integer-residue arm multisets at every interior cell as the all-angle proof, independent of finite sampling. Verify matched unit initial amplitudes to 1e-12. For the isolated periodic diffusion substep compare directly computed complex stencil update with the analytically predicted eigenvalue lambda=1+dt*D*kappa^2*(4*cos(2*pi*m/N)-4) for B,C and lambda=1 for A. Record max complex error, retained mean squared norm, and norm ratio. Require error <=1e-12, A retention within 1e-12 of 1, B,C retention within 1e-12 of lambda^2 and below .99. No parameter tuning; report any failure. This tests that identical stacks can lose information relevant even to ordinary 2D evolution. Finite phase sampling is verification of the exact multiset argument, not a claim about a new spatial axis.
 
 Cross-research boundary: the existing dimensional-transparency draft treats kappa as a visibility factor; this test holds it fixed, so does not decide the draft's proposed material effect. The retained holographic-representation archive 2026-11-26 already reported identical 2D trajectories after a many-to-one mean projection; do not repeat that experiment. The present collision concerns a different map (all angle references of the historical observer, no 3D source or fitted decoder). Existing topology and channel claims remain unchanged. Candidate synthetic-coordinate hypothesis is OPEN; distinguish internal labels, actual transfer among independently addressable states, and physical spatial dimensionality. No new fields, coupling or visualizations deployed.
+
+## 14. Full-angle observer collision: executed result (v0.5.1)
+
+**Status:** PASS of the frozen counterexample. Unique reconstruction of phase from the full interior legacy-angle stack is falsified for the declared input class; native emergent geometry remains OPEN.
+**Protocol:** 06723dca2b7564a4246416d718f63cdc24f88989, Section 13.
+**Execution:** ECMAScript V8 binary64, isolated arithmetic, no full Core simulation. All frozen assertions passed. No change to parameters, thresholds or interpretation.
+Analytic proof: the x-arm residue multiset equals the y-arm residue multiset at every interior point for both diagonal phase ramps, as it does for a uniform phase. Applying any common wrapped-angle reference to these equal multisets preserves their equality, so S(a)=0 for all a. This statement is independent of the number of sampled references. The periodic nearest-neighbour diffusion component acts diagonally on a plane wave: the sum of neighbouring values equals 4 cos(2*pi*m/N) times its central value. For the two diagonal states this yields lambda=0.9853553390593274; uniform state lambda=1. The independent direct complex-stencil computation checks the predicted multiplier.
+ 
+| State | exact integer-multiset matches | sampled observer evaluations | max abs(S) | initial amplitude error | complex update error | mean initial squared norm | mean final squared norm |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A uniform | 784 | 25088 | 0 | 0 | 0 | 1 | 1 |
+| B diagonal + | 784 | 25088 | 0 | 0 | 5.551115123125783e-18 | 1 | 0.9709251442127365 |
+| C diagonal - | 784 | 25088 | 0 | 0 | 5.551115123125783e-18 | 1 | 0.9709251442127365 |
+
+Expected B,C mean squared norm 0.970925144212722; difference approximately 1.45e-14. Total observer evaluations 75,264, all exactly zero; exact all-reference collision follows from the integer argument, not from extrapolation of finite samples. The squared norm is a component diagnostic, not independently established physical energy. Relative squared-norm loss is about 2.90749% for B,C and zero for A in the isolated diffusion step. Other Core terms intentionally omitted; no claim about full-run trajectories.
+
+**Decision:** an arbitrarily fine angular stack can be a many-to-one observation of the original 2D phase field, even when initial amplitude and all other fields are held equal. It cannot alone reconstruct a unique spatial volume or even predict this simple diffusion response. This does not exclude useful partial information in the historical ribbons, other observers, or independently emergent geometry. The stronger proposal of a synthetic coordinate requires independently addressable states and an operational transfer/connectivity test, not just extra stored variables or a plotted height. The current source establishes a directed Psi-to-Phi conversion and other distinct local roles, not an already demonstrated third spatial axis. Retain the previous observer and native laws unchanged.
+
+**Cross-research impact:** constrains using gumičky as a sufficient tomographic readout; does not decide the existing kappa visibility/geometry hypothesis because kappa is held fixed; distinct from the holographic mean-projection collision; no change to vortex, particle, gravity or energy claims. External synthetic-dimension demonstrations justify the analogy of internal-state connectivity but do not validate Lineum's fields as a physical dimension. The next discriminator is to specify a bounded, independently addressable field-state transfer test, with ordinary local conversion, matched spatial transport, and an engineered finite-layer lattice as separate controls; do not infer dimension from response rank alone, and do not duplicate the separate private research lane. No full repository test, CI acceptance, runtime integration or canonical promotion performed.
+
+### Exact reproduction (standalone ECMAScript)
+
+```javascript
+const N=32,m=4,T=2*Math.PI,k=.5,D=.05,dt=1;
+const mod=(a,n)=>((a%n)+n)%n, wrap=a=>mod(a+Math.PI,T)-Math.PI;
+const lambda=1+dt*D*k*k*(4*Math.cos(T*m/N)-4);
+const rows=[];
+for(const [name,sign] of [["A",0],["B",1],["C",-1]]){
+  const r=(x,y)=>name==="A"?0:mod(m*(x+sign*y),N);
+  const p=(x,y)=>T*r(x,y)/N;
+  const z=(x,y)=>[Math.cos(p(x,y)),Math.sin(p(x,y))];
+  let maxS=0,maxAmp=0,maxErr=0,total0=0,total1=0,matching=0;
+  for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){
+    const a=[r(x-2,y),r(x+2,y)].sort((u,v)=>u-v);
+    const b=[r(x,y-2),r(x,y+2)].sort((u,v)=>u-v);
+    if(a[0]!==b[0]||a[1]!==b[1])throw Error("multiset failure");
+    matching++;
+    for(let j=0;j<32;j++){
+      const alpha=T*j/32;
+      const s=k/4*(wrap(p(x-2,y)+alpha)+wrap(p(x+2,y)+alpha)-wrap(p(x,y-2)+alpha)-wrap(p(x,y+2)+alpha));
+      maxS=Math.max(maxS,Math.abs(s));
+    }
+  }
+  const expected=name==="A"?1:lambda;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const v=z(x,y),neighbors=[z(x-1,y),z(x+1,y),z(x,y-1),z(x,y+1)];
+    const out=v.map((a,j)=>a+dt*D*k*k*(neighbors.reduce((s,n)=>s+n[j],0)-4*a));
+    const s0=v[0]**2+v[1]**2,s1=out[0]**2+out[1]**2;
+    total0+=s0;total1+=s1;maxAmp=Math.max(maxAmp,Math.abs(Math.sqrt(s0)-1));
+    maxErr=Math.max(maxErr,Math.hypot(out[0]-expected*v[0],out[1]-expected*v[1]));
+  }
+  const ratio=total1/total0;
+  if(maxS>1e-12||matching!==784||maxAmp>1e-12||maxErr>1e-12||Math.abs(ratio-expected**2)>1e-12||(name!=="A"&&ratio>=.99))throw Error("frozen test failed");
+  rows.push({name,matching,angle_samples:32,observer_evaluations:matching*32,maxS,maxAmp,maxErr,mean0:total0/N**2,mean1:total1/N**2,ratio,expected:expected**2})
+}
+console.log(JSON.stringify({runtime:"ECMAScript V8 binary64",N,m,k,D,dt,lambda,rows,verdict:"PASS"}));
+```
+
+Only the printed-output adapter differs from the executed isolated evaluator. All numerical expressions and assertions are identical.
