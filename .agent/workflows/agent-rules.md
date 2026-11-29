@@ -4,7 +4,7 @@ These rules are binding for agents operating in this repository. They complement
 
 ## 1. Direct project-owner communication
 
-Codex communicates directly with the project owner. There is no required external ChatGPT supervisor or handoff loop.
+ChatGPT leads research and communicates directly with the project owner. Codex communicates directly on selected development tasks. Use the existing version-controlled evidence and handoff mechanisms when a selected task crosses workspaces; do not create a second research owner or require a redundant supervisor.
 
 Put owner-facing conclusions, questions, progress updates, requested copyable text, and final checkpoint summaries directly in the chat. Do not force the owner to retrieve ordinary communication from a generated temporary file.
 
@@ -50,7 +50,7 @@ Previously recorded ideas are provenance and candidate hypotheses, not validatio
 
 ## 5. High-reasoning lead and verification structure
 
-Use the fixed High reasoning configuration defined in `.agent/workflows/model-tool-routing.md`.
+Use the workspace and reasoning configuration defined in `.agent/workflows/model-tool-routing.md`.
 
 One lead agent owns the active question, frozen protocol, report, final synthesis, and repository diff. Independent verification is mandatory, but it may be established by a separately derived analytic check, second implementation, known-answer case, convergence or conservation study, intervention, ablation, null control, or another methodologically independent path. Supporting agents are optional and may be used only for genuinely separable checks when the runtime supports them.
 

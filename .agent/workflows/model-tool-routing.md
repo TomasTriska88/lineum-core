@@ -1,16 +1,16 @@
-# Fixed Lineum Codex Configuration and Execution Workflow
+# Lineum Scientific Workspace and Development Routing
 
 ## Purpose
 
 This workflow is the binding source of truth for the model, reasoning effort, processing speed, and scientific verification pattern used for Lineum work in `TomasTriska88/lineum-core`.
 
-Lineum research and repository work are performed directly in Codex. An external ChatGPT supervisor is not required for scientific reasoning, interpretation, experiment selection, repository execution, or claim review.
+Owner decision, 2026-11-29: Lineum scientific research is performed in ChatGPT, including question formulation, mathematical derivation, experiment design and execution, independent verification, interpretation, and durable research reporting. Codex is reserved for selected implementation and development tasks assigned to it by the project owner. Do not transfer a research lane to Codex merely because it requires computation, code, repository access, or high reasoning. A selected development task may support research through the same frozen report and evidence gates; it does not become a second scientific owner.
 
 If product labels change, preserve the reasoning role and scientific safeguards below rather than relying on obsolete names.
 
-## Fixed configuration
+## Fixed Codex development configuration
 
-Use one configuration for all Lineum work and do not switch it task by task:
+For development assigned to Codex, use the following configuration and do not switch it task by task:
 
 - model: the strongest available GPT-5.6 Sol-tier model;
 - reasoning effort: `high`;
@@ -18,13 +18,13 @@ Use one configuration for all Lineum work and do not switch it task by task:
 - repository: `TomasTriska88/lineum-core`;
 - default branch: `develop`.
 
-High is the fixed repository-wide reasoning level. Do not reduce reasoning below High or escalate to Max or Ultra merely because an individual task appears easy, difficult, tightly coupled, urgent, or inexpensive. A different reasoning level requires an explicit project-owner change to this repository-wide policy.
+High is the fixed Codex development reasoning level. Do not reduce reasoning below High or escalate to Max or Ultra merely because an individual development task appears easy, difficult, tightly coupled, urgent, or inexpensive. A different reasoning level requires an explicit project-owner change to this Codex development policy.
 
 Do not enable fast mode. Standard speed preserves the selected model and reasoning level while avoiding the disproportionate credit cost of fast processing. Tool execution, builds, tests, and simulations may dominate wall-clock time and are not necessarily accelerated by model fast mode.
 
-## Codex is the primary scientific workspace
+## ChatGPT is the primary scientific workspace
 
-Codex owns the complete Lineum research cycle:
+ChatGPT owns the complete Lineum research cycle:
 
 1. repository and evidence retrieval;
 2. formulation of the scientific question;
@@ -37,7 +37,7 @@ Codex owns the complete Lineum research cycle:
 9. selection of the next discriminating step;
 10. bounded promotion into code or whitepapers.
 
-Codex output is not automatically correct merely because it was produced at High reasoning effort. Every material conclusion remains subject to the repository evidence gates.
+Use the strongest appropriate reasoning available in ChatGPT for research; do not claim a model or effort setting that cannot be verified. No model output is automatically correct merely because it was produced at high reasoning effort. Every material conclusion remains subject to the repository evidence gates.
 
 ## High-reasoning scientific verification model
 

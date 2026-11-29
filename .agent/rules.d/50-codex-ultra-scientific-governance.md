@@ -1,15 +1,15 @@
-# Fixed Codex High Scientific Governance
+# Scientific Governance and Codex Development Configuration
 
 **Status:** Binding supplement to `.agent/rules.md`.
-**Path note:** The legacy filename is retained for stable rule discovery and lexical ordering. Its binding configuration is High reasoning, not Ultra.
+**Path note:** The legacy filename is retained for stable rule discovery and lexical ordering. The scientific evidence gates remain binding; the fixed Codex configuration is High reasoning, not Ultra.
 
 ## Fixed operating configuration
 
-All Lineum work in this repository uses the strongest available GPT-5.6 Sol-tier model, High reasoning effort, and standard processing speed on the `develop` branch unless the project owner explicitly changes this repository-wide policy.
+The binding workspace and model configuration is defined in `.agent/workflows/model-tool-routing.md`. ChatGPT leads all scientific research; Codex is reserved for selected development tasks assigned by the project owner.
 
-Do not switch below High, escalate to Max or Ultra, enable fast processing, or change models on a task-by-task basis. If product labels change, use the nearest equivalent high-reasoning mode at standard speed.
+Apply the fixed High configuration and standard speed to Codex development according to that workflow.
 
-Codex is the primary scientific and repository workspace. No external ChatGPT supervisor is required.
+Scientific evidence gates apply equally in either environment.
 
 ## One scientific owner
 
