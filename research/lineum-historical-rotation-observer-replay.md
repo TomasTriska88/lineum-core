@@ -428,3 +428,74 @@ Source pin: develop ee0b121783ec64720eedd544e5df865a032de122, lineum_core/math.p
 Freeze N=9 square grid, kappa=.5, dt=1, D=.05, drift=-.004, rho=.0001, cap=10. Three fixed Phi maps: all zero, uniform 1, linear Phi(x,y)=.1*x. Identical initial psi=0 in every cell. Compare paired mu maps: all zero versus a unit spike at (4,4). The Phi gradient in both axes follows the current numpy gradient convention (one-sided at edges, centered in interior); diffusion periodic LAP4. Implement direct array calculation of pre-coupling imaginary psi output, since real component is exactly zero in these fixtures. No noise or mode-coupling contribution within this measured substep. For zero and uniform Phi all paired outputs must be exactly zero. For linear Phi independent scalar oracle: u(m)=.995*(-.004*.1*.5*(1+m))/(1+abs(-.004*.1*.5*(1+m))/10); delta=u(1)-u(0); w=.05*.5^2. Difference at spike center = (1-4*w)*delta; at four axial neighbours = w*delta; elsewhere zero. Require maximum absolute error <=1e-12; exactly 5 cells with abs(delta_psi)>1e-12 on linear map, nonzero at center >1e-6. Sum of response differences must equal delta within 1e-12. For prescribed e_psi=0, separately apply exact mu decay/freeze on the spike for 1,10,100 steps, check against (1-rho)^n or 1, tolerance 1e-12 and zero other cells. As positive transport witness, a separate engineered three-site internal-coordinate chain with symmetric nearest-neighbour hopping coefficient .1, reflecting endpoints and initial [1,0,0], must yield [0.9,0.1,0] after one explicit step and [0.82,0.17,0.01] after two, preserve sum 1 within 1e-12. This is a deliberately constructed analogy, not a Core candidate law or matched physical benchmark.
 
 Interpretation frozen: passing establishes conditional activation and ordinary spatial redistribution through Psi, plus static memory in the zero-activity limit, not autonomous propagation in mu or a third spatial coordinate. It does not rule out an emergent effective geometry involving all four fields in other regimes. Distinguish absence of explicit mu-neighbour transport from possible indirect transport or global threshold effects. No conclusion that mu is redundant. The next causal discriminator requires bounded full coupled trajectories and matched field/history controls, independent transfer/readout rather than mere state variation. Existing private research remains separate. No runtime or law change.
+
+## 16. Mu conditional response: executed result (v0.6.1)
+
+**Status:** PASS of frozen component controls; autonomous additional coordinate not established; emergent coupled geometry remains OPEN.
+**Protocol:** a2886ddf9b107fba332954654d754c7e7779ef38, Section 15.
+**Execution:** ECMAScript V8 binary64, isolated source-derived arithmetic, no full Core simulation. All declared assertions passed. No tuning or changes to protocol.
+
+| Phi fixture | centre response difference | axial neighbour difference | responding cells | sum of differences | maximum oracle error |
+|---|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 0 | 0 |
+| uniform 1 | 0 | 0 | 0 | 0 | 0 |
+| linear | -0.00018903865752931725 | -0.0000024873507569646975 | 5 | -0.00019898806055717604 | 2.710505431213761e-20 |
+
+Linear fixture: base centre imaginary Psi -0.0001989960200795984; spike centre -0.00038803467760891564. Independent scalar source delta -0.0001989880605571761; reciprocal diffusion weight 0.0125. Real parts identically zero by construction. The isolated pre-coupling substep spreads the locally modified response to the four adjacent XY cells. No extra-axis transport or independent Mu movement follows. Zero and uniform Phi controls produce identically zero Psi with both Mu maps.
+
+Zero prescribed squared-Psi norm, Mu spike after 1, 10, 100 steps: when enabled 0.9999, 0.9990004498800209, 0.9900493386913705; when disabled all 1. No other cell becomes nonzero. Largest discrepancy against geometric-decay formula 1.4432899320127035e-15. Engineered internal chain control yields [0.9,0.1,0] and [0.8200000000000001,0.17,0.010000000000000002]. Sum preserved within tolerance. The latter is a known-answer construction showing explicit layer-to-layer exchange, not spontaneous geometry or a proposed Core modification.
+
+**Decision:** Mu is local history and modulates response to the Phi terrain; its update has no explicit neighbour-to-neighbour transport. In the zero-activity limit it remains in place or decays. In the selected nonzero-gradient fixture, adding a Mu trace changes ordinary XY Psi response; the trace alone in the zero or uniform Phi fixture does not initiate movement from zero Psi. These are bounded facts about source-derived components, not general claims about nonlinear coupled dynamics. Mu can influence effective connectivity without serving as an independent coordinate. No conclusion that it is unnecessary. The owner's joint-field emergent geometry hypothesis remains open; it requires intervention/readout on bounded coupled trajectories, distinguishing phase/amplitude, gain/loss, memory and actual connectivity, and matching full field histories. No full repository test, CI acceptance, runtime integration or canonical promotion performed.
+
+### Reproduction of the executed arithmetic check
+
+```javascript
+const N=9,k=.5,dt=1,D=.05,drift=-.004,rho=.0001,cap=10,c=4;
+const grid=fn=>Array.from({length:N},(_,y)=>Array.from({length:N},(_,x)=>fn(x,y)));
+const mod=i=>(i+N)%N;
+const spike=grid((x,y)=>x===c&&y===c?1:0),zero=grid(()=>0);
+const w=D*k*k*dt;
+function calc(phi,mu){
+ const pre=grid((x,y)=>{
+ const lo=Math.max(0,x-1),hi=Math.min(N-1,x+1),g=(phi[y][hi]-phi[y][lo])/(hi-lo);
+ const b=drift*g*k*(1+mu[y][x]);
+ return dt*b/(1+Math.abs(b)/10)*(1-.005*dt);
+ });
+ return grid((x,y)=>pre[y][x]+w*(pre[mod(y-1)][x]+pre[mod(y+1)][x]+pre[y][mod(x-1)]+pre[y][mod(x+1)]-4*pre[y][x]));
+}
+const u=m=>.995*(-.004*.1*.5*(1+m))/(1+Math.abs(-.004*.1*.5*(1+m))/10);
+const delta=u(1)-u(0);
+const rows=[];
+for(const [name,phi] of [["zero",zero],["uniform",grid(()=>1)],["linear",grid(x=>.1*x)]]){
+ const a=calc(phi,zero),b=calc(phi,spike);
+ const diff=grid((x,y)=>b[y][x]-a[y][x]);
+ let maxError=0,nonzero=0,sum=0;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const d=Math.abs(x-c)+Math.abs(y-c);
+  const expected=name==="linear"?(d===0?(1-4*w)*delta:d===1?w*delta:0):0;
+  maxError=Math.max(maxError,Math.abs(diff[y][x]-expected));
+  if(Math.abs(diff[y][x])>1e-12)nonzero++;
+  sum+=diff[y][x];
+ }
+ if(maxError>1e-12||Math.abs(sum-(name==="linear"?delta:0))>1e-12||nonzero!==(name==="linear"?5:0)|| (name==="linear"?Math.abs(diff[c][c])<=1e-6:[...a.flat(),...b.flat()].some(x=>x!==0)))throw Error("frozen phi gate");
+ rows.push({name,center:diff[c][c],neighbor:diff[c][c+1],nonzero,sum,maxError,baseCenter:a[c][c],spikeCenter:b[c][c]});
+}
+const memory=[];
+for(const enabled of [false,true])for(const n of [1,10,100]){
+ let m=spike.map(r=>r.slice());
+ for(let i=0;i<n;i++)m=m.map(r=>r.map(v=>enabled?Math.max(0,Math.min(cap,v-v*rho*dt)):v));
+ const expected=enabled?(1-rho*dt)**n:1;
+ const error=Math.abs(m[c][c]-expected),other=m.flat().filter((v,i)=>i!==c*N+c&&v!==0).length;
+ if(error>1e-12||other!==0)throw Error("memory gate");
+ memory.push({enabled,n,center:m[c][c],expected,error,other});
+}
+let chain=[1,0,0];const layers=[];
+for(const expected of [[.9,.1,0],[.82,.17,.01]]){
+ chain=chain.map((v,i)=>v+.1*((i>0?chain[i-1]-v:0)+(i<2?chain[i+1]-v:0)));
+ if(chain.some((v,i)=>Math.abs(v-expected[i])>1e-12)||Math.abs(chain.reduce((s,v)=>s+v,0)-1)>1e-12)throw Error("chain gate");
+ layers.push(chain);
+}
+console.log(JSON.stringify({runtime:"ECMAScript V8 binary64",w,delta,rows,memory,layers,verdict:"PASS"}));
+```
+
+Only the printed-output adapter differs from the executed isolated evaluator. All numerical expressions and assertions are identical.
