@@ -241,3 +241,103 @@ Analytic control: unit-amplitude planar phase theta=kx*x+ky*y on the interior, |
 Historical readout comparison: exact recovery script blob 8ec8114420ca4ca67e43e0fc667ec01d1b781dc0; insert a read-only callback at the same unique pre-particle-injection location at steps 1,25,100,1000. Require original four archive hashes to pass before accepting historical metrics. On interior cells [2:-2,2:-2], Q from six pair distances of radius-two phases, G from their principal differences to center as above, A=abs(gx2-gy2) where gx2 and gy2 are the squared differences to center averaged over opposite pairs and divided by 4. W=1 if any of the four adjacent elementary plaquettes has nonzero integer winding (wrapped directed nearest-neighbour links). Record Pearson r(Q,G), r(Q,A), mean Q for W=0 and W=1, W fraction, and Jaccard overlap between top 10% Q and top 10% G (stable descending ordering by flattened row-major index, k=floor(0.1*N)). Require Q nonnegative within 1e-12, Q invariance under common shift .37 <=1e-12 and exact interval integration agreement <=1e-12 on 16 fixed interior locations (array indices 0,31,62,93 in each dimension of the cropped map). Record all four snapshots; correlations are descriptive only, no fitted threshold, no causal or statistical significance claim. If archive hash or invariant check fails, stop historical interpretation and preserve the failure. No runtime/production changes.
 
 Interpretation: Q different from G on matched ramp directions establishes orientation selectivity, not emergent channels. Historical association or low overlap is not independent predictive utility. The subsequent bounded transport experiment must include directional gradients, not just scalar G, as a competitor.
+
+## 12. Matched-gradient direction and frozen-field comparison: result (v0.4.1)
+
+**Status:** PASS_MATHEMATICAL_AND_ARCHIVAL_READOUT_SCREEN. Orientation selectivity demonstrated; independent transport utility UNRESOLVED.  
+**Protocol:** Section 11, preregistration commit 5929753cfa09de04e989846a39c68b1e9b456fdb.  
+**Execution:** isolated CPython 3.13.5, NumPy 2.3.5, SciPy 1.17.0, with byte-exact historical recovery script blob 8ec8114420ca4ca67e43e0fc667ec01d1b781dc0. Instrumented replay SHA-256 1ae1494842f37fe890df15ce35111f427b60fc41744c382dd49a10514adffc0c. First runtime initialization failed without an execution result; the complete retry succeeded. The original four archive SHA-256 assertions all passed. No changes to the historical update, thresholds, or sampling. No current engine, private system, production, or whitepaper modification.
+
+Analytic derivation: for a>=b>=0 and a+b<pi, 2a<pi, write F(d)=d*(2*pi-d). The two within-pair differences are 2a and 2b; the four cross-pair differences are a-b and a+b, each twice. Thus Q=(kappa/4)^2*[2F(a-b)+2F(a+b)-F(2a)-F(2b)]=(kappa/4)^2*4*pi*(a-b). The quadratic terms cancel. With a=2*max(abs(kx),abs(ky)), b=2*min(...), Q=pi*kappa^2/2*abs(abs(kx)-abs(ky)). A uniform plane ramp therefore produces an axis-dependent diagnostic despite identical scalar gradient magnitude and zero winding. This proof assumes the stated interior stencil and small phase increments; no continuum rotational-invariance claim.
+
+| Ramp angle (degrees) | G | Q pair | Q interval | Q analytic |
+|---:|---:|---:|---:|---:|
+|0|0.01999999999999999|0.0785398163397449|0.07853981633974481|0.07853981633974483|
+|22.5|0.020000000000000007|0.04250544230926848|0.0425054423092685|0.04250544230926846|
+|45|0.019999999999999983|2.7755575615628914e-17|0|1.0899589056276974e-17|
+|67.5|0.020000000000000004|0.042505442309268476|0.042505442309268504|0.042505442309268456|
+|90|0.01999999999999999|0.07853981633974488|0.07853981633974481|0.07853981633974483|
+
+All five ramp controls passed. The scalar-gradient magnitude is identical to numerical precision while the diagonal diagnostic is zero within tolerance.
+
+Historical trajectory: 15,376 interior cells per snapshot. G is scalar radius-two gradient strength; A is directional difference; W is the adjacent-plaquette winding indicator. The ten-percent selection contains 1,537 cells. All 64 fixed interval checks and full-map common-phase shift checks passed; four original archive hashes passed exactly. Raw metrics:
+
+| Step | Q min | max shift error | max interval error | Pearson Q,G | Pearson Q,A | mean Q W=0 | mean Q W=1 | W fraction | top intersection | Jaccard |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|0.002217838300095698|3.885780586188048e-16|1.6653345369377348e-16|0.007787201567611548|0.5790973424258331|0.2047599278324048|0.20500488767038352|0.7191727367325702|39|0.012850082372322899|
+|25|0.0010565937179718293|3.608224830031759e-16|1.3877787807814457e-16|0.3335480454498398|0.5791270166769839|0.13615498475898677|0.1611592314797729|0.13677159209157128|243|0.08583539385376192|
+|100|5.170394617357542e-05|4.198030811863873e-16|9.020562075079397e-17|0.5455125142649682|0.7480010481144628|0.06574643854389293|0.1239889950631488|0.03414412070759625|567|0.22616673314718788|
+|1000|4.675903975500523e-05|3.0357660829594124e-16|1.734723475976807e-16|0.6116581545205294|0.7242639009748072|0.021594919469176483|0.12902028289944228|0.003121748178980229|1022|0.4980506822612086|
+
+**Decision:** Q is not equivalent to scalar circular-gradient strength and is not a map of vortices. Its association with directional gradient contrast is stronger than its association with scalar gradient magnitude at all four tested snapshots. A late association with winding is descriptive only, with severe imbalance in winding-positive cells; it does not demonstrate vortex identity or transport. Reference invariance is not spatial orientation invariance. The matched-gradient ramp counterexample rules out interpreting raw Q as orientation-independent structure strength. It does not show that Q is useless as a directional readout on a discrete grid. Nor does a correlation below one establish added predictive information over full local phase differences: Q is algebraically derived from those differences. The four samples are dependent and the historical dynamics run away in amplitude. No causality, learned channels, gravity, stability, or general physical law is inferred.
+
+**Next gate:** do not change the historical observer or current curl law. On bounded current-Core dynamics, derive an actual update-specific transport observable and compare Q against scalar and directional circular-gradient controls, amplitude/terrain controls, matched orientation, and held-out initial fields. Separate a diagnostic of local phase arrangement from causal connectivity. Freeze a distinct transport protocol in this owning report before executing; avoid duplicate previous transport studies. Full repository test suite not run; this is isolated research arithmetic and replay only.
+
+### Reproduction of the executed check
+
+Use the exact existing companion as the input file. Save the code below as a standalone probe and invoke `python -u probe.py /path/to/scripts/research/historical_rotation_observer_replay.py`. The source loading adapter replaces the in-session byte literal used in execution; all numerical expressions, sampling, and assertions are preserved.
+
+```python
+import numpy as np, scipy, sys, hashlib, json
+from pathlib import Path
+src = Path(sys.argv[1]).read_bytes()
+blob = hashlib.sha1(b'blob '+str(len(src)).encode()+b'\0'+src).hexdigest()
+print(sys.version, np.__version__, scipy.__version__, blob)
+assert blob=="8ec8114420ca4ca67e43e0fc667ec01d1b781dc0"
+T=2*np.pi
+c=np.array([.125,.125,-.125,-.125])
+def wrap(x):
+    return (x+np.pi)%T-np.pi
+def pair(t):
+    q=np.zeros_like(t[0])
+    for i in range(4):
+        for j in range(i+1,4):
+            d=(t[i]-t[j])%T
+            q-=c[i]*c[j]*d*(T-d)
+    return q
+def interval(t):
+    cuts=np.sort(np.r_[0,T,(np.pi-t)%T])
+    lo=cuts[:-1]; hi=cuts[1:]
+    s=c@wrap(t[:,None]+(lo+hi)[None,:]/2)
+    return float(np.sum((hi-lo)/T*s*s))
+ramps=[]
+for beta in [0,np.pi/8,np.pi/4,3*np.pi/8,np.pi/2]:
+    kx,ky=.2*np.cos(beta),.2*np.sin(beta)
+    t=np.array([-2*kx,2*kx,-2*ky,2*ky])
+    g=float(np.mean(wrap(t)**2)/4)
+    q=float(pair(t))
+    qi=interval(t)
+    a,b=sorted([2*abs(kx),2*abs(ky)],reverse=True)
+    expected=np.pi*.5**2*(a-b)/4
+    assert abs(q-expected)<1e-12 and abs(qi-expected)<1e-12 and abs(g-.02)<1e-12
+    ramps.append(dict(beta=float(beta),G=g,Q=q,interval=qi,analytic=float(expected)))
+assert ramps[2]["Q"]<=1e-12 and ramps[0]["Q"]>1e-6 and ramps[-1]["Q"]>1e-6
+print("RAMPS",json.dumps(ramps),flush=True)
+rows=[]
+def observe(t,p,k):
+    center=p[2:-2,2:-2]
+    arms=np.stack([p[2:-2,:-4],p[2:-2,4:],p[:-4,2:-2],p[4:,2:-2]])
+    q=pair(arms)
+    shifted=pair(wrap(arms+.37))
+    delta=wrap(arms-center)**2/4
+    g=delta.mean(axis=0)
+    a=np.abs(delta[:2].mean(axis=0)-delta[2:].mean(axis=0))
+    x=wrap(np.roll(p,-1,axis=1)-p)
+    y=wrap(np.roll(p,-1,axis=0)-p)
+    w=np.rint((x+np.roll(y,-1,axis=1)-np.roll(x,-1,axis=0)-y)/T).astype(int)
+    w=((w!=0)|(np.roll(w,1,axis=0)!=0)|(np.roll(w,1,axis=1)!=0)|(np.roll(np.roll(w,1,axis=0),1,axis=1)!=0))[2:-2,2:-2]
+    shift=float(np.max(np.abs(q-shifted)))
+    integ=max(abs(q[y,x]-interval(arms[:,y,x])) for y in [0,31,62,93] for x in [0,31,62,93])
+    assert np.min(q)>=-1e-12 and shift<=1e-12 and integ<=1e-12
+    topk=int(.1*q.size)
+    sq=set(np.argsort(-q.ravel(),kind="stable")[:topk])
+    sg=set(np.argsort(-g.ravel(),kind="stable")[:topk])
+    row=dict(step=t,n=q.size,Q_min=float(q.min()),shift_error=shift,interval_error=float(integ),r_QG=float(np.corrcoef(q.ravel(),g.ravel())[0,1]),r_QA=float(np.corrcoef(q.ravel(),a.ravel())[0,1]),mean_Q_W0=float(q[~w].mean()),mean_Q_W1=float(q[w].mean()) if w.any() else None,W_fraction=float(w.mean()),top_jaccard=len(sq&sg)/len(sq|sg),top_intersection=len(sq&sg))
+    rows.append(row)
+    print("MAP",json.dumps(row),flush=True)
+needle=b'    particles = (amp > 0.12) & (amp == maximum_filter(amp, size=3))\n'
+assert src.count(needle)==1
+instrumented=src.replace(needle,b'    if i+1 in (1, 25, 100, 1000):\n        observe(i+1, phase, kappa)\n'+needle)
+print("INSTRUMENTED",hashlib.sha256(instrumented).hexdigest(),flush=True)
+exec(compile(instrumented,'historical_rotation_observer_replay.py','exec'),{'observe':observe})
+```
