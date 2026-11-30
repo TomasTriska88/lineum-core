@@ -1042,3 +1042,94 @@ Since Re(w_plus) and Re(w_minus) are each at least A-B=3/4 at every site and eve
 **Model comparison and limitation:** Section 32 already gives an exact non-winding intensity contrast at fixed total squared norm. The external experiments distinguish core location from direction-sensitive flow and trajectory evidence; they also show why near cancellation, dissipation and confinement matter. Consequently a density-only readout or an aggregate count is insufficient for the current orientation question. The empirical observations motivate signed winding/phase-current and core trajectory measurements as distinct comparison dimensions, but are not evidence that Lineum has a physical velocity, that its squared norm is kinetic energy, or that its scalar feedback measures circulation. The existing wake/attraction and path-identity studies retain ownership of pair-interaction claims; no new pair protocol is selected here. The exact numerical values in the paper characterize its own experimental regime, not a Core acceptance threshold.
 
 **Next gate:** the scoped public empirical comparison now has a primary experiment reference and a counterexample to universal translation. Complete remaining owning-report and cross-repository provenance intake before freezing the Section 32 existing-field control. Do not select or run a native object experiment on these observations alone. No new equations, fields, production, whitepaper or P2 work; no tests/CI executed. ClickUp unsynchronized. This is a source comparison checkpoint, not a numerical PASS.
+
+## 34. Frozen native first-step non-winding control (v0.11.8)
+
+**Status: PREREGISTERED, NOT RUN.** 2026-11-30; run ID rotation-nonwinding-native-step-20261130-v1. Scope deliberately restricted to implementation verification of the already-derived Section 32 witness and its first scalar writes; not the subsequent vortex/object-level experiment, long-time memory, or P2. The public field-native phase-cohesion fixture uses a different one-dimensional synchronization law, the collective/wake preregistration owns object identity and pair response, and the historical cross-question synthesis owns broad history discrimination. None supplies this matched first-step witness. The existing public wave tests cover norm, reversal, smoke and aggregate Mu validation, not the matched non-winding conjugate scalar-write comparison. No private source, paths or findings imported. Broader ownership/novelty gates remain open for the later object experiment.
+
+**Source/environment:** public lineum_core/math.py at 15f54a3c80e7aa4cb65b5c2ca5958e2f630ab116, Git blob bb877021810691223a0eb960a45493a2e351112a. Extract exact UTF-8 lines 202-246, 282-343, 469-759 inclusive: for each range join lines with LF and append LF, then join ranges with LF. Expected length 16283 bytes; raw SHA-1 e05a5684e4747698f8569808f1270e7129829280. No modifications to extracted physics. Use existing isolated Python/NumPy/PyTorch CPU runtime; no checkout, dependencies installation, live process or deployment. Direct local raw-source retrieval failed DNS; authorized read connector supplied the pinned fragments. Only the device-selection policy is replaced by a CPU-only shim; invoke exact extracted _step_pytorch, not the entire repository/public dispatch. Record actual versions and exit status; no full-suite/CI claim.
+
+**Frozen comparison:** 8x8, LAP4, one dt=1 step, uniform kappa=1, initial Phi=Mu=0, noise and drift off, no PML/filter/projection, fallback Phi reaction (no mode coupling), no Phi diffusion or relative Mu threshold. Two conjugate states per case; amplitude 1 and imaginary modulation 1/4, dimensionless. Five cases, ten native calls: wave with D=pi/4 and D=1/16, diffusion with D=1/16, constant wave and constant diffusion. The diffusion control uses a small explicit step rather than the larger unitary wave illustration. Full expected arrays from closed-form eigenmode algebra, not a second invocation of the native code: wave intensity separation max sin(2D) for nonconstant pair, diffusion and constant pair intensity separation zero; first Phi and Mu writes scale intensity by 0.1792 and 0.0049995 respectively. Uniform positive real part excludes phase zeros and winding. Freeze error tolerance 1e-12, pair sum tolerance 1e-10, min real >0.7, no cap/fold/NaN. Reject any failed gate rather than retune. This establishes only a first-step non-winding confound if successful, not direction-specific rotation or persistent memory. No simulation outcome yet.
+
+**Executable method:** save the exact following Python block as verify_control.py (LF, final LF), raw runner SHA-1 ab5bd3ee92a696a8452917b8391de3046f82e361; invoke python verify_control.py verified_math_fragment.py. Output one JSON receipt; preserve all five rows and run/exit receipt in a following section of this same authoritative report before any new consequential action. If interrupted or a hash/import/gate fails, resume the same run ID and record the precise failure; do not broaden the test or change thresholds. Temporary workspace only, durable output location this report. Source and runner hashes must match before accepting an outcome.
+
+```python
+import hashlib, json, math, sys, platform
+from pathlib import Path
+from dataclasses import dataclass
+from typing import Dict, Any
+import numpy as np
+import torch
+
+src = Path(sys.argv[1]).read_bytes()
+assert hashlib.sha1(src).hexdigest() == "e05a5684e4747698f8569808f1270e7129829280"
+assert len(src) == 16283
+class CPU:
+    @staticmethod
+    def get_device():
+        return torch.device("cpu")
+ns = dict(np=np, torch=torch, dataclass=dataclass, Dict=Dict, Any=Any,
+          ExecutionPolicy=CPU)
+exec(compile(src, "verified_math_fragment.py", "exec"), ns)
+torch.set_num_threads(1)
+torch.use_deterministic_algorithms(True)
+N = 8
+c0 = np.tile([1., 0., -1., 0., 1., 0., -1., 0.], (N, 1))
+cases = [
+    ("wave_peak", "wave_baseline", math.pi/4, False),
+    ("wave_small", "wave_baseline", 1/16, False),
+    ("diff_small", "diffusion", 1/16, False),
+    ("wave_constant", "wave_baseline", math.pi/4, True),
+    ("diff_constant", "diffusion", 1/16, True),
+]
+rows = []
+for name, mode, D, constant in cases:
+    c = np.ones((N,N)) if constant else c0
+    cfg = ns["CoreConfig"](dt=1., psi_diffusion=D, phi_diffusion=0., physics_mode_psi=mode,
+        reaction_strength=.0007, drift_strength=0., disable_quantum_noise=True,
+        wave_lpf_enabled=False, disable_pml=True, use_mode_coupling=False,
+        use_mu=True, mu_peak_cutoff_ratio=0., mu_eta=.005, mu_rho=.0001,
+        fold_scope="none", fold_mode="baseline", stencil_type="LAP4")
+    actual, predicted, errors = [], [], []
+    for sign in (1, -1):
+        z = 1. + sign*0.25j*c
+        state = dict(psi=z.copy(), phi=np.zeros((N,N)),
+                     kappa=np.ones((N,N)), mu=np.zeros((N,N)))
+        out = ns["_step_pytorch"](state,cfg)
+        if mode == "wave_baseline":
+            w = 1.+sign*.25j*c*np.exp(-2j*D*(not constant))
+        else:
+            w = .995*(1.+sign*.25j*c*(1.-2*D*(not constant)))
+        e = np.abs(w)**2
+        expect = dict(psi=w, phi=.1792*e, mu=.005*(1.-.0001)*e,
+                      kappa=np.ones((N,N)))
+        err = max(float(np.max(np.abs(out[k]-expect[k]))) for k in expect)
+        assert err < 1e-12
+        assert out["telemetry"]["cap_triggers"] == 0
+        assert out["telemetry"]["fold_triggers"] == 0
+        assert not out["telemetry"]["is_nan"]
+        assert float(np.min(out["psi"].real)) > .7
+        actual.append(out)
+        predicted.append(expect)
+        errors.append(err)
+    p,m=actual
+    delta=np.abs(p["psi"])**2-np.abs(m["psi"])**2
+    expected_delta=np.abs(predicted[0]["psi"])**2-np.abs(predicted[1]["psi"])**2
+    assert float(np.max(np.abs(delta-expected_delta))) < 1e-12
+    assert abs(float(delta.sum())) < 1e-10
+    maxima=[float(np.max(np.abs(p[k]-m[k]))) for k in ("phi","mu")]
+    expected_max=float(np.max(np.abs(expected_delta)))
+    assert abs(maxima[0]-.1792*expected_max)<1e-12
+    assert abs(maxima[1]-.0049995*expected_max)<1e-12
+    rows.append(dict(case=name, intensity_diff=float(np.max(np.abs(delta))),
+        phi_diff=maxima[0], mu_diff=maxima[1], sum_diff=float(delta.sum()),
+        max_error=max(errors), min_real=min(float(np.min(v["psi"].real)) for v in actual),
+        intensity_row=delta[0].tolist()))
+assert len(rows)==5
+print(json.dumps(dict(run_id="rotation-nonwinding-native-step-20261130-v1",
+    source_sha1=hashlib.sha1(src).hexdigest(), runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    python=platform.python_version(), numpy=np.__version__, torch=torch.__version__,
+    machine=platform.machine(), rows=rows, completed=True),sort_keys=True,allow_nan=False))
+```
+
+**Next gate:** execute exactly the above bounded control and independently verify the receipt; persist result before selecting any broader native-trajectory or object protocol. No equations, whitepapers, CI, P2, product or task changes. ClickUp unsynchronized.
