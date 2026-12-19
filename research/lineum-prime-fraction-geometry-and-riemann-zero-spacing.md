@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.9\
+**Version:** 0.1.10\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -592,3 +592,9 @@ At public Core commit `8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255`, a tracked-tree
 [Public retained-package recovery report](https://github.com/TomasTriska88/lineum-core/blob/8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255/research/foundations/lineum-p2-retained-package-recovery.md), blob `7bad64812b9933dcc2e2af66ce865a301c3349c1`, §§38–40, supersedes the older availability limitation in Checkpoint 6. The original source and archive provenance were recovered; bookkeeping passed across fourteen schedule/family cells and 168 seed rows, and the original runner passed static checks. Those are archive and syntax receipts, not proof of a replay. The recorded historical dependency/runtime match and random-stream equivalence remain unresolved. The [public programme ledger](https://github.com/TomasTriska88/lineum-core/blob/8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255/research/foundations/lineum-root-programme-continuity-and-impact-ledger.md#L351) still lists P4 as open; no independently verified receipt for that exact intervention was located at this checkpoint.
 
 **Impact and next permitted action:** archive recovery supports repeatable intake, but does not support a recurrence measurement or an association with zeta. The verified source package is not the missing `spec7_true` time series. Check availability of a compatible isolated historical runtime and freeze the original random-stream/baseline verification before initiating a trajectory replay. Preserve the existing P2/P4 gate, do not treat static checks as a trajectory replay, and do not start a scored zeta comparison from the snapshot. No changes to Core equations or whitepapers.
+
+## Checkpoint 9 — isolated compatibility check (2026-12-19)
+
+**Version:** 0.1.10. CPython 3.11.15 and NumPy 1.26.4 were imported together on Windows x86-64 in an isolated workspace. The official PyPI wheel was checked against its published SHA-256 before extraction. A small independent arithmetic smoke test passed; no system package or live service was changed. SciPy and the full historical solver stack were not checked in this step.
+
+This establishes that the minimal pair can run, not that it reproduces the retained run. Before any historical trajectory replay, lock the exact archived runner, configuration and saved reference. Verify the original fixed simulation inputs against the retained baseline with no changes to architecture, parameters or reference selection after inspecting the output. Record an explicit match, mismatch, or unavailable reference. A mismatch or missing reference blocks treating a later trajectory as a replay. Do not start a zero-spacing comparison from the final-frame export or mark P4 as validated on this evidence.
