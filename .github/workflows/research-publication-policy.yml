@@ -1,0 +1,36 @@
+name: Research publication policy
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - '.agent/rules.md'
+      - '.agent/rules.d/**'
+      - '.agent/workflows/git-policy.md'
+      - 'tests/test_research_publication_policy.py'
+      - '.github/workflows/research-publication-policy.yml'
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - '.agent/rules.md'
+      - '.agent/rules.d/**'
+      - '.agent/workflows/git-policy.md'
+      - 'tests/test_research_publication_policy.py'
+      - '.github/workflows/research-publication-policy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify policy and regression cases
+        run: python -B -m unittest discover -s tests -p test_research_publication_policy.py -v
