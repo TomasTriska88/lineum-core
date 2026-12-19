@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.28\
+**Version:** 0.1.29\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1059,4 +1059,16 @@ def main():
             rows.append(dict(mu=on,fixture=j,coarse=c,fine=f,matched=pair(c,f)))
     print(json.dumps(dict(controls=receipt,rows=rows),sort_keys=True))
 if __name__=='__main__':main()
+```
+
+## Checkpoint 29 — spatial profile changed but did not return
+
+Executed frozen Checkpoint 28 from `2fc762416294548c362a82e8f0d4089643be5b3c` in an isolated cloud Python workspace. Exact Core and harness pins matched. Two executions produced byte-identical receipts under `cmp`; this is repeatability in one runtime, not independent reproduction. The synthetic repeated control produced four returns; the one-excursion control exactly one; static shape, offset-only, and monotonic drift produced zero. The uniform control was explicitly invalid and the synthetic mismatched pair was rejected. All six physical pairs were finite and below the configured caps through t=64. All twelve trajectories left their reference profile by the registered rule, but none returned. The maximum measured deviation for each occurred at the endpoint in this window; at that point the tested profiles differed from their references by about 20–40% in the registered centered norm. No convergence or identity of spatial objects is inferred.
+
+**Decision:** zero of six matched pairs; no native return intervals to compare. This closes the registered early-time return test for these fixtures, not the general question of whether other regimes can exhibit recurrence. Do not equate growth with a rhythm or retune thresholds against this result. A further native recurrent-regime proposal requires independently justified field dynamics and its own preregistration, not arithmetic inputs, post hoc selection or another late/clipped run. The critical-line proof does not change this evidence gate. No arithmetic data, full-repository test, whitepaper or public site change.
+
+Exact receipt (single JSON line plus LF), SHA-256 `bb30716b02de3a4a94bae20059cbfdfafa6dedf7feb951f05148b7d4a6991752  receipt.json`:
+
+```json
+{"controls": {"constant": {"departures": [], "returns": [], "valid": false}, "drift_out": {"departures": [10], "final": 1.28, "maximum": 1.28, "returns": [], "valid": true}, "offset_only": {"departures": [], "final": 0.0, "maximum": 0.0, "returns": [], "valid": true}, "one_excursion": {"departures": [23], "final": 0.0, "maximum": 0.35, "returns": [113], "valid": true}, "repeated": {"departures": [6, 38, 70, 102], "final": 0.0, "maximum": 0.35, "returns": [29, 61, 93, 125], "valid": true}, "static": {"departures": [], "final": 0.0, "maximum": 0.0, "returns": [], "valid": true}}, "rows": [{"coarse": {"departures": [47], "final": 0.34939165, "maximum": 0.34939165, "returns": [], "valid": true}, "fine": {"departures": [44], "final": 0.35509445, "maximum": 0.35509445, "returns": [], "valid": true}, "fixture": 0, "matched": false, "mu": false}, {"coarse": {"departures": [57], "final": 0.26570141, "maximum": 0.26570141, "returns": [], "valid": true}, "fine": {"departures": [52], "final": 0.27511389, "maximum": 0.27511389, "returns": [], "valid": true}, "fixture": 1, "matched": false, "mu": false}, {"coarse": {"departures": [70], "final": 0.19897701, "maximum": 0.19897701, "returns": [], "valid": true}, "fine": {"departures": [62], "final": 0.21236081, "maximum": 0.21236081, "returns": [], "valid": true}, "fixture": 2, "matched": false, "mu": false}, {"coarse": {"departures": [46], "final": 0.39419291, "maximum": 0.39419291, "returns": [], "valid": true}, "fine": {"departures": [44], "final": 0.3985071, "maximum": 0.3985071, "returns": [], "valid": true}, "fixture": 0, "matched": false, "mu": true}, {"coarse": {"departures": [56], "final": 0.28731965, "maximum": 0.28731965, "returns": [], "valid": true}, "fine": {"departures": [52], "final": 0.29600369, "maximum": 0.29600369, "returns": [], "valid": true}, "fixture": 1, "matched": false, "mu": true}, {"coarse": {"departures": [69], "final": 0.2086998, "maximum": 0.2086998, "returns": [], "valid": true}, "fine": {"departures": [61], "final": 0.22166991, "maximum": 0.22166991, "returns": [], "valid": true}, "fixture": 2, "matched": false, "mu": true}]}
 ```
