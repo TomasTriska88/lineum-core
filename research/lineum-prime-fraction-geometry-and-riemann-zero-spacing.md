@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.18\
+**Version:** 0.1.19\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -650,3 +650,14 @@ This is a successful reproduction of the C0 formation-only baseline for this arc
 **Version:** 0.1.18. Neither the shallow isolated checkout nor a read-only scan of 97 Git blobs for historical lineum.py in the full local checkout identified the archived run-6 code fingerprint. Do not label a new simulation as a run-6 reproduction. Use instead the checksum-verified P2 runner and the original already reproduced C0 formation-only-20 row at seed 2026245000. This separate lane is a measurement-resolution control, not a reconstruction of run 6 or 7.
 
 **Frozen observation protocol:** without editing the runner source, wrap its original backbone_step in process. Call the original exactly once with unchanged arguments and return its exact objects. Read only the magnitude of the returned phi at the 49 Cartesian sites 0,5,10,15,20,25,30 on both axes of the 32x32 grid; copy those scalar samples after each of 600 completed updates, with the first update labeled 0. No initial sample, mutations, generated random numbers, or data fed back into the state. Independently validate the original archived eight row fields as in Checkpoint 11 before accepting any observer result. Require 600 finite rows, correct shape and exactly the expected archive identifiers. Apply the unchanged threshold 0.25 and re-entry rule to all 600 rows and separately to rows 0,5,...,595 of the same single run, using scheduled model-step indices. In each view require the independent rising-edge counter to agree at every site and report event and interval counts plus number of sites with at least two intervals. If fewer than two sites meet that support criterion, stop this measurement lane rather than adjust the threshold. This check is not a zeta comparison and may not be used to overturn the archived run-6 result or assert stability. No live Grid, HA, whitepaper or solver source changes.
+
+## Checkpoint 18 — full-rate sampled P2 control found no re-entry intervals (2026-12-19)
+
+**Version:** 0.1.19. Executed the isolated one-run protocol frozen in Checkpoint 18 at `c1e1ae71e536adc47e89a9a06a82868b67d01474`. The unmodified, digest-verified source was called once per update with the observation wrapper returning the original objects. The observed run matched all eight original archive fields. Exactly 600 finite post-update samples covered all 49 fixed sites, with no simulator-state writes from the observer. Both independent counters agreed at all 49 sites in both views (98 site/view checks).
+
+| Observation rate, same trajectory | Frames | Measured re-entries | Same-site intervals | Sites with at least two intervals |
+| --- | ---: | ---: | ---: | ---: |
+| Every update | 600 | 0 | 0 | 0 |
+| Every fifth update | 120 | 0 | 0 | 0 |
+
+**Bounded decision:** faster sampling does not supply missing intervals under this fixed-site threshold observer on the tested P2 trajectory. Stop this measurement lane rather than tune the threshold. This does not resolve a historic run-6 sampling artifact (a different trajectory was used), recover run 7, or disprove a zeta hypothesis. A further mechanism requires a distinct physically motivated observable and independent preregistration. No zeta data were loaded, no spectrum was scored against arithmetic, and no live service, solver source or whitepaper was changed.
