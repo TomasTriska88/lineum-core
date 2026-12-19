@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.16\
+**Version:** 0.1.17\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -638,3 +638,9 @@ This is a successful reproduction of the C0 formation-only baseline for this arc
 **Version:** 0.1.16. Use only the checksum-verified run 6 / false / seed 41 archive from Checkpoint 14. Use the fixed 49 sites at coordinates 0,20,40,60,80,100,120 on each axis, with no filter on final amplitude. Treat the observed value as the magnitude of the real phi sample; use threshold 0.25 from the historical final-frame exporter as a measurement convention, not a physical threshold. Use all 400 samples and step indices 0,5,...,1995. At each site, count an entry only after a prior above-threshold visit and an observed departure at-or-below threshold. Do not count the first observed visit, continued occupancy, or an unfinished excursion. Intervals are differences between successive counted re-entries at the same site, measured in model steps; never stitch sites together.
 
 **Frozen diagnostics:** check the state-machine counter against an independent rising-edge implementation for every site. Report native total count, number of sites with events, interval count and its per-site support, and range of observed counts. Repeat descriptively on the even-indexed and odd-indexed frame subsets (stride 10) to bracket sensitivity to the sampling clock without adjusting the threshold. In each view independently, fewer than two sites with at least two intervals means insufficient support for even an exploratory cross-site comparison. This is a feasibility criterion, not a hypothesis test. Subsampling that changes counts or support establishes acquisition sensitivity; it does not identify events between samples. No reference zero data, event matching, inference of an arithmetic law, or simulator run in this checkpoint.
+
+## Checkpoint 16 — no observed re-entries under the frozen archive convention (2026-12-19)
+
+**Version:** 0.1.17. Executed only the feasibility protocol frozen in Checkpoint 16 at `9e6bec961ec85f786d689eb36da6d396ee99a9c0`. The LFS bytes matched the pinned digest, all values were finite, and both counting implementations agreed at all 49 sites in each view (147 exact site/view comparisons). The native 400-frame view and both 200-frame phase-offset views independently returned **0 observed re-entries**, **0 same-site return intervals**, and **0 sites with two or more intervals**. Per-site range was 0–0 in all three views. The frozen sufficiency criterion therefore fails in all three. No threshold, sampling selection or probe set was changed after inspection.
+
+**Decision:** this archive and observer do not supply a series to compare. The result does not mean that no site first crossed the threshold, that unsampled events were absent, or that the Lineum–zeta hypothesis was disproven. This is not a replay of run 7, a substitute for the earlier P2 checks, or an arithmetic computation. Do not rank, fit, or score anything against zeta on this archive. A future alternative observable or higher-rate capture would need its own prespecified physical motivation, controls, and independent validation, not a threshold adjusted to force returns. No live or solver changes.
