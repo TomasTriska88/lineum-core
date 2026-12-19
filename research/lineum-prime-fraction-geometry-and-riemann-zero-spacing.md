@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.20\
+**Version:** 0.1.21\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -671,3 +671,11 @@ This is a successful reproduction of the C0 formation-only baseline for this arc
 - **Historical Spec6, seed 41**: the sampled data are verified, but their exact writer remains unidentified. Use as an observational archive, not a controlled comparison of equations.
 
 **Before any new physical comparison:** identify the exact source, equation label, backend and precision, discretization, model parameters, initial state and boundaries, and sampling/measurement. Change only the update rule where a controlled comparison is possible; otherwise document the additional differences. This is not an exhaustive inventory of historical equations.
+
+## Checkpoint 20 — isolated verification of baseline and the μ extension (2026-12-19)
+
+**Version:** 0.1.21. This is a local implementation smoke test, not a long-run physics result. The public design distinction is recorded at `bd6875a6b06ce6393fbe6d4ebd95320b8b4784cb`, `whitepapers/1-core/extensions/09-core-ext-identity-layer.md`. At `c51f73d27a48d83021bfcab42ebef336e5434edf`, `lineum_core/math.py` (blob `bb877021810691223a0eb960a45493a2e351112a`) exposes both variants in the same engine. `use_mu` gates updates to μ; an already nonzero μ is still read by both drift and interaction branches. A valid no-μ comparator therefore must start with μ identically zero, not merely disable writes in a reused checkpoint.
+
+**Reproduction:** NumPy 2.3.5 backend, 16×16, float64 scalar fields and complex128 ψ. All `CoreConfig` defaults except `disable_quantum_noise=True`; vary only `use_mu` (`False` versus `True`). For indices `x,y=0…15`, start with `ψ=(0.1+0.9*exp(-((x-6)^2+(y-8)^2)/20))*exp(i*(x-y)/9)`, `φ=0.3+0.2*exp(-((x-4)^2+(y-7)^2)/18)`, `κ=1`, `μ=0`, no external `delta`. Independently copy the four arrays into each `step_core` call; compare all field arrays at each of two steps. Run each arm twice. Controls: two steps with `ψ=φ=μ=0`, `κ=1` in both arms; and one baseline step with the patterned input and constant `μ=0.125`.
+
+**Observed:** all arrays stayed finite. Step one had exactly equal ψ, φ and κ, while enabled μ reached `0.004523425869141546` and the baseline μ stayed zero. At step two maximum absolute differences were `7.646156310943212e-05` for ψ and `1.53477528741508e-07` for φ. Each repeated arm was exactly identical to itself; the zero-field control stayed identical across arms. The nonzero-μ baseline control retained its μ unchanged and produced different ψ from the clean baseline, as expected from the always-read coupling. The source blob was verified before execution; no solver file, production grid, or whitepaper was changed. This establishes that the two update paths are distinguishable on a controlled fixture, not that μ creates memory, stability, a natural rhythm, or a connection to arithmetic.
