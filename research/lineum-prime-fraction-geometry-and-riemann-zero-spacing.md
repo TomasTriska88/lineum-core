@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.19\
+**Version:** 0.1.20\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -661,3 +661,13 @@ This is a successful reproduction of the C0 formation-only baseline for this arc
 | Every fifth update | 120 | 0 | 0 | 0 |
 
 **Bounded decision:** faster sampling does not supply missing intervals under this fixed-site threshold observer on the tested P2 trajectory. Stop this measurement lane rather than tune the threshold. This does not resolve a historic run-6 sampling artifact (a different trajectory was used), recover run 7, or disprove a zeta hypothesis. A further mechanism requires a distinct physically motivated observable and independent preregistration. No zeta data were loaded, no spectrum was scored against arithmetic, and no live service, solver source or whitepaper was changed.
+
+## Checkpoint 19 — model identity and run settings separated (2026-12-19)
+
+**Version:** 0.1.20. Documentation only; no new run, arithmetic comparison, or solver change.
+
+- **Current Core**, pinned at `a673e27d755a64c9359082a3923c001e5cadb737`: `lineum.py` calls `step_core` in `lineum_core/math.py` (blob `bb877021810691223a0eb960a45493a2e351112a`). Here `Eq4Config = CoreConfig` and `step_eq4 = step_core` are aliases, not separate equation implementations. The function docstring uses Eq-4′; the alias comment uses Eq-7 / Wave Core. This proves shared entry points at this pin, not equivalence across historical versions. NumPy and PyTorch are backend choices behind that entry point.
+- **Historical P2 C0**, `formation_only_20`: the archived runner was independently replayed. C0, the schedule and the seed identify run settings; they do not establish another equation version or equivalence to current Core.
+- **Historical Spec6, seed 41**: the sampled data are verified, but their exact writer remains unidentified. Use as an observational archive, not a controlled comparison of equations.
+
+**Before any new physical comparison:** identify the exact source, equation label, backend and precision, discretization, model parameters, initial state and boundaries, and sampling/measurement. Change only the update rule where a controlled comparison is possible; otherwise document the additional differences. This is not an exhaustive inventory of historical equations.
