@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.11\
+**Version:** 0.1.12\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -604,3 +604,9 @@ This establishes that the minimal pair can run, not that it reproduces the retai
 **Version:** 0.1.11. The frozen control in the P2 retained-package recovery report was run in isolation: CPython 3.11.15, NumPy 1.26.4, Windows AMD64, little-endian; the extracted package bytes matched the verified official wheel. Both methods used the same archived simulation seed, step count, shapes and draw order. A streaming digest and a separate freshly initialized buffered replay each processed 9,830,400 bytes and independently returned the archived digest `e86d4ff0c713c8d0508e77307c1d9fbaa38b6a32c7c8c6d4b4df7a8576b17a9a`. Scope is the input stream only.
 
 This closes the exact input-stream control for this build; prior mismatches in other environments remain valid observations and the difference is not isolated to one cause. No P2 field trajectory, P4 intervention, zero-spacing comparison, or live service was run. Next, before replay, materialize the fully pinned original runner in the isolated environment, verify its bytes, add and verify the specified SciPy package locally, and freeze which original output rows and observer invariants will be compared. The original missing RNB time series remains missing.
+
+## Checkpoint 11 — original runner staged, first replay frozen (2026-12-19)
+
+**Version:** 0.1.12. The complete historical report was obtained at immutable Git commit `09f59c9eaf5bb31c32b571b5c1c03f072d6240d1`; its Git blob identity `cefa63c8007667481122a2b6df7dd3fb6f5aaf0d` and both archived section checksums matched. The unchanged 100,626-byte runner was staged and independently read back, statically parsed and compiled without execution. The 1,969,810-byte original output checked against its retained checksum. CPython 3.11.15 / NumPy 1.26.4 / SciPy 1.17.1 were usable in one isolated Windows AMD64 process; SciPy's assignment routine passed a small independent smoke check.
+
+**Frozen first replay:** use the unchanged runner as a module without invoking its standalone main. Run just the original `p2_run_schedule_lane` for `C0_centered_only`, `formation_only_20`, seed `2026245000`. Keep the original numerical update, observer and windows; compare only against the exact row for that seed in the checksum-verified archived JSON. Require exact agreement on row identity, `source_on_steps`, final-frame defect count, late-window v3 transport decision, and overall transport decision. Require absolute difference at most `1e-10` in the archived late-window mean defect count. Missing or nonfinite quantities are a failed comparison, not a pass. Report each field and the result separately from any timeout or environment failure. A pass of this one finite row is not a full P2 replication, a P4 result, or evidence of any relationship to zeta. No thresholds or references may be changed after inspection. No trajectory was run in this checkpoint.
