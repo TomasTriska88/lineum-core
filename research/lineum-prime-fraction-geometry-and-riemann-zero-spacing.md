@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.30\
+**Version:** 0.1.31\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1080,3 +1080,15 @@ Exact receipt (single JSON line plus LF), SHA-256 `bb30716b02de3a4a94bae20059cbf
 **Evidence boundary:** Checkpoint 29 was a negative initial-pattern-return test, not an all-mode spectral measurement and not a verdict on every equation version. The arithmetic comparison gate remains closed. No comparison to zero-gap or prime-fraction data, parameter fitting, Core/whitepaper changes, or new experiment is authorized by this entry.
 
 **Next permitted step:** Static audit of the pinned native update, its linear small-perturbation structure at the homogeneous reference and its dependence on background/field coupling. Separate mathematically supported implementation properties from physical proposals; distinguish path/observer choices from missing dynamics. Retain the finding and limits here before any frozen experiment is considered.
+
+## Checkpoint 31 — source audit: actual wave path omitted by the last harness (2026-12-19)
+
+**Method:** Static source inspection only. Exact Core file `lineum_core/math.py` at commit `791ea3e3c88a85998b66d6673fc5da26b4ce02cd`, blob `bb877021810691223a0eb960a45493a2e351112a`: configuration lines 202–233, NumPy diffusion stencil 243–274 and update 344–438, PyTorch wave dispatch and phase step 556–635, backend dispatch/aliases 762–779. Compare to the exact executable harness embedded in checkpoint 28, specifically the pinned `LINEUM_DEVICE=numpy` and default `physics_mode_psi=diffusion`. No numerical run or environment benchmark was performed.
+
+**Finding:** The NumPy lane in checkpoint 29 updates `psi` with real diffusion/damping plus forcing/coupling; a complex field alone does not supply a rotating free-wave phase step. Near the noise-free empty reference with fixed positive `kappa`, the gradient of `phi` can drive `psi` at first order, but the energy returned to `phi` depends on `abs(psi)^2` and vanishes at first order. This directional linearization is only an unclipped/feasible perturbation observation around that reference, not a proof against nonlinear oscillations or transients around other backgrounds. Recurrence of the whole initial shape is also a different observable from the spectrum of the response.
+
+**An existing genuinely different equation path:** The PyTorch wave branch multiplies Fourier components by a unit-magnitude phase factor in its free substep. Selecting a wave label while on the NumPy backend does not route into that implementation. The full PyTorch update is not unitary: optional filtering, obstacle projection or damping, energy transfer, and boundary absorption can change the response. In particular its absorbing belt is six *cells*, not a fixed physical width under mesh refinement; selecting a finer mesh while keeping this belt unchanged is not the same physical comparison. The free wave substep itself already implies modes of its declared numerical operator. Seeing those in a homogeneous periodic control is a positive control for the measurement, not an emergent result.
+
+**Interpretation:** Preserve the earlier negative under its original configuration. It does not test the actual phase-propagating branch. Neither this source audit, the analytic control, nor generic wave modes prove a physical law, a golden-ratio relationship, a quantum mechanism, or a connection to Riemann zeros. No prime/zero data were used. No Core, whitepaper, portal, or production changes.
+
+**Next gate:** Before any further experiment, freeze one arithmetic-free native spectroscopy protocol: distinguish a matched diffusion null and an analytically predictable free-wave positive control from the existing wave path with independently specified geometry. Require overlap of repeated small-perturbation frequencies (different spatial excitations; amplitudes may differ) and a same-physical-domain refinement check with explicitly comparable boundary handling. Predeclare phase-sensitive observations, physical time/grid scaling, aliases, numerical thresholds, and no-go rules; don't lead with a zero-spacing target. If the geometry or boundary cannot be held comparable without a Core change, stop and document that dependency before proposing a change. The external comparison gate stays closed.
