@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.17\
+**Version:** 0.1.18\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -644,3 +644,9 @@ This is a successful reproduction of the C0 formation-only baseline for this arc
 **Version:** 0.1.17. Executed only the feasibility protocol frozen in Checkpoint 16 at `9e6bec961ec85f786d689eb36da6d396ee99a9c0`. The LFS bytes matched the pinned digest, all values were finite, and both counting implementations agreed at all 49 sites in each view (147 exact site/view comparisons). The native 400-frame view and both 200-frame phase-offset views independently returned **0 observed re-entries**, **0 same-site return intervals**, and **0 sites with two or more intervals**. Per-site range was 0–0 in all three views. The frozen sufficiency criterion therefore fails in all three. No threshold, sampling selection or probe set was changed after inspection.
 
 **Decision:** this archive and observer do not supply a series to compare. The result does not mean that no site first crossed the threshold, that unsampled events were absent, or that the Lineum–zeta hypothesis was disproven. This is not a replay of run 7, a substitute for the earlier P2 checks, or an arithmetic computation. Do not rank, fit, or score anything against zeta on this archive. A future alternative observable or higher-rate capture would need its own prespecified physical motivation, controls, and independent validation, not a threshold adjusted to force returns. No live or solver changes.
+
+## Checkpoint 17 — frozen full-rate observer check on a runnable historical P2 lane (2026-12-19)
+
+**Version:** 0.1.18. Neither the shallow isolated checkout nor a read-only scan of 97 Git blobs for historical lineum.py in the full local checkout identified the archived run-6 code fingerprint. Do not label a new simulation as a run-6 reproduction. Use instead the checksum-verified P2 runner and the original already reproduced C0 formation-only-20 row at seed 2026245000. This separate lane is a measurement-resolution control, not a reconstruction of run 6 or 7.
+
+**Frozen observation protocol:** without editing the runner source, wrap its original backbone_step in process. Call the original exactly once with unchanged arguments and return its exact objects. Read only the magnitude of the returned phi at the 49 Cartesian sites 0,5,10,15,20,25,30 on both axes of the 32x32 grid; copy those scalar samples after each of 600 completed updates, with the first update labeled 0. No initial sample, mutations, generated random numbers, or data fed back into the state. Independently validate the original archived eight row fields as in Checkpoint 11 before accepting any observer result. Require 600 finite rows, correct shape and exactly the expected archive identifiers. Apply the unchanged threshold 0.25 and re-entry rule to all 600 rows and separately to rows 0,5,...,595 of the same single run, using scheduled model-step indices. In each view require the independent rising-edge counter to agree at every site and report event and interval counts plus number of sites with at least two intervals. If fewer than two sites meet that support criterion, stop this measurement lane rather than adjust the threshold. This check is not a zeta comparison and may not be used to overturn the archived run-6 result or assert stability. No live Grid, HA, whitepaper or solver source changes.
