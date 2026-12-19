@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.42\
+**Version:** 0.1.43\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1543,4 +1543,113 @@ The deliberate shortest representable mode on the fine mesh behaved exactly as p
 **Exact JSON receipt:**
 ```json
 {"blob": "bb877021810691223a0eb960a45493a2e351112a", "detect_old_growth": true, "env": {"numpy": "2.3.5", "python": "3.12.16", "torch": "2.9.1+cpu"}, "high_mode_old_step": {"dt": 0.0625, "expected": -7385.155479243844, "factor": -19.4739125, "k": 0, "max_relative_field_error": 0.0, "monotone": false, "n": 64, "no_guard": true, "observed": -7385.15547924386, "quadrature": 0.0, "steps": 3, "trace": [[0.0, 1.0, 1.0], [0.0625, -19.47391250000022, -19.4739125], [0.125, 379.2332680576534, 379.2332680576563], [0.1875, -7385.15547924386, -7385.155479243844]]}, "high_mode_stable": {"dt": 0.001953125, "expected": 0.0002820889515777508, "factor": 0.359996484375, "k": 0, "max_relative_field_error": 2.5849394142282115e-18, "monotone": true, "n": 64, "no_guard": true, "observed": 0.00028208895157775344, "quadrature": 0.0, "steps": 8, "trace": [[0.0, 1.0, 1.0], [0.001953125, 0.3599964843749988, 0.359996484375], [0.00390625, 0.12959746876235975, 0.1295974687623596], [0.005859375, 0.04665463313834817, 0.04665463313834834], [0.0078125, 0.016795503909610713, 0.016795503909610775], [0.009765625, 0.006046322360766506, 0.006046322360766446], [0.01171875, 0.0021766547932738807, 0.0021766547932738707], [0.013671875, 0.0007835880732765867, 0.0007835880732765859], [0.015625, 0.00028208895157775344, 0.0002820889515777508]]}, "high_mode_stable_pass": true, "pass_all": true, "rows": [{"dt": 0.001953125, "expected": 0.8192758874663305, "factor": 0.999221653096879, "full_grid_multiplier_interval": [0.839991796875, 0.999990234375], "k": 1, "max_relative_field_error": 3.0562657329293366e-15, "monotone": true, "n": 32, "no_guard": true, "observed": 0.819275887466334, "passed": true, "quadrature": 3.1490874333444284e-17, "steps": 256, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.9876188850219427, 0.9876188850219434], [0.0625, 0.9753910620519868, 0.9753910620519866], [0.09375, 0.9633146331641531, 0.9633146331641521], [0.125, 0.951387723930903, 0.9513877239309022], [0.15625, 0.9396084831322027, 0.9396084831322021], [0.1875, 0.9279750824681866, 0.9279750824681849], [0.21875, 0.9164857162753759, 0.9164857162753747], [0.25, 0.9051386012464248, 0.9051386012464226], [0.28125, 0.8939319761533154, 0.8939319761533133], [0.3125, 0.8828641015739993, 0.8828641015739978], [0.34375, 0.8719332596224132, 0.8719332596224114], [0.375, 0.8611377536818365, 0.8611377536818347], [0.40625, 0.8504759081415575, 0.8504759081415544], [0.4375, 0.8399460681367893, 0.8399460681367866], [0.46875, 0.8295465992918211, 0.8295465992918185], [0.5, 0.819275887466334, 0.8192758874663305]]}, {"dt": 0.001953125, "expected": 0.45695850472681343, "factor": 0.9969454454100091, "full_grid_multiplier_interval": [0.839991796875, 0.999990234375], "k": 2, "max_relative_field_error": 1.6262049547602304e-15, "monotone": true, "n": 32, "no_guard": true, "observed": 0.456958504726815, "passed": true, "quadrature": 3.382710778154774e-16, "steps": 256, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.9522309603372242, 0.9522309603372254], [0.0625, 0.9067438018247556, 0.9067438018247547], [0.09375, 0.8634295211914123, 0.8634295211914129], [0.125, 0.8221843221476105, 0.82218432214761], [0.15625, 0.7829093666528306, 0.7829093666528293], [0.1875, 0.7455105380648344, 0.7455105380648326], [0.21875, 0.7098982156029974, 0.7098982156029973], [0.25, 0.6759870595853252, 0.6759870595853248], [0.28125, 0.6436958069244724, 0.643695806924471], [0.3125, 0.6129470763927362, 0.6129470763927343], [0.34375, 0.5836671831893494, 0.5836671831893481], [0.375, 0.5557859623657171, 0.5557859623657162], [0.40625, 0.5292366006854561, 0.529236600685455], [0.4375, 0.5039554765163218, 0.5039554765163196], [0.46875, 0.47988200737034087, 0.479882007370339], [0.5, 0.456958504726815, 0.45695850472681343]]}, {"dt": 0.0009765625, "expected": 0.8193068909426716, "factor": 0.999610824672002, "full_grid_multiplier_interval": [0.9199955078125001, 0.9999951171875], "k": 1, "max_relative_field_error": 2.13636812890683e-14, "monotone": true, "n": 32, "no_guard": true, "observed": 0.8193068909426932, "passed": true, "quadrature": 3.4778592021440085e-17, "steps": 512, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.987621220855643, 0.98762122085564], [0.0625, 0.9753956758843879, 0.9753956758843849], [0.09375, 0.9633214682342532, 0.9633214682342484], [0.125, 0.9513967245339623, 0.9513967245339561], [0.15625, 0.9396195946022903, 0.9396195946022827], [0.1875, 0.9279882511609971, 0.9279882511609879], [0.21875, 0.9165008895513159, 0.9165008895513053], [0.25, 0.9051557274539525, 0.9051557274539402], [0.28125, 0.893951004612549, 0.8939510046125354], [0.3125, 0.8828849825605728, 0.882884982560558], [0.34375, 0.8719559443515845, 0.8719559443515689], [0.375, 0.861162194292846, 0.8611621942928289], [0.40625, 0.8505020576822233, 0.8505020576822055], [0.4375, 0.8399738805483528, 0.8399738805483339], [0.46875, 0.8295760293940155, 0.829576029393995], [0.5, 0.8193068909426932, 0.8193068909426716]]}, {"dt": 0.0009765625, "expected": 0.45723054748674324, "factor": 0.9984727152713652, "full_grid_multiplier_interval": [0.9199955078125001, 0.9999951171875], "k": 2, "max_relative_field_error": 6.319407081106484e-15, "monotone": true, "n": 32, "no_guard": true, "observed": 0.4572305474867381, "passed": true, "quadrature": 2.6020852139652106e-16, "steps": 512, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.952266381397501, 0.9522663813975017], [0.0625, 0.9068112611398904, 0.9068112611398922], [0.09375, 0.8635258782561889, 0.8635258782561902], [0.125, 0.8223066633301196, 0.8223066633301218], [0.15625, 0.7830549906884267, 0.7830549906884289], [0.1875, 0.7456769424181211, 0.7456769424181245], [0.21875, 0.710083083648056, 0.7100830836480607], [0.25, 0.6761882485571135, 0.6761882485571183], [0.28125, 0.6439113365969977, 0.6439113365970015], [0.3125, 0.6131751184420504, 0.6131751184420554], [0.34375, 0.5839060512017967, 0.5839060512018006], [0.375, 0.5560341024540375, 0.556034102454043], [0.40625, 0.5294925826775135, 0.5294925826775193], [0.4375, 0.504217985683133, 0.5042179856831388], [0.46875, 0.48014983666201394, 0.48014983666201994], [0.5, 0.4572305474867381, 0.45723054748674324]]}, {"dt": 0.001953125, "expected": 0.8188866334098354, "factor": 0.999219798166416, "full_grid_multiplier_interval": [0.359996484375, 0.999990234375], "k": 1, "max_relative_field_error": 8.287549495581296e-15, "monotone": true, "n": 64, "no_guard": true, "observed": 0.818886633409843, "passed": true, "quadrature": 1.171304233679537e-16, "steps": 256, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.9875895511684342, 0.9875895511684327], [0.0625, 0.9753331215770691, 0.9753331215770663], [0.09375, 0.9632287997780026, 0.9632287997780014], [0.125, 0.951274698045266, 0.9512746980452644], [0.15625, 0.9394689520804143, 0.939468952080409], [0.1875, 0.9278097207217716, 0.9278097207217689], [0.21875, 0.9162951856573244, 0.9162951856573207], [0.25, 0.9049235511411133, 0.904923551141109], [0.28125, 0.8936930437131976, 0.8936930437131921], [0.3125, 0.8826019119230682, 0.8826019119230619], [0.34375, 0.8716484260565036, 0.8716484260564973], [0.375, 0.8608308778658125, 0.8608308778658069], [0.40625, 0.8501475803034273, 0.8501475803034201], [0.4375, 0.8395968672587915, 0.8395968672587838], [0.46875, 0.8291770932985297, 0.8291770932985244], [0.5, 0.818886633409843, 0.8188866334098354]]}, {"dt": 0.001953125, "expected": 0.45350579794090307, "factor": 0.9969159092625163, "full_grid_multiplier_interval": [0.359996484375, 0.999990234375], "k": 2, "max_relative_field_error": 4.443059883731605e-15, "monotone": true, "n": 64, "no_guard": true, "observed": 0.45350579794089785, "passed": true, "quadrature": 3.811551324569581e-17, "steps": 256, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.9517796781024689, 0.9517796781024679], [0.0625, 0.9058845556488384, 0.9058845556488373], [0.09375, 0.8622025107734459, 0.8622025107734476], [0.125, 0.8206268281630907, 0.8206268281630915], [0.15625, 0.781055938351316, 0.7810559383513164], [0.1875, 0.7433931695840329, 0.7433931695840369], [0.21875, 0.7075465116502667, 0.7075465116502679], [0.25, 0.6734283911010122, 0.673428391101016], [0.28125, 0.6409554573071843, 0.640955457307188], [0.3125, 0.6100483788338489, 0.6100483788338553], [0.34375, 0.5806316496334156, 0.5806316496334193], [0.375, 0.5526334045841998, 0.5526334045842006], [0.40625, 0.5259852439238182, 0.5259852439238214], [0.4375, 0.5006220661484594, 0.5006220661484627], [0.46875, 0.47648190896977194, 0.47648190896977627], [0.5, 0.45350579794089785, 0.45350579794090307]]}, {"dt": 0.0009765625, "expected": 0.8189177719522445, "factor": 0.9996098972022419, "full_grid_multiplier_interval": [0.6799966796875, 0.9999951171875], "k": 1, "max_relative_field_error": 9.232640973122428e-15, "monotone": true, "n": 64, "no_guard": true, "observed": 0.8189177719522376, "passed": true, "quadrature": 6.397199886024537e-17, "steps": 512, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.9875918982233942, 0.9875918982233959], [0.0625, 0.9753377574364874, 0.9753377574364904], [0.09375, 0.9632356672756542, 0.9632356672756537], [0.125, 0.9512837410812394, 0.9512837410812423], [0.15625, 0.9394801156034751, 0.9394801156034776], [0.1875, 0.927822950711972, 0.9278229507119738], [0.21875, 0.9163104291088658, 0.9163104291088706], [0.25, 0.9049407560455186, 0.9049407560455239], [0.28125, 0.8937121590427095, 0.8937121590427141], [0.3125, 0.8826228876143155, 0.8826228876143235], [0.34375, 0.8716712129944377, 0.8716712129944448], [0.375, 0.8608554278678671, 0.8608554278678738], [0.40625, 0.8501738461039408, 0.8501738461039472], [0.4375, 0.8396248024936727, 0.8396248024936825], [0.46875, 0.8292066524901714, 0.8292066524901798], [0.5, 0.8189177719522376, 0.8189177719522445]]}, {"dt": 0.0009765625, "expected": 0.45378105834171095, "factor": 0.9984579471255083, "full_grid_multiplier_interval": [0.6799966796875, 0.9999951171875], "k": 2, "max_relative_field_error": 1.812433243293523e-15, "monotone": true, "n": 64, "no_guard": true, "observed": 0.45378105834171, "passed": true, "quadrature": 2.731243718937595e-17, "steps": 512, "trace": [[0.0, 1.0, 1.0], [0.03125, 0.9518157736644326, 0.951815773664432], [0.0625, 0.9059532669964201, 0.9059532669964213], [0.09375, 0.862300609730017, 0.8623006097300184], [0.125, 0.8207513219814893, 0.8207513219814889], [0.15625, 0.7812040545179146, 0.7812040545179162], [0.1875, 0.7435623415407611, 0.7435623415407616], [0.21875, 0.7077343653813559, 0.7077343653813566], [0.25, 0.6736327325343607, 0.6736327325343617], [0.28125, 0.6411742604828787, 0.641174260482879], [0.3125, 0.6102797747952303, 0.6102797747952314], [0.34375, 0.5808739159984789, 0.5808739159984786], [0.375, 0.5528849557575793, 0.5528849557575801], [0.40625, 0.5262446219118265, 0.5262446219118264], [0.4375, 0.5008879319417491, 0.5008879319417516], [0.46875, 0.4767530344603147, 0.47675303446031564], [0.5, 0.45378105834171, 0.45378105834171095]]}]}
+```
+
+## Checkpoint 43 — preregistration: directional return from a boundary in the isolated native wave solver (2026-12-19)
+
+**Question.** Does a matched absorbing strip suppress the boundary-generated backward component of one known wave packet relative to a hard-zero wall, at two resolutions? This is a linear boundary control, not a discovery of a Lineum mode. Native Core exact blob `bb877021810691223a0eb960a45493a2e351112a` with only its boundary block replaced in a scratch instance. A transverse-uniform sheet stays uniform; the experimental walls act along x only and y stays periodic. Neither a full two-dimensional cavity nor absorption for coupled/nonlinear states is claimed.
+
+**Freeze.** Unit periodic carrier, n=32 or 64, DT=1/64 model time units, horizon 3, D=.01 with n² scaling and ISOTROPIC symbol; no drift or reaction, noise, filtering, mu, or active field coupling. Initial sheet uses modes +1 through +9, Gaussian weights about +5 with spread two and spatial center .47; mean energy .05². The same initial state is used for three boundary modes: free periodic, hard-zero only, and identical hard zeros plus a 20 per-time absorption strip as in checkpoint 35. Fixed x wall at 0 and 31/32, width 6/32. The wall-only implementation is a numerical comparator, not an asserted perfect lossless mirror. The independent left-going input with reversed spatial mode sign is a detector control, not one more solver trajectory.
+
+**Readout and no-go.** Project onto backward modes −9 through −1 and count energy inside x=.3125… .6875 relative to initial whole-domain energy. This avoids counting wrapped forward energy as a return. Record the maximum of this local index during a fixed late window 1.5…3, and guard against incoming tails or geometry contamination with a fixed early window 0… .375, free and mirrored-input controls, and no transverse variation or guards. Do not equate this local band-limited peak to the total reflected energy or identify a unique bounce at one wall. At each n: the free index stays under 1e-12, injected backward control exceeds .8, hard-wall and absorption early index each below .005, hard-wall late index above .02, absorber late index less than half of hard wall. Ratio difference across resolutions ≤ .20. Any failed gate remains recorded; no post-hoc window selection or threshold changes. Two fresh, byte-identical JSON receipts, all checks required. No coupled measurements yet.
+
+**Runtime.** Python 3.12.16 / NumPy 2.3.5 / torch 2.9.1+cpu, deterministic single thread; exact harness SHA-256 `103608f26b4b7d8c977620c019fdb5c53df281930273a6371b4470faf0c7beca` including final newline. Its only argument is the stock math file. Source file and syntax checked before registration, no model execution. Retain all six trace series and plot the actual return index separately for coarse and fine at matching scales.
+```python
+import hashlib, json, os, sys, types
+from pathlib import Path
+import numpy as np
+import torch
+
+os.environ["LINEUM_DEVICE"]="torch-cpu"
+torch.set_num_threads(1)
+torch.use_deterministic_algorithms(True)
+assert sys.version.split()[0]=="3.12.16" and np.__version__=="2.3.5" and torch.__version__=="2.9.1+cpu"
+data=Path(sys.argv[1]).read_bytes()
+blob=hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+assert blob=="bb877021810691223a0eb960a45493a2e351112a"
+src=data.decode()
+key="        # --- HARD PADDING WALL & PML Absorbing Boundary"
+stop="        amp_post = torch.abs(psi)"
+start=src.index(key); end=src.index(stop,start)
+assert src.count(key)==1 and "pml_depth = 6" in src[start:end]
+replacement="""        if wall_mode != "free":
+            ix = torch.arange(size, device=device)
+            wall = 31 * size // 32
+            width = 6 * size // 32
+            d = torch.minimum(ix, wall-ix)
+            if wall_mode == "sponge":
+                psi = psi * torch.exp(-20.0 * (d < width).to(phi.dtype)[None, :] * cfg.dt)
+            psi[:, d <= 0] = 0.0
+
+"""
+m=types.ModuleType("lineum_echo_wall_core")
+sys.modules[m.__name__]=m
+exec(compile(src[:start]+replacement+src[end:],m.__name__,"exec"),m.__dict__)
+assert m.ExecutionPolicy.uses_pytorch() and str(m.ExecutionPolicy.get_device())=="cpu"
+DT=1/64
+D=.01
+T=3
+def packet(n,sign):
+    x=np.arange(n)/n
+    k=np.arange(1,10)
+    amps=np.exp(-.5*((k-5)/2.)**2)
+    a=np.sum(amps[:,None]*np.exp(2j*np.pi*sign*k[:,None]*(x[None,:]-.47)),axis=0)
+    a*=.05/np.sqrt(np.mean(np.abs(a)**2))
+    return np.broadcast_to(a[None,:],(n,n)).copy()
+def energy(psi):
+    return float(np.mean(np.abs(psi)**2))
+def probes(psi,slab,mask,e):
+    f=np.fft.fft(psi,axis=1)
+    backward=np.fft.ifft(f*mask[None,:],axis=1)
+    return float(np.sum(np.abs(backward[:,slab])**2)/(psi.size*e)), energy(backward)/e
+def geometry(n):
+    x=np.arange(n)/n
+    slab=(x>=.3125)&(x<=.6875)
+    freq=np.rint(n*np.fft.fftfreq(n)).astype(int)
+    return slab,(freq>=-9)&(freq<=-1)
+def run(n,mode):
+    m.wall_mode=mode
+    a=packet(n,1)
+    z=np.zeros((n,n))
+    cfg=m.CoreConfig(dt=DT,psi_diffusion=D*n*n,drift_strength=0.,reaction_strength=0.,
+        use_mode_coupling=False,use_mu=False,disable_quantum_noise=True,
+        disable_pml=True,wave_lpf_enabled=False,physics_mode_psi="wave_baseline",stencil_type="ISOTROPIC")
+    s=dict(psi=a.copy(),phi=z.copy(),kappa=np.ones((n,n)),mu=z.copy())
+    norm=energy(a)
+    slab,mask=geometry(n)
+    trace=[]
+    guard=False
+    trans_error=0.
+    for j in range(int(T/DT)+1):
+        if j:
+            s=m.step_core(s,cfg)
+            q=s["telemetry"]
+            guard=bool(guard or q["cap_triggers"] or q["fold_triggers"] or q["is_nan"] or not np.isfinite(s["psi"]).all() or np.any(s["phi"]!=0))
+        psi=s["psi"]
+        trans_error=max(trans_error,float(np.max(np.abs(psi-psi[:1,:]))))
+        if j%4==0:
+            ret,back=probes(psi,slab,mask,norm)
+            trace.append([j*DT,ret,back,energy(psi)/norm])
+    early=max(q[1] for q in trace if q[0]<=.375)
+    late=max(q[1] for q in trace if 1.5<=q[0]<=3.0)
+    return dict(n=n,mode=mode,early=early,late=late,phase_detector_mirror=probes(packet(n,-1),slab,mask,norm)[0],transverse_max_error=trans_error,no_guard=not guard,trace=trace)
+rows=[run(n,mode) for n in (32,64) for mode in ("free","wall","sponge")]
+def row(n,mode):
+    return next(r for r in rows if r["n"]==n and r["mode"]==mode)
+checks={}
+for n in (32,64):
+    free,wall,sponge=(row(n,x) for x in ("free","wall","sponge"))
+    checks[str(n)]=dict(
+        expected_no_return_free=max(v[1] for v in free["trace"]) < 1e-12,
+        analytic_mirror_is_detected=free["phase_detector_mirror"] > .8,
+        no_large_early_signal=max(wall["early"],sponge["early"]) < .005,
+        reflecting_control_has_measurable_return=wall["late"] > .02,
+        absorption_cuts_return_by_half=sponge["late"] < .5*wall["late"],
+        no_guards_or_transverse_structure=all(q["no_guard"] and q["transverse_max_error"]<1e-10 for q in (free,wall,sponge))
+    )
+reflection=[row(n,"sponge")["late"] / row(n,"wall")["late"] if row(n,"wall")["late"]>0 else None for n in (32,64)]
+across=bool(None not in reflection and abs(reflection[0]-reflection[1])<=.20)
+ok=across and all(all(x.values()) for x in checks.values())
+print(json.dumps(dict(pass_all=ok,checks=checks,across=across,ratios=reflection,rows=rows,blob=blob,env=dict(python=sys.version.split()[0],numpy=np.__version__,torch=torch.__version__)),sort_keys=True,allow_nan=False))
+raise SystemExit(0 if ok else 1)
 ```
