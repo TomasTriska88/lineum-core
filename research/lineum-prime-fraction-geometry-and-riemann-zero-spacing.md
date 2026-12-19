@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.23\
+**Version:** 0.1.24\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -779,4 +779,69 @@ if __name__=='__main__':main()
 
 ```json
 {"controls": 21, "results": {"False": {"fixtures": [{"pass_": false, "halves": [[1, 0.9984706126859145, 502812828.6078505], [1, 0.9891960361391066, 421761612.30519444]], "min": 0.0, "max": 3633768621.113218}, {"pass_": false, "halves": [[1, 0.9983067388970035, 506446921.9497827], [1, 0.9572481381103475, 375195061.6046662]], "min": 0.0, "max": 3872768970.182144}, {"pass_": false, "halves": [[1, 0.9976095051821147, 467817809.80364645], [1, 0.8731925946368091, 367799908.6172489]], "min": 0.0, "max": 3973651427.4885993}], "stable": false}, "True": {"fixtures": [{"pass_": false, "halves": [[1, 0.9989614485044838, 382626339.4299754], [1, 0.9919509442071938, 1026564689.2016419]], "min": 2516855.4482611744, "max": 5648960588.80956}, {"pass_": false, "halves": [[1, 0.9994810952128671, 367923677.88450134], [1, 0.981493113328391, 627459489.2491763]], "min": 960587.0944124678, "max": 4401129408.2323065}, {"pass_": false, "halves": [[1, 0.9982893506911528, 470980783.9729552], [1, 0.9898480689213781, 1031941505.5167422]], "min": 190494.7995590701, "max": 5737388101.217994}], "stable": false}}, "repeated_equal": 6}
+```
+
+## Checkpoint 23 — numerical magnitude audit, preregistration (2026-12-19)
+
+**Version:** 0.1.24. Investigate the observed contrast scale without searching for rhythms. Inspect the same six isolated periodic 16×16 CPU/NumPy trajectories, all 1280 updates and the initial state, and reconstruct all twelve old extrema exactly. Record maxima and fixed times for |ψ|, |φ|, |μ| and contrast; record first hit and number of steps for the diagnostic contrast mark 10³, any cell exactly at the φ or μ ceiling, and the explicit ψ fail-safe message. Hit counts are update counts, not time durations; exact-ceiling detection is an observable, not direct instrumentation of every internal clamp.
+
+**One-factor numerical check.** The pinned solver's legacy φ diffusion is applied per update rather than per elapsed model unit. Simply changing dt there would also change effective diffusion. First bridge at dt=1: the existing `phi_diffusion_scales_with_dt=True` option must reproduce the historical full measured series, ranges and safety diagnostics exactly. In that bridged configuration, keep all flags and inputs fixed and halve only dt, with 2560 updates to the same elapsed model time 1280. Compare identical-time samples and event timing; mark numerical sensitivity if the shorter step materially changes the size/onset of the same growth or ceiling pattern. This is diagnostic, not a proof of convergence or of the continuum model. Do not vary the spatial stencil or grid here, introduce noise, edit the solver, tune the old spectrum, or use arithmetic input.
+
+Run this exact `ranges.py` (SHA-256 `04f97d102ee924599a60c166b705fdc67a63a37ee5a3dcc345d6205c3480a289`) under CPython 3.12.16/NumPy 2.3.5 beside the same verified `core_pinned.py` and the raw `rhythm-results.json` receipt from Checkpoint 22. Only this bounded audit and result capture are authorized at this gate.
+
+```python
+import contextlib, io, json, os, runpy
+from dataclasses import replace
+import numpy as np
+assert np.__version__=='2.3.5'
+os.environ['LINEUM_DEVICE']='numpy'
+api=runpy.run_path('core_pinned.py')
+assert not api['ExecutionPolicy'].uses_pytorch()
+step=api['step_core']
+names=('psi','phi','kappa','mu')
+y,x=np.indices((16,16),dtype=float)
+def run(j,on,dt,scale):
+    cfg=replace(api['CoreConfig'](disable_quantum_noise=True),use_mu=on,dt=dt,phi_diffusion_scales_with_dt=scale)
+    p=.1+(.9-.1*j)*np.exp(-((x-6-j)**2+(y-8)**2)/20)
+    f=.3+.2*np.exp(-((x-4)**2+(y-7+j)**2)/18)
+    s=dict(psi=(p*np.exp(1j*(x-y)/(9+j))).astype(np.complex128),phi=f,kappa=np.ones_like(f),mu=np.zeros_like(f))
+    hit={};counts={}; series=[]; maxima=[0.]*4; stamps={}
+    def add(k,b,n):
+        if b:
+            counts[k]=counts.get(k,0)+1
+            if k not in hit: hit[k]=n*dt
+    for n in range(round(1280/dt)+1):
+        if n:
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out):
+                s=step({k:s[k].copy() for k in names},cfg)
+            raw=out.getvalue().strip()
+            assert raw in ('','!!! LINEUM FAIL-SAFE (CPU): Numeric divergence detected. Resetting Psi. !!!')
+            add('psi_reset',bool(raw),n)
+        assert all(np.isfinite(s[k]).all() for k in names)
+        if n: assert not s['telemetry']['is_nan']
+        q=s['phi']
+        add('phi_ceiling',np.any(q==cfg.phi_cap),n)
+        add('mu_ceiling',np.any(s['mu']==cfg.mu_cap),n)
+        d=float(sum(np.mean((q-np.roll(q,1,axis=a))**2) for a in (0,1))/2)
+        add('contrast_1e3',d>=1e3,n)
+        vals=[float(np.max(np.abs(s[k]))) for k in ('psi','phi','mu')]+[d]
+        maxima=[max(a,b) for a,b in zip(maxima,vals)]
+        if n*dt in (0,64,256,512,1024,1280): stamps[str(int(n*dt))]=vals
+        if n*dt>=257 and (n*dt).is_integer(): series.append(d)
+    return dict(first=hit,counts=counts,maxima=maxima,samples=stamps,obs_min=min(series),obs_max=max(series)),series
+def main():
+    known=json.load(open('rhythm-results.json'))
+    rows=[]
+    for on in (False,True):
+        for j in range(3):
+            r,orig=run(j,on,1.,False)
+            a=known['results'][str(on)]['fixtures'][j]
+            assert (r['obs_min'],r['obs_max'])==(a['min'],a['max'])
+            b,replay=run(j,on,1.,True)
+            assert b==r and replay==orig
+            h,_=run(j,on,.5,True)
+            rows.append(dict(mu=on,fixture=j,legacy=r,half=h))
+    print(json.dumps(dict(old_extrema_equal=12,bridge_series_equal=6,rows=rows)))
+if __name__=='__main__':main()
 ```
