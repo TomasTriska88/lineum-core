@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.21\
+**Version:** 0.1.22\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -679,3 +679,90 @@ This is a successful reproduction of the C0 formation-only baseline for this arc
 **Reproduction:** NumPy 2.3.5 backend, 16×16, float64 scalar fields and complex128 ψ. All `CoreConfig` defaults except `disable_quantum_noise=True`; vary only `use_mu` (`False` versus `True`). For indices `x,y=0…15`, start with `ψ=(0.1+0.9*exp(-((x-6)^2+(y-8)^2)/20))*exp(i*(x-y)/9)`, `φ=0.3+0.2*exp(-((x-4)^2+(y-7)^2)/18)`, `κ=1`, `μ=0`, no external `delta`. Independently copy the four arrays into each `step_core` call; compare all field arrays at each of two steps. Run each arm twice. Controls: two steps with `ψ=φ=μ=0`, `κ=1` in both arms; and one baseline step with the patterned input and constant `μ=0.125`.
 
 **Observed:** all arrays stayed finite. Step one had exactly equal ψ, φ and κ, while enabled μ reached `0.004523425869141546` and the baseline μ stayed zero. At step two maximum absolute differences were `7.646156310943212e-05` for ψ and `1.53477528741508e-07` for φ. Each repeated arm was exactly identical to itself; the zero-field control stayed identical across arms. The nonzero-μ baseline control retained its μ unchanged and produced different ψ from the clean baseline, as expected from the always-read coupling. The source blob was verified before execution; no solver file, production grid, or whitepaper was changed. This establishes that the two update paths are distinguishable on a controlled fixture, not that μ creates memory, stability, a natural rhythm, or a connection to arithmetic.
+
+## Checkpoint 21 — native spatial-rhythm pilot, protocol before model output (2026-12-19)
+
+**Version:** 0.1.22. Ask only whether successive changes in spatial contrast of the simulated φ field repeat with a persistent tempo in this fixture family. This is a local numerical test, not a physical-world claim, a search for primes, or a comparison with ζ. No external sequence enters the simulator or the observer. Pinned parent `c44e6c17547f9b4d27c837fad5fc1f2584f4dc4f`; unchanged solver `lineum_core/math.py` blob `bb877021810691223a0eb960a45493a2e351112a`. Keep the same NumPy 2.3.5 CPU backend, periodic 16×16 grid, complex128/float64, default step/stencil, no external forcing or noise, κ=1, μ=0, and only the `use_mu` toggle between arms. No live Grid, solver, or whitepaper edits.
+
+**Frozen decision.** Three deterministic paired conditions (j=0,1,2) are small translations/profile changes of the previous fixture, not an exhaustive sample. Discard the first 256 updates; measure the mean squared nearest-neighbor φ contrast across the two periodic axes for the next 1024 updates. Each independent 512-update window must have a dominant in-band peak and concentrate at least 55% of its non-DC power in its three neighboring bins after line removal and Hann weighting. Require a residual RMS of at least 1e-10 in each window and no more than a fourfold difference between them. The six peak bins within each arm must all agree within one bin; the six reruns must exactly reproduce their paired series. Preflight synthetic controls must accept the deliberately driven stationary tone and reject constants, decay, changing/fading tones, and 16 deterministic noise controls. Even a pass is a bounded numerical indication, not proof: grid-size and timestep checks would still be needed. A miss does not exclude rhythms that this observable cannot see. No changing cuts, windows, conditions or thresholds after viewing outcomes in this pilot.
+
+**Exact harness** `observer.py`, SHA-256 `fcc1eca5e4392cb9ad0ec9ecf1132728dd835a026fa4f54577981671b836fdc1`. Copy the Python block as UTF-8 with a single trailing newline; save the pinned solver blob beside it as `core_pinned.py`. Run `python observer.py --controls` as a synthetic-only check and `python observer.py` for the six paired-input trajectories and their six reruns. This checkpoint permits just the frozen native test and reporting, not an arithmetic comparison.
+
+```python
+import json, os, runpy
+from dataclasses import replace
+import numpy as np
+assert np.__version__ == '2.3.5'
+N=512
+t=np.arange(N,dtype=float)
+A=np.stack([np.ones(N),t-t.mean()],axis=1)
+w=np.hanning(N)
+def score(v):
+    assert v.shape==(2*N,) and np.isfinite(v).all()
+    halves=[]
+    for a in v.reshape(2,N):
+        d=a-A@np.linalg.lstsq(A,a,rcond=None)[0]
+        rms=float(np.sqrt(np.mean(d*d)))
+        sp=abs(np.fft.rfft(d*w))**2
+        k=int(np.argmax(sp[1:])+1)
+        total=float(sp[1:].sum())
+        share=float(sp[max(1,k-1):k+2].sum()/total) if total else 0.
+        halves.append([k,share,rms])
+    k,j=halves
+    ok=(min(k[2],j[2])>=1e-10 and min(k[2],j[2]) >= .25*max(k[2],j[2])
+        and 4<=k[0]<=64 and 4<=j[0]<=64 and abs(k[0]-j[0])<=1
+        and min(k[1],j[1])>=.55)
+    return dict(pass_=bool(ok), halves=halves)
+def controls():
+    u=np.arange(2*N,dtype=float)
+    rng=np.random.default_rng(20261219)
+    arr={'tone':.05*np.cos(2*np.pi*13*u/N+.30)+rng.normal(0,.01,2*N),
+         'constant':np.full(2*N,.1),
+         'decay':np.exp(-u/250),
+         'wrong_period':.05*np.cos(2*np.pi*np.where(u<N,13,21)*u/N+.30),
+         'fading_tone':np.where(u<N,1.,.1)*.05*np.cos(2*np.pi*13*u/N+.30)}
+    for i in range(16):
+        arr['noise_'+str(i)]=rng.normal(0,.05,2*N)
+    z={key:score(v) for key,v in arr.items()}
+    assert [key for key,v in z.items() if v['pass_']]==['tone']
+    assert [v[0] for v in z['tone']['halves']]==[13,13]
+    return z
+def main():
+    ctrl=controls()
+    if '--controls' in __import__('sys').argv:
+        print(json.dumps(ctrl));return
+    os.environ['LINEUM_DEVICE']='numpy'
+    api=runpy.run_path('core_pinned.py')
+    assert not api['ExecutionPolicy'].uses_pytorch()
+    cfg=api['CoreConfig'](disable_quantum_noise=True)
+    assert not cfg.use_mu
+    step=api['step_core']
+    names=('psi','phi','kappa','mu')
+    y,x=np.indices((16,16),dtype=float)
+    def run(j,on):
+        p=.1+(.9-.1*j)*np.exp(-((x-6-j)**2+(y-8)**2)/20)
+        f=.3+.2*np.exp(-((x-4)**2+(y-7+j)**2)/18)
+        s=dict(psi=(p*np.exp(1j*(x-y)/(9+j))).astype(np.complex128),
+               phi=f,kappa=np.ones_like(f),mu=np.zeros_like(f))
+        c=replace(cfg,use_mu=on); data=[]
+        for i in range(1280):
+            s=step({k:s[k].copy() for k in names},c)
+            assert all(np.isfinite(s[k]).all() for k in names) and not s['telemetry']['is_nan']
+            if i>=256:
+                # Nearest-neighbor contrast across both periodic axes.
+                q=s['phi']
+                data.append(float(sum(np.mean((q-np.roll(q,1,axis=a))**2) for a in (0,1))/2))
+        return np.array(data)
+    out={}
+    for on in (False,True):
+        rr=[]
+        for j in range(3):
+            a=run(j,on); b=run(j,on)
+            assert np.array_equal(a,b)
+            r=score(a); r.update(min=float(a.min()),max=float(a.max()))
+            rr.append(r)
+        ks=[q[0] for r in rr for q in r['halves']]
+        out[str(on)]=dict(fixtures=rr,stable=all(r['pass_'] for r in rr) and max(ks)-min(ks)<=1)
+    print(json.dumps(dict(controls=len(ctrl),results=out,repeated_equal=6)))
+if __name__=='__main__':main()
+```
