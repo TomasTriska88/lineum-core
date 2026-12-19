@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.8\
+**Version:** 0.1.9\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -582,3 +582,13 @@ print(json.dumps({
 ### Next gate, without changing Core
 
 The previously declared upstream P2/P4 entry gate is still in force and was **not reverified in this checkpoint**. The acquisition of a byte-faithful checkout enables read-only recovery of the retained package; it does not establish that the package is complete. Recover and verify the prerequisite evidence before authorizing any new solver run or scored zeta comparison. When the relevant prerequisite permits a new experiment, first demonstrate that a time-resolved observer classifies disappearance followed by reappearance differently from continuous occupancy, a new arrival, and a passing structure. Freeze the observer, the spatial and temporal tolerances, and matching criteria before running a simulation. Log observations and exclusions over time. Only after these controls pass, choose a fixed observable and compare against fixed published reference data and matched controls, with a retained holdout. A failed observer stops the comparison; agreement with a finite reference would be an empirical result, not a proof or a physical interpretation. This checkpoint makes no change to simulation equations, public whitepapers, or releases.
+
+## Checkpoint 8 — retained source package versus missing zeta time series (2026-12-19)
+
+**Version:** 0.1.9. **Scope:** read-only provenance update inside the same Lineum–zeta research lane. No solver run, new zero computation, or claim promotion.
+
+At public Core commit `8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255`, a tracked-tree filename inventory found no file named for `spec7_true`. An exact string search within tracked `output_wp/`, `research/`, `tests/` and `scripts/` found the research report but no time-resolved artifact for that run. The available `spec6_false_s41` snapshot is a separate run and does not measure recurrence. This finding is limited to the inspected tracked tree; it does not prove that the original file never existed or is absent from other branches, old checkouts, or untracked storage.
+
+[Public retained-package recovery report](https://github.com/TomasTriska88/lineum-core/blob/8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255/research/foundations/lineum-p2-retained-package-recovery.md), blob `7bad64812b9933dcc2e2af66ce865a301c3349c1`, §§38–40, supersedes the older availability limitation in Checkpoint 6. The original source and archive provenance were recovered; bookkeeping passed across fourteen schedule/family cells and 168 seed rows, and the original runner passed static checks. Those are archive and syntax receipts, not proof of a replay. The recorded historical dependency/runtime match and random-stream equivalence remain unresolved. The [public programme ledger](https://github.com/TomasTriska88/lineum-core/blob/8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255/research/foundations/lineum-root-programme-continuity-and-impact-ledger.md#L351) still lists P4 as open; no independently verified receipt for that exact intervention was located at this checkpoint.
+
+**Impact and next permitted action:** archive recovery supports repeatable intake, but does not support a recurrence measurement or an association with zeta. The verified source package is not the missing `spec7_true` time series. Check availability of a compatible isolated historical runtime and freeze the original random-stream/baseline verification before initiating a trajectory replay. Preserve the existing P2/P4 gate, do not treat static checks as a trajectory replay, and do not start a scored zeta comparison from the snapshot. No changes to Core equations or whitepapers.
