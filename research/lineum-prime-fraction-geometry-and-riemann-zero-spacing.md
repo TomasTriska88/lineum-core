@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.36\
+**Version:** 0.1.37\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1229,3 +1229,118 @@ Exact JS from checkpoint 35 at `2614fa0329543493f6bc60222a7bbaddf8ab7315` ran tw
 ```
 
 **What this resolves:** the geometry implementation has a viable, independently checkable matched-mask construction without a production Core change. **What it does not resolve:** no wave was propagated and there is no measured frequency, reflection limit, convergence claim, or cross-model inference. This unit check does not exercise injection into the actual solver, the periodic carrier seam, or coupled gradients. Next, in a separate pinned test, verify that an isolated experimental solver copy actually applies this profile at the intended substep and preserves its declared boundary at every time step; validate against the stock 32-grid wave update and analytic free-wave/diffusion controls before any decision-relevant spectroscopy. Do not treat equality of mask samples as equality of the full simulation. No Lineum Core, public whitepapers, or deployments changed.
+
+## Checkpoint 37 — preregistration: integration of the matched wall in an isolated solver copy (2026-12-19)
+
+**Question.** Does the matched boundary from checkpoint 36 actually run at the intended stage of the pinned PyTorch wave solver without changing the 32-node reference update or any disabled/diffusion cases? The scope is implementation validation, not spectroscopy. The live solver, Core source, whitepapers and web remain unchanged. The owner additionally asked for explanatory figures during the research; the three-panel figure communicated this geometric comparison, not a propagated wave or a new numerical claim.
+
+**Freeze.** Original `lineum_core/math.py` Git blob `bb877021810691223a0eb960a45493a2e351112a` at `dadbe797e5dbf40837b60c5ff0ef7ad9e7ad504b`. The isolated harness loads exact stock and a copy replacing only the PML block, with per-step measurements at that stage. Eight updates each; two grids, synthetic nonzero deterministic field, declared wall/band, no quantum noise, no mu update, no LPF. Stock 32 versus trial 32 must match all fields at every step exactly; trial 64 must enforce zero at wall/exterior during the boundary stage and at step end; attenuation must match the declared constant to less than 1e-14 and the interior must remain exact at the boundary stage. Stock 64 must differ detectably at the intended fine wall, and disabling the wall or selecting diffusion must leave exact stock parity. Abort on nonfinite/cap/fold, failed checks or invalid environment. No propagation/convergence interpretation across the two grids at this stage. In particular this protocol does not verify reflection behavior or mode stability.
+
+**Execution.** Run the exact harness below with Python 3.12.16, NumPy 2.3.5 and CPU PyTorch 2.9.1+cpu, single-thread deterministic native backend, with its source pin as the positional argument; store stdout/exit status. Two exact identical JSON receipts and all booleans true are needed for PASS. Unsupported or unavailable native backend = BLOCKED; no NumPy substitution, no fake torch shim. Isolated checkout-independent harness SHA-256 `ad83163d215a0bad7a85959bd86cff4aa1b9603bcd38ae31ddf8eabf1a09f993` including final newline. The exact byte source and compile-only harness syntax were checked locally before registration; the mathematical solver was not executed.
+
+```python
+import hashlib, importlib.util, json, os, sys, types
+from dataclasses import replace
+from pathlib import Path
+import numpy as np
+import torch
+
+os.environ["LINEUM_DEVICE"] = "torch-cpu"
+torch.set_num_threads(1)
+torch.use_deterministic_algorithms(True)
+p = Path(sys.argv[1])
+raw = p.read_bytes()
+blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+assert blob == "bb877021810691223a0eb960a45493a2e351112a"
+src = raw.decode("utf-8")
+key = "        # --- HARD PADDING WALL & PML Absorbing Boundary"
+stop = "        amp_post = torch.abs(psi)"
+start = src.index(key)
+end = src.index(stop, start)
+assert src.count(key) == 1
+assert "pml_depth = 6" in src[start:end] and "psi[-1, :] = 0.0" in src[start:end]
+replacement = """        if not cfg.disable_pml:
+            assert size in (32, 64)
+            ix = torch.arange(size, device=device)
+            wall = 31 * size // 32
+            width = 6 * size // 32
+            near = torch.minimum(ix, wall - ix)
+            distance = torch.minimum(near[:, None], near[None, :])
+            strip = distance < width
+            opaque = distance <= 0
+            before_wall = psi.clone()
+            psi = psi * torch.exp(-20.0 * strip.to(phi.dtype) * cfg.dt)
+            psi[opaque] = 0.0
+            wall_records.append((before_wall.numpy().copy(), psi.numpy().copy()))
+
+"""
+def module(name, body):
+    m = types.ModuleType(name)
+    sys.modules[name] = m
+    m.wall_records = []
+    exec(compile(body, name, "exec"), m.__dict__)
+    assert m.ExecutionPolicy.uses_pytorch()
+    assert str(m.ExecutionPolicy.get_device()) == "cpu"
+    return m
+
+stock = module("stock_core", src)
+trial = module("wall_core", src[:start] + replacement + src[end:])
+def cfg(m, n, mode="wave_baseline", disabled=False):
+    ratio = n / 32
+    return m.CoreConfig(dt=0.125, psi_diffusion=0.05*ratio**2,
+        phi_diffusion=0.05*ratio**2, drift_strength=-0.004*ratio,
+        physics_mode_psi=mode, disable_pml=disabled, disable_quantum_noise=True,
+        wave_lpf_enabled=False, phi_diffusion_scales_with_dt=True, use_mu=False)
+def initial(n):
+    x = np.arange(n)/n
+    i,j = np.meshgrid(x,x)
+    psi = (0.08 + 0.02*np.cos(2*np.pi*i))*np.exp(1j*(i + 2*j))
+    phi = 0.2 + 0.02*np.cos(2*np.pi*j)
+    return dict(psi=psi, phi=phi, kappa=np.ones((n,n)), mu=np.zeros((n,n)))
+def same(a,b):
+    return all(np.array_equal(a[k],b[k]) for k in ("psi","phi","kappa","mu"))
+def no_guard(s):
+    t = s["telemetry"]
+    return not(t["cap_triggers"] or t["fold_triggers"] or t["is_nan"]) and all(np.isfinite(s[k]).all() for k in ("psi","phi","kappa","mu"))
+def repeat(m,n,mode="wave_baseline",disabled=False):
+    s=initial(n)
+    out=[]
+    for _ in range(8):
+        s=m.step_core(s,cfg(m,n,mode,disabled))
+        out.append(s)
+    return out
+
+stock32=repeat(stock,32); trial32=repeat(trial,32)
+logs32=trial.wall_records[:]; trial.wall_records.clear()
+stock64=repeat(stock,64); trial64=repeat(trial,64)
+logs64=trial.wall_records[:]; trial.wall_records.clear()
+off64stock=repeat(stock,64,disabled=True); off64trial=repeat(trial,64,disabled=True)
+diff64stock=repeat(stock,64,"diffusion"); diff64trial=repeat(trial,64,"diffusion")
+assert not trial.wall_records
+ix=np.arange(64)
+near=np.minimum(ix,62-ix)
+d=np.minimum(near[:,None],near[None,:])
+zero=d<=0
+band=(d>0)&(d<12)
+inside=d>=12
+f=np.exp(-20*.125)
+atten=max(float(np.max(np.abs(b[band]-f*a[band]))) for a,b in logs64)
+inside_error=max(float(np.max(np.abs(b[inside]-a[inside]))) for a,b in logs64)
+wall_after=max(float(np.max(np.abs(b[zero]))) for a,b in logs64)
+wall_final=max(float(np.max(np.abs(t["psi"][zero]))) for t in trial64)
+stock_at_new_wall=max(float(np.max(np.abs(t["psi"][62,1:62]))) for t in stock64)
+band_input=max(float(np.max(np.abs(a[band]))) for a,b in logs64)
+checks={
+    "matched_stock32_each_step":all(same(a,b) for a,b in zip(stock32,trial32)),
+    "recorded_one_wave_boundary_per_step_each_mesh": len(logs32)==len(logs64)==8,
+    "fine_wall_exact_at_boundary_and_step_end": wall_after==0 and wall_final==0,
+    "fine_strip_matches_declared_factor":atten<1e-14 and band_input>1e-4,
+    "fine_interior_unchanged_during_boundary_substep":inside_error==0,
+    "stock_fine_wrong_wall_is_detectable":stock_at_new_wall>1e-8,
+    "disabled_mask_changes_no_output":all(same(a,b) for a,b in zip(off64stock,off64trial)),
+    "diffusion_branch_unchanged":all(same(a,b) for a,b in zip(diff64stock,diff64trial)),
+    "no_numeric_guards_or_nonfinite":all(no_guard(t) for runs in (stock32,trial32,stock64,trial64,off64stock,off64trial,diff64stock,diff64trial) for t in runs)
+}
+print(json.dumps(dict(checks=checks,versions=dict(python=sys.version.split()[0],numpy=np.__version__,torch=torch.__version__),stock_blob=blob,attenuation_error=atten,inside_error=inside_error,wall_after=wall_after,wall_final=wall_final,stock_at_new_wall=stock_at_new_wall,band_input_max=band_input,steps=8,case="boundary integration only"),sort_keys=True,allow_nan=False))
+raise SystemExit(0 if all(checks.values()) else 1)
+```
