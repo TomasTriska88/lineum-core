@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.34\
+**Version:** 0.1.35\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1133,3 +1133,56 @@ Exact receipt (single JSON line plus LF), SHA-256 `bb30716b02de3a4a94bae20059cbf
 **Result.** With the stock absorbing wall active, no existing configuration knob holds its nonzero physical width fixed at two different resolutions of the same box. Merely switching it off for both runs would test a different boundary and would not establish a periodic *coupled* update. A same-grid two-position observation could be a useful diagnostic, but it does not pass the two-resolution test. Do not freeze or run either one as though it settles the stated hypothesis.
 
 **Next scoped change or fallback.** Keep production Core unchanged in this checkpoint. The smallest next candidate is an isolated research calculation with an absorbing profile specified in model length units and a declared outer boundary (including consistent placement of the hard wall); replicate the stock strip at one reference resolution and use the same physical profile at the second. Before an official test, pin its implementation and controls and verify the actual masks/rates and wall coordinates in model units without looking at any frequency. An entirely periodic control is admissible separately only if all active operators in that control use compatible periodic handling; its predictable modes still only calibrate the measurement. If neither condition can be met without expanding scope, leave the experiment blocked. No frequencies, prime or zero data, coupled resonance result, changes to Core or whitepapers, or claims about a physical law follow from this audit.
+
+## Checkpoint 35 — preregistration: isolated boundary geometry unit check (2026-12-19)
+
+**Question.** Can a standalone reference mask keep the absorbing region and hard wall in the same model coordinates under refinement while reproducing the stock mask at one reference resolution? This gates only the geometry mechanism from checkpoint 34. This is not a wave simulation, a new Core implementation, a frequency selection, or a test of a natural law.
+
+**Freeze before execution.** In a normalized periodic carrier of side 1, use nodal coordinates i/N and physical wall coordinates 0 and 31/32 in both axes; width is 6/32. The wall is at index 31 on 32 nodes and 62 on 64 nodes. The fine grid has one node outside on the high side in each axis, zeroed rather than moving the wall. The closest-wall distance selects bands strictly inside the width; wall and exterior are zero. Inside the strip a single multiplier exp(-20 dt) applies, including corners; dt=1/8 model units. Reproduce geometry and multiplier at N=32 before requiring exact equality at all 1024 shared nodes. The fixed-six-cell fine strip and a moved fine wall must both be caught. Freeze the exact inventory, transition, corner, and wall checks below. Any failure means STOP and record the receipt; no tolerance changes. This test does not verify the FFT seam, convergence of coupled spatial terms, timing behavior of a propagating packet, or the absence of reflections.
+
+**Implementation and execution.** Pure JavaScript, single isolated hosted V8 calculation with no dependencies, network, filesystem, Core/solver call, or data inputs. Evaluate exactly twice and require identical serialized results and all checks true. Record both-run agreement and the exact receipt. The source mapping is the pinned Core mask and hard zero at lines 621–635 (same core blob `bb877021810691223a0eb960a45493a2e351112a`); the stock check independently enumerates the corresponding stock pixel rule.
+
+```javascript
+(() => {
+  const DT = 1/8, RATE = 20;
+  const f = Math.exp(-RATE*DT);
+  function stock(i,j) {
+    const n=32;
+    const d = Math.min(i,j,n-1-i,n-1-j);
+    return d===0 ? 0 : d<6 ? f : 1;
+  }
+  function testMask(n, i, j, width=6*n/32, wall=31*n/32) {
+    const d=Math.min(i,j,wall-i,wall-j);
+    return d<=0 ? 0 : d<width ? f : 1;
+  }
+  function tab(n, mult, wall) {
+    const counts={zero:0,damped:0,clear:0,outside:0,wall:0};
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++) {
+      const d=Math.min(i,j,wall-i,wall-j);
+      const q=mult(n,i,j);
+      if(q===0) counts.zero++; else if(q===f) counts.damped++; else if(q===1) counts.clear++;
+      if(d<0) counts.outside++; else if(d===0) counts.wall++;
+    }
+    return counts;
+  }
+  let stockMismatch=0, matchedMismatch=0, fixedCellsMismatch=0, movingWallMismatch=0;
+  for(let i=0;i<32;i++) for(let j=0;j<32;j++) {
+    const q=testMask(32,i,j);
+    stockMismatch+=Number(q!==stock(i,j));
+    matchedMismatch+=Number(q!==testMask(64,2*i,2*j));
+    fixedCellsMismatch+=Number(q!==testMask(64,2*i,2*j,6,62));
+    movingWallMismatch+=Number(q!==testMask(64,2*i,2*j,12,63));
+  }
+  const coarse=tab(32,testMask,31), fine=tab(64,testMask,62);
+  const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+  const checks=[
+    stockMismatch===0, matchedMismatch===0, fixedCellsMismatch>0, movingWallMismatch>0,
+    same(coarse,{zero:124,damped:500,clear:400,outside:0,wall:124}),
+    same(fine,{zero:375,damped:2200,clear:1521,outside:127,wall:248}),
+    testMask(64,12,32)===1 && testMask(64,11,32)===f && testMask(64,50,32)===1 && testMask(64,51,32)===f,
+    testMask(64,2,2)===f && testMask(64,2,32)===f,
+    testMask(64,62,32)===0 && testMask(64,63,32)===0
+  ];
+  return {checks,stockMismatch,matchedMismatch,fixedCellsMismatch,movingWallMismatch,coarse,fine,dt:DT,rate:RATE,factor:f};
+})()
+```
