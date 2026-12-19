@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.13\
+**Version:** 0.1.14\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -616,3 +616,9 @@ This closes the exact input-stream control for this build; prior mismatches in o
 **Version:** 0.1.13. Executed only the frozen first replay in Checkpoint 11, as published at `b4c84957a43b08f9f9a15000bfa53ff7b317eb46`. The unmodified, checksum-verified runner executed in isolation under CPython 3.11.15 / NumPy 1.26.4 / SciPy 1.17.1 and returned normally within the bounded run. **8/8 checks matched the archived row:** seed 2026245000, centered-only C0 family, formation-only 20 schedule, 200 source-on updates, 8 final defects, late-window transport pass, no overall transport pass, and late-window mean defect count 16.29850746268657, exactly equal at the reported precision.
 
 This reproduces the selected outputs for one original finite trajectory, not its full bytewise state or the other 167 rows. It is not evidence for a stable particle and says nothing about a zeta link. No zeta comparison, P4 intervention, solver change, whitepaper or live service operation. Next: if progressing to the complete original C0 formation-only comparison, freeze and check the remaining eleven original seeds against their own archived rows with the same fields and tolerance before moving to any RNB hypothesis test.
+
+## Checkpoint 13 — all twelve original C0 formation-only rows reproduced (2026-12-19)
+
+**Version:** 0.1.14. Replayed the remaining eleven original seeds (2026245001–2026245011) against their own checksum-verified archived rows, using the unchanged runner/runtime and the same eight preregistered checks and tolerance as the first seed in Checkpoint 12. New batch: **11/11 rows and 88/88 checks matched**; exit 0. Maximum absolute late-window mean defect count difference in this batch: **0**. Cumulative including the independent first execution: **12/12 rows and 96/96 checks**. Final counts spanned 8–22; all twelve passed the late-window transport rule and none passed the overall transport rule. These are selected archived outputs, not full bytewise state comparisons.
+
+This is a successful reproduction of the C0 formation-only baseline for this archive and build, not a replay of the other schedule/family cells and not evidence for a stable particle. It is not the missing RNB event time series. Before any zeta comparison, separately define observable return events and controls against the original spatial archive; if that archive does not support a time axis, do not treat its last snapshot as a sequence. No zeta comparison, P4 intervention, solver change, whitepaper or live operation occurred.
