@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.29\
+**Version:** 0.1.30\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1072,3 +1072,11 @@ Exact receipt (single JSON line plus LF), SHA-256 `bb30716b02de3a4a94bae20059cbf
 ```json
 {"controls": {"constant": {"departures": [], "returns": [], "valid": false}, "drift_out": {"departures": [10], "final": 1.28, "maximum": 1.28, "returns": [], "valid": true}, "offset_only": {"departures": [], "final": 0.0, "maximum": 0.0, "returns": [], "valid": true}, "one_excursion": {"departures": [23], "final": 0.0, "maximum": 0.35, "returns": [113], "valid": true}, "repeated": {"departures": [6, 38, 70, 102], "final": 0.0, "maximum": 0.35, "returns": [29, 61, 93, 125], "valid": true}, "static": {"departures": [], "final": 0.0, "maximum": 0.0, "returns": [], "valid": true}}, "rows": [{"coarse": {"departures": [47], "final": 0.34939165, "maximum": 0.34939165, "returns": [], "valid": true}, "fine": {"departures": [44], "final": 0.35509445, "maximum": 0.35509445, "returns": [], "valid": true}, "fixture": 0, "matched": false, "mu": false}, {"coarse": {"departures": [57], "final": 0.26570141, "maximum": 0.26570141, "returns": [], "valid": true}, "fine": {"departures": [52], "final": 0.27511389, "maximum": 0.27511389, "returns": [], "valid": true}, "fixture": 1, "matched": false, "mu": false}, {"coarse": {"departures": [70], "final": 0.19897701, "maximum": 0.19897701, "returns": [], "valid": true}, "fine": {"departures": [62], "final": 0.21236081, "maximum": 0.21236081, "returns": [], "valid": true}, "fixture": 2, "matched": false, "mu": false}, {"coarse": {"departures": [46], "final": 0.39419291, "maximum": 0.39419291, "returns": [], "valid": true}, "fine": {"departures": [44], "final": 0.3985071, "maximum": 0.3985071, "returns": [], "valid": true}, "fixture": 0, "matched": false, "mu": true}, {"coarse": {"departures": [56], "final": 0.28731965, "maximum": 0.28731965, "returns": [], "valid": true}, "fine": {"departures": [52], "final": 0.29600369, "maximum": 0.29600369, "returns": [], "valid": true}, "fixture": 1, "matched": false, "mu": true}, {"coarse": {"departures": [69], "final": 0.2086998, "maximum": 0.2086998, "returns": [], "valid": true}, "fine": {"departures": [61], "final": 0.22166991, "maximum": 0.22166991, "returns": [], "valid": true}, "fixture": 2, "matched": false, "mu": true}]}
 ```
+
+## Checkpoint 30 — owner correction: audit what the equations leave out (2026-12-19)
+
+**Owner direction, not experimental evidence:** Do not merely rerun the current equations as written. Check what the equations and existing measurements may be omitting. The owner's “music of the universe” is an analogy for a possibly non-acoustic physical pattern (frequency, vibration, light, echoes); it is not an assertion about audible sound, quantum origin, the golden ratio, or an observed relationship. This was an ordinary discussion after the agent suggested a resonance analogy, not an independent blinded intuition result.
+
+**Evidence boundary:** Checkpoint 29 was a negative initial-pattern-return test, not an all-mode spectral measurement and not a verdict on every equation version. The arithmetic comparison gate remains closed. No comparison to zero-gap or prime-fraction data, parameter fitting, Core/whitepaper changes, or new experiment is authorized by this entry.
+
+**Next permitted step:** Static audit of the pinned native update, its linear small-perturbation structure at the homogeneous reference and its dependence on background/field coupling. Separate mathematically supported implementation properties from physical proposals; distinguish path/observer choices from missing dynamics. Retain the finding and limits here before any frozen experiment is considered.
