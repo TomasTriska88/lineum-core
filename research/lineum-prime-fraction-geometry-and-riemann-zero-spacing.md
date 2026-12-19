@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.40\
+**Version:** 0.1.41\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1445,4 +1445,89 @@ The frozen checkpoint 39 harness at `4477f0c2ad11a0432c2666cc4b502e2380d3288e` r
 **Exact JSON receipt** (stdout also contains the two lines `!!! LINEUM FAIL-SAFE (GPU): Numeric divergence detected. Resetting Psi. !!!`):
 ```json
 {"better_with_refinement": true, "blob": "bb877021810691223a0eb960a45493a2e351112a", "continuous_phase_rate_errors": [{"error": 0.003208635955039063, "k": 1, "n": 32}, {"error": 0.012785169233342053, "k": 2, "n": 32}, {"error": 0.0008029324607687904, "k": 1, "n": 64}, {"error": 0.003208635955039063, "k": 2, "n": 64}], "env": {"numpy": "2.3.5", "python": "3.12.16", "torch": "2.9.1+cpu"}, "pass_all": false, "rows": [{"dt": 0.125, "expect_amp": 1.0, "expect_phase": -0.7870349146836809, "k": 1, "max_field_error": 1.962615573354719e-16, "measured_amp": 0.9999999999999999, "measured_phase": -0.7870349146836815, "mode": "wave_baseline", "n": 32, "pass_case": true}, {"dt": 0.125, "expect_amp": 0.44150237827521094, "expect_phase": 0.0, "k": 1, "max_field_error": 2.2896259521961347e-05, "measured_amp": 0.4417309929685076, "measured_phase": -1.2215643780624364e-16, "mode": "diffusion", "n": 32, "pass_case": false}, {"dt": 0.125, "expect_amp": 1.0, "expect_phase": -3.117894348337694, "k": 2, "max_field_error": 2.8609792490763985e-16, "measured_amp": 1.0000000000000002, "measured_phase": -3.117894348337695, "mode": "wave_baseline", "n": 32, "pass_case": true}, {"dt": 0.125, "expect_amp": 0.030794546219890324, "expect_phase": 0.0, "k": 2, "max_field_error": 2.551769136529018e-05, "measured_amp": 0.03086922182991319, "measured_phase": -1.2292851516010946e-16, "mode": "diffusion", "n": 32, "pass_case": false}, {"dt": 0.0625, "expect_amp": 1.0, "expect_phase": -0.7870349146836809, "k": 1, "max_field_error": 2.6083227424051477e-16, "measured_amp": 1.0000000000000007, "measured_phase": -0.7870349146836814, "mode": "wave_baseline", "n": 32, "pass_case": true}, {"dt": 0.0625, "expect_amp": 0.4461371393704455, "expect_phase": 0.0, "k": 1, "max_field_error": 1.1254334773898537e-05, "measured_amp": 0.4462496826516228, "measured_phase": -2.872447576653336e-17, "mode": "diffusion", "n": 32, "pass_case": false}, {"dt": 0.0625, "expect_amp": 1.0, "expect_phase": -3.117894348337694, "k": 2, "max_field_error": 3.536113709135232e-16, "measured_amp": 1.0000000000000022, "measured_phase": -3.1178943483376944, "mode": "wave_baseline", "n": 32, "pass_case": true}, {"dt": 0.0625, "expect_amp": 0.03719729494352281, "expect_phase": 0.0, "k": 2, "max_field_error": 1.2066566506693799e-05, "measured_amp": 0.03723748526508945, "measured_phase": 2.693218949694514e-16, "mode": "diffusion", "n": 32, "pass_case": false}, {"dt": 0.125, "expect_amp": 1.0, "expect_phase": -0.7889343820272622, "k": 1, "max_field_error": 3.043353698243897e-15, "measured_amp": 0.9999999999999996, "measured_phase": -0.7889343820272896, "mode": "wave_baseline", "n": 64, "pass_case": true}, {"dt": 0.125, "expect_amp": 0.4406206197803326, "expect_phase": 0.0, "k": 1, "max_field_error": 4262.970118282026, "measured_amp": 0.4408493572574912, "measured_phase": -8.058792919426743e-13, "mode": "diffusion", "n": 64, "pass_case": false}, {"dt": 0.125, "expect_amp": 1.0, "expect_phase": -3.1481396587347237, "k": 2, "max_field_error": 4.438858753925007e-16, "measured_amp": 0.9999999999999974, "measured_phase": -3.1481396587347255, "mode": "wave_baseline", "n": 64, "pass_case": true}, {"dt": 0.125, "expect_amp": 0.029657009620947635, "expect_phase": 0.0, "k": 2, "max_field_error": 7710.969056509479, "measured_amp": 0.02972979641015172, "measured_phase": 4.732204006363791e-10, "mode": "diffusion", "n": 64, "pass_case": false}, {"dt": 0.0625, "expect_amp": 1.0, "expect_phase": -0.7889343820272622, "k": 1, "max_field_error": 3.1671775324958466e-15, "measured_amp": 0.9999999999999961, "measured_phase": -0.7889343820272913, "mode": "wave_baseline", "n": 64, "pass_case": true}, {"dt": 0.0625, "expect_amp": 0.4452688897586506, "expect_phase": 0.0, "k": 1, "max_field_error": 142045.33771996349, "measured_amp": 0.0, "measured_phase": -1.7079031062690646e-10, "mode": "diffusion", "n": 64, "pass_case": false}, {"dt": 0.0625, "expect_amp": 1.0, "expect_phase": -3.1481396587347237, "k": 2, "max_field_error": 4.926614671774132e-16, "measured_amp": 0.9999999999999972, "measured_phase": -3.1481396587347263, "mode": "wave_baseline", "n": 64, "pass_case": true}, {"dt": 0.0625, "expect_amp": 0.03597040435477406, "expect_phase": 0.0, "k": 2, "max_field_error": 252727.88720990228, "measured_amp": 0.0, "measured_phase": 1.3883590618712638e-09, "mode": "diffusion", "n": 64, "pass_case": false}], "series": {"diffusion": {"omega": -1.5740698293673618, "points": [[0.0, 0.0, 1.0], [0.0625, -3.583893345306172e-17, 0.9013388792158944], [0.125, -4.709025783578697e-17, 0.8124117751861669], [0.1875, -7.641534013349562e-17, 0.732258318908094], [0.25, -1.0366625208413834e-16, 0.660012892461136], [0.3125, -1.018442911972444e-16, 0.5948952807589615], [0.375, -9.47460438150755e-17, 0.5362022456101074], [0.4375, -1.1016845796806389e-16, 0.48329993109126024], [0.5, -1.2938609419098536e-16, 0.4356170182149152], [0.5625, -1.0349813638471807e-16, 0.392638554965202], [0.625, -8.39692038258405e-17, 0.35390039506928345], [0.6875, -1.4794368607260973e-16, 0.3189841854458101], [0.75, -1.506670781221336e-16, 0.2875128481973218], [0.8125, -1.603223069709054e-16, 0.259146508354344], [0.875, -1.2692140804238782e-16, 0.2335788233928166], [0.9375, -2.169344953523562e-16, 0.21053367488544886], [1.0, -6.85617419665342e-17, 0.189762186558454], [1.0625, -4.36114906027452e-15, 0.1710400365501548], [1.125, -1.3502855386520034e-14, 0.1541650348451712], [1.1875, 4.314495292492065e-13, 0.13895493972165163], [1.25, -2.056535069433336e-12, 0.12524548963028792], [1.3125, 6.9236114787339614e-12, 0.11288862925610488], [1.375, -1.1173053592866516e-10, 0.10175091059636543], [1.4375, 1.3883590618712638e-09, 0.09171205183520215], [1.5, 1.3883590618712638e-09, 0.0], [1.5625, 1.3883590618712638e-09, 0.0], [1.625, 1.3883590618712638e-09, 0.0], [1.6875, 1.3883590618712638e-09, 0.0], [1.75, 1.3883590618712638e-09, 0.0], [1.8125, 1.3883590618712638e-09, 0.0], [1.875, 1.3883590618712638e-09, 0.0], [1.9375, 1.3883590618712638e-09, 0.0], [2.0, 1.3883590618712638e-09, 0.0]]}, "wave_baseline": {"omega": -1.5740698293673618, "points": [[0.0, 0.0, 1.0], [0.0625, -0.09837936433546023, 0.999999999999999], [0.125, -0.19675872867092006, 1.0000000000000004], [0.1875, -0.29513809300638066, 1.0000000000000016], [0.25, -0.39351745734184046, 1.0000000000000009], [0.3125, -0.4918968216773021, 0.9999999999999987], [0.375, -0.5902761860127573, 1.0000000000000024], [0.4375, -0.6886555503482221, 0.9999999999999978], [0.5, -0.7870349146836814, 1.0000000000000004], [0.5625, -0.8854142790191422, 1.0], [0.625, -0.9837936433546011, 1.0000000000000007], [0.6875, -1.0821730076900626, 1.0], [0.75, -1.1805523720255218, 0.9999999999999984], [0.8125, -1.278931736360982, 0.9999999999999978], [0.875, -1.3773111006964434, 1.000000000000002], [0.9375, -1.4756904650319032, 1.0000000000000009], [1.0, -1.5740698293673632, 1.0000000000000004], [1.0625, -1.6724491937028236, 0.9999999999999988], [1.125, -1.7708285580382845, 0.9999999999999956], [1.1875, -1.869207922373744, 0.9999999999999991], [1.25, -1.9675872867092035, 0.9999999999999991], [1.3125, -2.0659666510446635, 0.9999999999999989], [1.375, -2.1643460153801244, 0.9999999999999993], [1.4375, -2.2627253797155857, 0.9999999999999981], [1.5, -2.3611047440510453, 0.9999999999999993], [1.5625, -2.4594841083865044, 0.9999999999999981], [1.625, -2.557863472721966, 0.9999999999999989], [1.6875, -2.656242837057425, 0.9999999999999983], [1.75, -2.754622201392885, 0.9999999999999976], [1.8125, -2.8530015657283463, 0.9999999999999991], [1.875, -2.9513809300638068, 1.0000000000000013], [1.9375, -3.0497602943992663, 0.9999999999999977], [2.0, -3.1481396587347263, 0.9999999999999972]]}}}
+```
+
+## Checkpoint 41 — preregistration: stable native diffusion control and deliberate old-step counterexample (2026-12-19)
+
+**Question.** Does the ordered stock diffusion update pass a nonoscillating reference once all grid modes are constrained to decay, and does the previous fine-grid time step demonstrably amplify an explicitly supplied high mode? This is a new bounded calibration, not a retroactive PASS for checkpoint 40. Retain the already-passed wave receipt unchanged. No coupling, noise, walls, or prime/zero data enter this control.
+
+**Frozen design.** Same pinned stock source blob `bb877021810691223a0eb960a45493a2e351112a`, CPU PyTorch 2.9.1+cpu, NumPy 2.3.5, Python 3.12.16; deterministic single thread; D=.01, background damping G=.005, unit box and two mesh sizes (32/64). Use dt=1/512 and 1/1024, duration 0.5 model time (256/512 steps), one or two cycles, amplitude .1. In native code the local damping occurs first, so exact signed modal multiplier is F=(1-G dt)(1+D n² lambda dt). For all represented LAP4 modes lambda lies in [-8,0]; require both ends strictly between 0 and 1, all monitored amplitudes positive and decreasing, maximum field discrepancy divided by the input amplitude less than 1e-9, normalized quadrature below 1e-10, finite fields and no cap/fold. Do not compare to a new fitted curve. Include the finest alternating checkerboard on 64, fixed amplitude 1e-8: eight stable steps with dt=1/512 must decay, and three deliberately unstable steps at the exact failed fine dt=1/16 must grow and alternate sign according to the same equation. That counterexample is intentionally short and must not trigger guards. Any failed gate stops the inference; no threshold adjustment. Require two fresh process runs, exact JSON agreement and all gates true before reporting a PASS. This does not test the wave strip or physical Lineum resonances.
+
+Exact harness SHA-256 `d899e18e2ae8c8f56c90aa4597531bf515be1c9115e13699202c71b59caa765b` including final newline. Its only argument is the stock math file. The pinned source and compile-only harness syntax were checked locally at registration, no model execution.
+
+```python
+import hashlib, json, os, sys, types
+from pathlib import Path
+import numpy as np
+import torch
+
+os.environ["LINEUM_DEVICE"]="torch-cpu"
+torch.set_num_threads(1)
+torch.use_deterministic_algorithms(True)
+assert sys.version.split()[0]=="3.12.16" and np.__version__=="2.3.5" and torch.__version__=="2.9.1+cpu"
+data=Path(sys.argv[1]).read_bytes()
+blob=hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+assert blob=="bb877021810691223a0eb960a45493a2e351112a"
+m=types.ModuleType("lineum_stable_diffusion_core")
+sys.modules[m.__name__]=m
+exec(compile(data,m.__name__,"exec"),m.__dict__)
+assert m.ExecutionPolicy.uses_pytorch() and str(m.ExecutionPolicy.get_device())=="cpu"
+D=.01
+G=.005
+def factor(n,dt,lam):
+    return (1-G*dt)*(1+D*n*n*lam*dt)
+def run(n,dt,k,steps,amplitude,checker=False):
+    a=np.arange(n)
+    if checker:
+        basis=(1-2*((a[:,None]+a[None,:])%2)).astype(np.complex128)
+        lam=-8.
+    else:
+        basis=np.broadcast_to(np.exp(2j*np.pi*k*a/n)[None,:],(n,n)).copy()
+        lam=float(-4*np.sin(np.pi*k/n)**2)
+    f=factor(n,dt,lam)
+    cfg=m.CoreConfig(dt=dt,psi_diffusion=D*n*n,drift_strength=0.,reaction_strength=0.,
+        use_mode_coupling=False,use_mu=False,disable_quantum_noise=True,
+        disable_pml=True,wave_lpf_enabled=False,physics_mode_psi="diffusion",stencil_type="LAP4")
+    init=amplitude*basis
+    z=np.zeros((n,n))
+    s=dict(psi=init.copy(),phi=z.copy(),kappa=np.ones((n,n)),mu=z.copy())
+    error=0.
+    quad=0.
+    bad=False
+    monotone=True
+    last_mag=1.
+    signed=[]
+    trace=[[0.,1.,1.]]
+    for step in range(1,steps+1):
+        s=m.step_core(s,cfg)
+        psi=s["psi"]
+        obs=np.vdot(basis,psi)/(amplitude*n*n)
+        expected=f**step
+        error=max(error,float(np.max(np.abs(psi-init*expected)))/amplitude)
+        quad=max(quad,float(abs(obs.imag)))
+        mon=bool(abs(obs)<=last_mag+1e-12 and obs.real>0.)
+        monotone=monotone and mon
+        last_mag=float(abs(obs))
+        t=s["telemetry"]
+        bad=bool(bad or t["is_nan"] or t["cap_triggers"] or t["fold_triggers"] or not np.isfinite(psi).all() or np.any(s["phi"]!=0))
+        signed.append(float(obs.real))
+        if step%(max(1,steps//16))==0:
+            trace.append([step*dt,float(obs.real),expected])
+    return dict(n=n,dt=dt,k=k,steps=steps,factor=f,observed=signed[-1],expected=f**steps,max_relative_field_error=error,quadrature=quad,no_guard=not bad,monotone=monotone,trace=trace),signed
+rows=[]
+for n in (32,64):
+    for dt in (1/512,1/1024):
+        for k in (1,2):
+            r,_=run(n,dt,k,int(.5/dt),.1)
+            lo,hi=factor(n,dt,-8),factor(n,dt,0)
+            r.update(full_grid_multiplier_interval=[lo,hi],passed=bool(0<lo<=hi<1 and r["no_guard"] and r["monotone"] and r["quadrature"]<1e-10 and r["max_relative_field_error"]<1e-9))
+            rows.append(r)
+mild,sm=run(64,1/512,0,8,1e-8,checker=True)
+bad,sb=run(64,1/16,0,3,1e-8,checker=True)
+assert len(sb)==3
+high_safe=bool(0<mild["factor"]<1 and mild["no_guard"] and mild["monotone"] and mild["max_relative_field_error"]<1e-9)
+high_detect=bool(bad["factor"] < -1 and bad["no_guard"] and bad["max_relative_field_error"]<1e-9 and sb[0]<-1 and sb[1]>abs(sb[0]) and sb[2]<-sb[1])
+ok=len(rows)==8 and all(r["passed"] for r in rows) and high_safe and high_detect
+print(json.dumps(dict(pass_all=ok,rows=rows,high_mode_stable=mild,high_mode_old_step=bad,detect_old_growth=high_detect,high_mode_stable_pass=high_safe,blob=blob,env=dict(python=sys.version.split()[0],numpy=np.__version__,torch=torch.__version__)),sort_keys=True,allow_nan=False))
+raise SystemExit(0 if ok else 1)
 ```
