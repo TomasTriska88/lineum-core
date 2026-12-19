@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.49\
+**Version:** 0.1.50\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1971,4 +1971,17 @@ valid=all(row["valid"] for c in cases for row in c["runs"])
 passed=sum(int(s["passed"]) for c in cases for s in c["summary"])
 print(json.dumps(dict(valid=valid,passed=passed,eligible=bool(valid and passed==8),cases=cases,denominators=[64,128,256],blob=blob,env=dict(python=sys.version.split()[0],numpy=np.__version__,torch=torch.__version__)),sort_keys=True,allow_nan=False))
 raise SystemExit(0 if valid else 1)
+```
+
+
+## Checkpoint 50 — time-step sensitivity: 8/8 pass on the signed feedback contrast (2026-12-19)
+
+**Outcome:** Two fresh deterministic runs gave byte-identical receipts; integrity passed in all 12 grid/excitation/step combinations. All eight local probe contrasts passed the frozen screen. Peak signed feedback at the finest step was 1.6006e-7 to 2.4944e-7 relative to initial RMS. Halving from 1/128 to 1/256 changed the signed history by 7.486e-10 to 1.408e-9, or 0.374% to 0.846% of that contrast, at the same physical sample times. The wall-only signed history, by contrast, changed by 0.001376 to 0.002588 in initial-RMS units; the paired subtraction is essential. This is measured temporal robustness of the paired result in the stated isolated wall setup, not an absolute error bound, spatial convergence test, or evidence of a stable frequency. No frequencies were fitted, no new seed/position was tested, and no arithmetic/Riemann comparison occurred.
+
+**Continuity / next gate:** The contrast is larger than the tested temporal change. Longer phase-sensitive physical measurements may be designed, not inferred from these three units. Before executing such a study, freeze longer windows and signed projections, independent nulls including boundary-cadence variation, an untested excitation, and separate spatial sensitivity; address the known off-bin limitation or restrict interpretation to registered bins. Treat a short transient and a wall-dependent echo as separate from a persistent native mode. No continuity with any arithmetic hypothesis was established.
+
+**Receipt:** command `PYTHONPATH=<locked-deps> PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B screen.py stock.py` in two fresh processes. Exact harness SHA-256 `711ce21ddb5959801744784128467fac29fb1c93af6fd0ac05caa58306d6a2d0`; both stdout receipts SHA-256 `a2d85e3f2a86a4d34faeb329f0b46c59db0bcafbe0df4e75e73623c4248d5027`. Each receipt contains 49 matched signed complex samples per run; regenerate from the frozen harness. Decision values retained exactly below.
+
+```json
+{"meta":{"blob":"bb877021810691223a0eb960a45493a2e351112a","denominators":[64,128,256],"eligible":true,"env":{"numpy":"2.3.5","python":"3.12.16","torch":"2.9.1+cpu"},"passed":8,"valid":true},"rows":[{"center":0.47,"n":32,"summary":[{"coarse_delta":2.916413237604935e-9,"fine_delta":1.1244577717433432e-9,"passed":true,"ratio":0.0062769623110615095,"signal":1.7914043704894953e-7,"wall_fine_delta":0.0013762782330165634,"x":0.375},{"coarse_delta":2.9662854295327313e-9,"fine_delta":1.0291789127592587e-9,"passed":true,"ratio":0.004503426826950558,"signal":2.2853239373185396e-7,"wall_fine_delta":0.0013769419082298843,"x":0.625}]},{"center":0.4,"n":32,"summary":[{"coarse_delta":3.1662016026793242e-9,"fine_delta":1.1035661881796227e-9,"passed":true,"ratio":0.00442423942865967,"signal":2.494363621079951e-7,"wall_fine_delta":0.0014252166222828773,"x":0.375},{"coarse_delta":2.0980567738269064e-9,"fine_delta":7.485794560250612e-10,"passed":true,"ratio":0.0037385043425080264,"signal":2.0023501043277283e-7,"wall_fine_delta":0.0014182499685794511,"x":0.625}]},{"center":0.47,"n":64,"summary":[{"coarse_delta":7.006982915444176e-9,"fine_delta":1.3544798499128309e-9,"passed":true,"ratio":0.008462398789098087,"signal":1.6005861738137135e-7,"wall_fine_delta":0.002550941795811657,"x":0.375},{"coarse_delta":5.6843343074752805e-9,"fine_delta":1.2952643749283712e-9,"passed":true,"ratio":0.006335790291711485,"signal":2.0443611850961088e-7,"wall_fine_delta":0.002540690959154917,"x":0.625}]},{"center":0.4,"n":64,"summary":[{"coarse_delta":7.76758810583077e-9,"fine_delta":1.35439112670928e-9,"passed":true,"ratio":0.00600007192684067,"signal":2.2572914845413076e-7,"wall_fine_delta":0.002587969448442135,"x":0.375},{"coarse_delta":5.462670528555936e-9,"fine_delta":1.4082796188734743e-9,"passed":true,"ratio":0.0063221938768527304,"signal":2.2275172927384727e-7,"wall_fine_delta":0.0024627531229301195,"x":0.625}]}]}
 ```
