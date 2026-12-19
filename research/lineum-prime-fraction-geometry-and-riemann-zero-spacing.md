@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.12\
+**Version:** 0.1.13\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -610,3 +610,9 @@ This closes the exact input-stream control for this build; prior mismatches in o
 **Version:** 0.1.12. The complete historical report was obtained at immutable Git commit `09f59c9eaf5bb31c32b571b5c1c03f072d6240d1`; its Git blob identity `cefa63c8007667481122a2b6df7dd3fb6f5aaf0d` and both archived section checksums matched. The unchanged 100,626-byte runner was staged and independently read back, statically parsed and compiled without execution. The 1,969,810-byte original output checked against its retained checksum. CPython 3.11.15 / NumPy 1.26.4 / SciPy 1.17.1 were usable in one isolated Windows AMD64 process; SciPy's assignment routine passed a small independent smoke check.
 
 **Frozen first replay:** use the unchanged runner as a module without invoking its standalone main. Run just the original `p2_run_schedule_lane` for `C0_centered_only`, `formation_only_20`, seed `2026245000`. Keep the original numerical update, observer and windows; compare only against the exact row for that seed in the checksum-verified archived JSON. Require exact agreement on row identity, `source_on_steps`, final-frame defect count, late-window v3 transport decision, and overall transport decision. Require absolute difference at most `1e-10` in the archived late-window mean defect count. Missing or nonfinite quantities are a failed comparison, not a pass. Report each field and the result separately from any timeout or environment failure. A pass of this one finite row is not a full P2 replication, a P4 result, or evidence of any relationship to zeta. No thresholds or references may be changed after inspection. No trajectory was run in this checkpoint.
+
+## Checkpoint 12 — first original P2 trajectory reproduced (2026-12-19)
+
+**Version:** 0.1.13. Executed only the frozen first replay in Checkpoint 11, as published at `b4c84957a43b08f9f9a15000bfa53ff7b317eb46`. The unmodified, checksum-verified runner executed in isolation under CPython 3.11.15 / NumPy 1.26.4 / SciPy 1.17.1 and returned normally within the bounded run. **8/8 checks matched the archived row:** seed 2026245000, centered-only C0 family, formation-only 20 schedule, 200 source-on updates, 8 final defects, late-window transport pass, no overall transport pass, and late-window mean defect count 16.29850746268657, exactly equal at the reported precision.
+
+This reproduces the selected outputs for one original finite trajectory, not its full bytewise state or the other 167 rows. It is not evidence for a stable particle and says nothing about a zeta link. No zeta comparison, P4 intervention, solver change, whitepaper or live service operation. Next: if progressing to the complete original C0 formation-only comparison, freeze and check the remaining eleven original seeds against their own archived rows with the same fields and tolerance before moving to any RNB hypothesis test.
