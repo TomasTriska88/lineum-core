@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.22\
+**Version:** 0.1.23\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -765,4 +765,18 @@ def main():
         out[str(on)]=dict(fixtures=rr,stable=all(r['pass_'] for r in rr) and max(ks)-min(ks)<=1)
     print(json.dumps(dict(controls=len(ctrl),results=out,repeated_equal=6)))
 if __name__=='__main__':main()
+```
+
+## Checkpoint 22 — no persistent tempo in the frozen spatial-contrast pilot (2026-12-19)
+
+**Version:** 0.1.23. Ran the exact preregistered pilot at `f2d6f15b95824b315b975fbef42b0174695a345f` in isolated CPython 3.12.16/NumPy 2.3.5. Both source and observer matched their frozen hashes before execution. The oscillating synthetic control was detected in both windows at bin 13. The other 20 synthetic controls were rejected. All six repeated simulated trajectories gave exactly identical observer samples to their own first run.
+
+**Outcome:** 0/3 fixtures met the criterion without μ; 0/3 met it with μ. In all twelve measured windows the strongest non-DC peak fell in the first bin, below the frozen 4–64 band (one cycle per 512 updates in this window; not evidence of a periodic cycle). This is consistent with slow changes dominating this observable. Spatial contrast became very large in this fixture family, reaching approximately 4.0×10⁹ without μ and 5.7×10⁹ with μ. Finite values and repeatability alone do not establish numerical or physical stability, and the magnitude difference cannot be interpreted as a stronger rhythm.
+
+**Decision:** no interval/spectrum from this pilot qualifies for an arithmetic comparison. Leave the frozen band and window unchanged; the result does not rule out other observables, initial conditions, or time scales. If this native lane is advanced, the next gate is a separately frozen numerical sanity check for the contrast scale, using absolute ranges of the input/output fields and isolating discretization and timestep effects one at a time; it is not permission to search for a frequency that passes retrospectively. No arithmetic data, live system changes, or physical validation were involved.
+
+**Raw observer receipt** `rhythm-results.json`, SHA-256 `98931ea1d0802b1331163e25ad9d9c4ea442c761d21587f9925093397683eda4` (restore the single trailing newline). In each half the three values are [peak bin, three-bin fraction of non-DC power, detrended RMS]. Fixture order j=0,1,2.
+
+```json
+{"controls": 21, "results": {"False": {"fixtures": [{"pass_": false, "halves": [[1, 0.9984706126859145, 502812828.6078505], [1, 0.9891960361391066, 421761612.30519444]], "min": 0.0, "max": 3633768621.113218}, {"pass_": false, "halves": [[1, 0.9983067388970035, 506446921.9497827], [1, 0.9572481381103475, 375195061.6046662]], "min": 0.0, "max": 3872768970.182144}, {"pass_": false, "halves": [[1, 0.9976095051821147, 467817809.80364645], [1, 0.8731925946368091, 367799908.6172489]], "min": 0.0, "max": 3973651427.4885993}], "stable": false}, "True": {"fixtures": [{"pass_": false, "halves": [[1, 0.9989614485044838, 382626339.4299754], [1, 0.9919509442071938, 1026564689.2016419]], "min": 2516855.4482611744, "max": 5648960588.80956}, {"pass_": false, "halves": [[1, 0.9994810952128671, 367923677.88450134], [1, 0.981493113328391, 627459489.2491763]], "min": 960587.0944124678, "max": 4401129408.2323065}, {"pass_": false, "halves": [[1, 0.9982893506911528, 470980783.9729552], [1, 0.9898480689213781, 1031941505.5167422]], "min": 190494.7995590701, "max": 5737388101.217994}], "stable": false}}, "repeated_equal": 6}
 ```
