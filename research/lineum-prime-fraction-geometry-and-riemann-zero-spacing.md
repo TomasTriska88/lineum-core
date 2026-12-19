@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.37\
+**Version:** 0.1.38\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1344,3 +1344,15 @@ checks={
 print(json.dumps(dict(checks=checks,versions=dict(python=sys.version.split()[0],numpy=np.__version__,torch=torch.__version__),stock_blob=blob,attenuation_error=atten,inside_error=inside_error,wall_after=wall_after,wall_final=wall_final,stock_at_new_wall=stock_at_new_wall,band_input_max=band_input,steps=8,case="boundary integration only"),sort_keys=True,allow_nan=False))
 raise SystemExit(0 if all(checks.values()) else 1)
 ```
+
+## Checkpoint 38 — matched-wall integration with the real CPU wave backend: PASS (2026-12-19)
+
+The exact preregistered executable and source pin from `e9ea085b25e9367ccc7bfff4beaa11a97299108d` ran in two fresh Python processes on the isolated CPU backend; both exited 0, stdout was byte-identical with SHA-256 `6d8da59fc15a28046edc1f70bf6ab28d562e844953805c7df52868cf1b2bd0e2`. Python 3.12.16 / NumPy 2.3.5 / PyTorch 2.9.1+cpu. Runtime installation was restricted to the scratch dependency directory. No repository code, web, deployment, or live environment was changed.
+
+```json
+{"attenuation_error": 0.0, "band_input_max": 0.10006711536483272, "case": "boundary integration only", "checks": {"diffusion_branch_unchanged": true, "disabled_mask_changes_no_output": true, "fine_interior_unchanged_during_boundary_substep": true, "fine_strip_matches_declared_factor": true, "fine_wall_exact_at_boundary_and_step_end": true, "matched_stock32_each_step": true, "no_numeric_guards_or_nonfinite": true, "recorded_one_wave_boundary_per_step_each_mesh": true, "stock_fine_wrong_wall_is_detectable": true}, "inside_error": 0.0, "steps": 8, "stock_at_new_wall": 0.008213690576850756, "stock_blob": "bb877021810691223a0eb960a45493a2e351112a", "versions": {"numpy": "2.3.5", "python": "3.12.16", "torch": "2.9.1+cpu"}, "wall_after": 0.0, "wall_final": 0.0}
+```
+
+**Interpretation.** The 32-node stock reference was preserved at every checked step, and the 64-node experimental mask really acted at the intended runtime boundary substep: the inside stayed unchanged there, the strip was damped exactly as specified on this fixture, and the declared wall remained zero through each completed update. The original 64-node code did not put the wall at that same position. Disabling the mask and selecting diffusion preserved stock output. This closes the isolated mask integration check, not solver convergence, reflection characterization, or a detection of a rhythm.
+
+**Next gate:** freeze and run a separately scoped physical-control calibration (known free-wave response and a matched nonoscillating diffusion response), with observables in model units and explicit no-go thresholds, before looking at coupled response spectra. Check attenuation/reflection behavior for a propagating packet and comparability under spatial/time refinement; the present eight-step nonzero fixture verifies operation placement, not modal stability. Explanatory visuals should show what is actually measured and distinguish schematic controls from observed response. No arithmetic comparator or zero-spacing run in this checkpoint.
