@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.27\
+**Version:** 0.1.28\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -961,4 +961,102 @@ if __name__=='__main__':main()
 
 ```json
 {"old_readbacks": 6, "constant_controls": 2, "rows": [{"mu": false, "fixture": 0, "times": {"0": {"coarse": [0.9999999999999999, 0.5, 0.0, 0.0002905652368131391], "fine": [0.9999999999999999, 0.5, 0.0, 9.09060549834268e-05], "common_contrast": [0.0002905652368131391, 0.0002905652368131391], "common_relative_rms": 0.0}, "16": {"coarse": [1.0496826116596483, 0.5096884791403119, 0.0, 0.0003090882824553693], "fine": [1.0469473235225093, 0.5096301125588237, 0.0, 8.532491890175717e-05], "common_contrast": [0.0003090882824553693, 0.00030802980300816693], "common_relative_rms": 0.0028681012570761083}, "32": {"coarse": [1.1268159845968189, 0.5220440488215031, 0.0, 0.00033788410353291585], "fine": [1.1275947774317716, 0.5225898862456486, 0.0, 8.876233821916233e-05], "common_contrast": [0.00033788410353291585, 0.00033715205179729216], "common_relative_rms": 0.004298397501203112}, "48": {"coarse": [1.2354124383277116, 0.5379613981996776, 0.0, 0.00038067918931024584], "fine": [1.2394114942729622, 0.540154729291844, 0.0, 9.798764581350383e-05], "common_contrast": [0.00038067918931024584, 0.0003802735522406009], "common_relative_rms": 0.004956414864261706}, "64": {"coarse": [1.3905656185945714, 0.5610413499737382, 0.0, 0.00044397627809733526], "fine": [1.3881286583613843, 0.5635435348213523, 0.0, 0.000113160936156689], "common_contrast": [0.00044397627809733526, 0.0004433699406642495], "common_relative_rms": 0.005208903883950348}}, "same_growth": true, "close_ratio": true}, {"mu": false, "fixture": 1, "times": {"0": {"coarse": [0.9, 0.5, 0.0, 0.00029431682328479123], "fine": [0.9, 0.5, 0.0, 9.324399388751896e-05], "common_contrast": [0.00029431682328479123, 0.00029431682328479123], "common_relative_rms": 0.0}, "16": {"coarse": [0.9214662977939642, 0.503356157965645, 0.0, 0.0002962520416878536], "fine": [0.9193485317016378, 0.5033199341268032, 0.0, 8.268569831377452e-05], "common_contrast": [0.0002962520416878536, 0.00029542829591154313], "common_relative_rms": 0.002929649006993598}, "32": {"coarse": [0.9674340467274998, 0.5085051507568579, 0.0, 0.0003052945982598651], "fine": [0.9717507060370744, 0.5084216375837385, 0.0, 8.085943555235467e-05], "common_contrast": [0.0003052945982598651, 0.00030500148677553525], "common_relative_rms": 0.004387102578531987}, "48": {"coarse": [1.0464353346086877, 0.5159381803181773, 0.0, 0.000322937342374179], "fine": [1.0513126487261188, 0.5172392857579727, 0.0, 8.366327320168452e-05], "common_contrast": [0.000322937342374179, 0.00032328224283207485], "common_relative_rms": 0.005043644025664205}, "64": {"coarse": [1.1588867767152975, 0.5266099116178694, 0.0, 0.0003520615706553605], "fine": [1.1607745693055957, 0.5304496738789677, 0.0, 9.026798397619105e-05], "common_contrast": [0.0003520615706553605, 0.00035278208740139043], "common_relative_rms": 0.005267266944263526}}, "same_growth": true, "close_ratio": true}, {"mu": false, "fixture": 2, "times": {"0": {"coarse": [0.7999999999999999, 0.5, 0.0, 0.00030675701844963185], "fine": [0.7999999999999999, 0.5, 0.0, 0.00010065109624149011], "common_contrast": [0.00030675701844963185, 0.00030675701844963185], "common_relative_rms": 0.0}, "16": {"coarse": [0.8003247123845406, 0.5001290694091368, 0.0, 0.0002970164174352836], "fine": [0.7986330271749849, 0.500096522425771, 0.0, 8.463688922743681e-05], "common_contrast": [0.0002970164174352836, 0.0002960808836277631], "common_relative_rms": 0.0032439110415753624}, "32": {"coarse": [0.8220696900682084, 0.5012200133339737, 0.0, 0.00029221631935693704], "fine": [0.8238711990489166, 0.5011581461462041, 0.0, 7.840039660737922e-05], "common_contrast": [0.00029221631935693704, 0.0002919842924190868], "common_relative_rms": 0.004858473361606974}, "48": {"coarse": [0.8663387280649366, 0.5035657354338983, 0.0, 0.0002926015771442845], "fine": [0.8723146408352042, 0.503467689453019, 0.0, 7.650427207039928e-05], "common_contrast": [0.0002926015771442845, 0.0002932712793494266], "common_relative_rms": 0.00558474441725578}, "64": {"coarse": [0.9438329401736621, 0.5075720148768103, 0.0, 0.0002991276760637392], "fine": [0.9423738165932977, 0.5076028359851932, 0.0, 7.729784844016329e-05], "common_contrast": [0.0002991276760637392, 0.0003005273815922425], "common_relative_rms": 0.00582777369289525}}, "same_growth": false, "close_ratio": true}, {"mu": true, "fixture": 0, "times": {"0": {"coarse": [0.9999999999999999, 0.5, 0.0, 0.0002905652368131391], "fine": [0.9999999999999999, 0.5, 0.0, 9.09060549834268e-05], "common_contrast": [0.0002905652368131391, 0.0002905652368131391], "common_relative_rms": 0.0}, "16": {"coarse": [1.0596581769845703, 0.5097442190027924, 0.07875890120470681, 0.0003092421345349257], "fine": [1.0568184231960565, 0.5096856076824194, 0.07851386191597122, 8.536368837278929e-05], "common_contrast": [0.0003092421345349257, 0.0003081827464555183], "common_relative_rms": 0.0028680360967964975}, "32": {"coarse": [1.1724402868376869, 0.5226107177691542, 0.17914641264964065, 0.00033957280918296896], "fine": [1.1732854560753139, 0.5233056048081242, 0.17803211341826547, 8.918571019415095e-05], "common_contrast": [0.00033957280918296896, 0.00033882138437704425], "common_relative_rms": 0.004297567226964993}, "48": {"coarse": [1.3602726334261488, 0.5405034125860021, 0.32190512142857874, 0.0003889822694379443], "fine": [1.3659030801420666, 0.5434220632309629, 0.32080017178678, 0.0001000566751821385], "common_contrast": [0.0003889822694379443, 0.00038842767313529794], "common_relative_rms": 0.004953669002673951}, "64": {"coarse": [1.6955894744115416, 0.5731095457161803, 0.5568497688341909, 0.0004754593049505507], "fine": [1.6917501851804602, 0.5748270994868361, 0.5589547099157794, 0.00012094223986580527], "common_contrast": [0.0004754593049505507, 0.00047401316486942146], "common_relative_rms": 0.005211105143347018}}, "same_growth": true, "close_ratio": true}, {"mu": true, "fixture": 1, "times": {"0": {"coarse": [0.9, 0.5, 0.0, 0.00029431682328479123], "fine": [0.9, 0.5, 0.0, 9.324399388751896e-05], "common_contrast": [0.00029431682328479123, 0.00029431682328479123], "common_relative_rms": 0.0}, "16": {"coarse": [0.9276693892511796, 0.5033662020865174, 0.061505167581027774, 0.00029629965208864705], "fine": [0.9254966722512319, 0.503330033907875, 0.061336645348099315, 8.269764294575229e-05], "common_contrast": [0.00029629965208864705, 0.0002954756919127281], "common_relative_rms": 0.0029296072069559965}, "32": {"coarse": [0.9944077999934261, 0.5086220789355118, 0.133960034011634, 0.0003058451003718308], "fine": [0.9992539398073028, 0.5085389944241959, 0.13324411648335796, 8.099719111794398e-05], "common_contrast": [0.0003058451003718308, 0.00030554693562262806], "common_relative_rms": 0.004386544069878899}, "48": {"coarse": [1.1174511514240126, 0.5165066062581364, 0.22690507608807883, 0.00032566368036354655], "fine": [1.1233367629489954, 0.5182186177346113, 0.2270769020026799, 8.434287119146834e-05], "common_contrast": [0.00032566368036354655, 0.00032596978209429315], "common_relative_rms": 0.00504129122134556}, "64": {"coarse": [1.3161280901423886, 0.5299697808982723, 0.35806358810312156, 0.00036198928719738985], "fine": [1.3196013157448747, 0.5336622945924794, 0.3640019478234168, 9.273035822534952e-05], "common_contrast": [0.00036198928719738985, 0.00036251032666962513], "common_relative_rms": 0.005261948352333035}}, "same_growth": true, "close_ratio": true}, {"mu": true, "fixture": 2, "times": {"0": {"coarse": [0.7999999999999999, 0.5, 0.0, 0.00030675701844963185], "fine": [0.7999999999999999, 0.5, 0.0, 0.00010065109624149011], "common_contrast": [0.00030675701844963185, 0.00030675701844963185], "common_relative_rms": 0.0}, "16": {"coarse": [0.8040403331734814, 0.5001299472812151, 0.04704258699537618, 0.0002970226399257762], "fine": [0.8023195080373626, 0.5000974162898649, 0.04692452749577092, 8.463841648147143e-05], "common_contrast": [0.0002970226399257762, 0.0002960871076949232], "common_relative_rms": 0.0032438864638034146}, "32": {"coarse": [0.8374758588791666, 0.5012338040839239, 0.09871727033919504, 0.00029231807051530645], "fine": [0.8395101730193454, 0.5011722080941294, 0.09827749994034422, 7.842567464708945e-05], "common_contrast": [0.00029231807051530645, 0.0002920855715495558], "common_relative_rms": 0.004858142391155655}, "48": {"coarse": [0.9040082644826377, 0.5036465781459196, 0.15961820332655882, 0.00029318069953111964], "fine": [0.9109782969128425, 0.5035497265340206, 0.1588984677803101, 7.66483617345041e-05], "common_contrast": [0.00029318069953111964, 0.00029384527835396443], "common_relative_rms": 0.005583277590216665}, "64": {"coarse": [1.0228128272989492, 0.5078867662501493, 0.23633809910181328, 0.0003013377549792906], "fine": [1.0215487109108918, 0.5082011792059077, 0.23826792727133156, 7.784696147367863e-05], "common_contrast": [0.0003013377549792906, 0.00030270859012822466], "common_relative_rms": 0.005823643600060982}}, "same_growth": false, "close_ratio": true}]}
+```
+
+## Checkpoint 28 — pre-cap native return gate (frozen before execution)
+
+Alpöge's [announcement](https://alpo.ge/remark.pdf) and the [formal-verification report](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) concern the critical-line statement, not an empirical correspondence between the temporal returns of this model and heights or gap patterns of known zeros. They neither validate the historical unreproduced spec7 claim nor reopen the negative spectral audits. At the owner's direction, keep the scientific question here on Lineum and its reported connection, not on memory or governance. This checkpoint tests only whether an observable spatial pattern of the native field demonstrably departs and returns before clipping; it neither takes arithmetic inputs nor tests a number-theoretic claim.
+
+Reuse Checkpoint 27's two meshes, shared coordinates, three paired fixtures, native equations, controls on noise/forcing and identical φ reference at t=0. Sample densely every 0.5 units through t=64, rejecting nonfinite/clipped runs, warnings and reset. The observable is the full common-site φ profile minus its spatial mean (not an object-identity tracker). Compare the Euclidean distance to its own initial profile normalized by the initial centered norm, without making later profiles length-normalized. One departure is three consecutive samples at or above 10%; a return after that departure is three consecutive samples at or below 5%. An unchanged initial pattern does not count. Thresholds, separate near/far bands and dwell are fixed engineering definitions, not fitted to real or arithmetic data. For a fixture to pass require at least two returns on both meshes, equal count, with each onset within two samples at matching physical time. A pass would show only reference-profile recurrence for that fixture, not a physical object or a connection to Riemann. A negative is bounded to this observable, reference, windows and fixtures; do not lower thresholds or lengthen this window after seeing results. Control suite: uniform invalid, nonuniform static, mean-only shift, monotonic drift, single excursion, four genuine excursions, and an intentionally inconsistent pair.
+
+Run the following exact code in an isolated directory using CPython 3.12.16 and NumPy 2.3.5. Save `lineum_core/math.py` from parent `88308f13ad8a5c8b899badba77955d9db55975a7` as `core_pinned.py` (Git blob `bb877021810691223a0eb960a45493a2e351112a`); save this block as `rnb.py` with SHA-256 `4932d747bae48cb1a7bdff4fe818d122b25a027f3d09ad4d1ee844dde3a02ff7`. The command is `python -B rnb.py`. No Core, whitepaper or public site changes.
+
+```python
+import contextlib, io, json, os, runpy
+from dataclasses import replace
+import numpy as np
+assert np.__version__=='2.3.5'
+os.environ['LINEUM_DEVICE']='numpy'
+api=runpy.run_path('core_pinned.py')
+assert not api['ExecutionPolicy'].uses_pytorch()
+step=api['step_core']
+names=('psi','phi','kappa','mu')
+def initial(n,j):
+    y,x=np.indices((n,n),dtype=float)*(16/n)
+    p=.1+(.9-.1*j)*np.exp(-((x-6-j)**2+(y-8)**2)/20)
+    f=.3+.2*np.exp(-((x-4)**2+(y-7+j)**2)/18)
+    return dict(psi=(p*np.exp(1j*(x-y)/(9+j))).astype(np.complex128),
+                phi=f,kappa=np.ones_like(f),mu=np.zeros_like(f))
+def contrast(q):
+    return float(sum(np.mean((q-np.roll(q,1,axis=a))**2) for a in (0,1))/2)
+def run(n,j,on,constant=False):
+    base=api['CoreConfig'](disable_quantum_noise=True)
+    s=initial(n,j)
+    if constant: s['psi'].fill(0);s['phi'].fill(.25)
+    h=16/n; stride=n//16
+    c=replace(base,use_mu=on,dt=.5,phi_diffusion_scales_with_dt=True,
+              psi_diffusion=base.psi_diffusion/h**2,phi_diffusion=base.phi_diffusion/h**2,
+              drift_strength=base.drift_strength/h)
+    assert c.use_mode_coupling and c.stencil_type=='LAP4'
+    data={}; out=io.StringIO()
+    for i in range(129):
+        if i:
+            with contextlib.redirect_stdout(out):
+                s=step({k:s[k].copy() for k in names},c)
+            assert not s['telemetry']['is_nan']
+        assert all(np.isfinite(s[k]).all() for k in names)
+        assert not out.getvalue() and np.max(s['phi'])<c.phi_cap and np.max(s['mu'])<c.mu_cap
+        if True:
+            q=s['phi'][::stride,::stride].copy()
+            data[i]=(q,[float(np.max(np.abs(s[k]))) for k in ('psi','phi','mu')]+[contrast(s['phi'])])
+    return data
+def observable(a):
+    return (a-a.mean()).ravel()
+def classify(seq):
+    v=[observable(x) for x in seq]
+    denom=np.linalg.norm(v[0])
+    if denom<1e-12:return dict(valid=False,departures=[],returns=[])
+    d=[float(np.linalg.norm(x-v[0])/denom) for x in v]
+    far=near=0; away=False; departures=[]; returns=[]
+    for i,x in enumerate(d):
+        if not away:
+            far=far+1 if x>=.10 else 0
+            if far==3:
+                departures.append(i-2); away=True; near=0
+        else:
+            near=near+1 if x<=.05 else 0
+            if near==3:
+                returns.append(i-2); away=False; far=0
+    return dict(valid=True,departures=departures,returns=returns,
+                final=round(d[-1],8),maximum=round(max(d),8))
+def pair(a,b):
+    return (len(a['returns'])>=2 and len(a['returns'])==len(b['returns'])
+      and all(abs(x-y)<=2 for x,y in zip(a['returns'],b['returns'])))
+def main():
+    q=initial(16,0)['phi']; p=np.roll(q-q.mean(),4,axis=0)
+    controls={
+        'constant':[np.full_like(q,.25) for i in range(129)],
+        'static':[q for i in range(129)],
+        'offset_only':[q+.005*i for i in range(129)],
+        'drift_out':[q+.01*i*p for i in range(129)],
+        'one_excursion':[q+.35*np.sin(np.pi*i/128)**2*p for i in range(129)],
+        'repeated':[q+.35*np.sin(np.pi*i/32)**2*p for i in range(129)]
+    }
+    receipt={k:classify(v) for k,v in controls.items()}
+    assert not receipt['constant']['valid']
+    assert all(receipt[x]['valid'] and not receipt[x]['returns'] for x in ('static','offset_only','drift_out'))
+    assert len(receipt['one_excursion']['returns'])==1 and not pair(receipt['one_excursion'],receipt['one_excursion'])
+    assert len(receipt['repeated']['returns'])==4 and pair(receipt['repeated'],receipt['repeated'])
+    assert not pair({'returns':[5,19]},{'returns':[5,22]})
+    rows=[]
+    for on in (False,True):
+        for j in range(3):
+            cm=run(16,j,on); fm=run(32,j,on)
+            assert np.array_equal(cm[0][0],fm[0][0])
+            c=classify([cm[i][0] for i in range(129)])
+            f=classify([fm[i][0] for i in range(129)])
+            assert c['valid'] and f['valid']
+            rows.append(dict(mu=on,fixture=j,coarse=c,fine=f,matched=pair(c,f)))
+    print(json.dumps(dict(controls=receipt,rows=rows),sort_keys=True))
+if __name__=='__main__':main()
 ```
