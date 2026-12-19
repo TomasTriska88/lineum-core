@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.25\
+**Version:** 0.1.26\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -867,4 +867,75 @@ if __name__=='__main__':main()
 
 ```json
 {"old_extrema_equal": 12, "bridge_series_equal": 6, "rows": [{"mu": false, "fixture": 0, "legacy": {"first": {"contrast_1e3": 244.0, "phi_ceiling": 758.0}, "counts": {"contrast_1e3": 880, "phi_ceiling": 523}, "maxima": [2287.7964374897383, 1000000.0, 0.0, 3633768621.113218], "samples": {"0": [0.9999999999999999, 0.5, 0.0, 0.0002905652368131391], "64": [1.3780266415238693, 0.5604973776058304, 0.0, 0.0004425272114803621], "256": [217.2650798585912, 843.6245260259758, 0.0, 4646.018889505438], "512": [1682.8725028366691, 251550.1242495727, 0.0, 206980630.91995317], "1024": [1893.110887486462, 1000000.0, 0.0, 698263525.5362098], "1280": [1674.2234777876577, 1000000.0, 0.0, 0.0]}, "obs_min": 0.0, "obs_max": 3633768621.113218}, "half": {"first": {"contrast_1e3": 241.5, "phi_ceiling": 754.5}, "counts": {"contrast_1e3": 1761, "phi_ceiling": 1052}, "maxima": [2293.181677122758, 1000000.0, 0.0, 3661318038.2739344], "samples": {"0": [0.9999999999999999, 0.5, 0.0, 0.0002905652368131391], "64": [1.3905656185945714, 0.5610413499737382, 0.0, 0.00044397627809733526], "256": [230.16470505739926, 965.5514482463922, 0.0, 6087.3882166782405], "512": [1698.869451912258, 258433.3033925935, 0.0, 222472411.04458603], "1024": [1890.6346698938592, 1000000.0, 0.0, 654418326.7240644], "1280": [1678.0633482707497, 1000000.0, 0.0, 0.0]}, "obs_min": 0.0, "obs_max": 3661110303.8113003}}, {"mu": false, "fixture": 1, "legacy": {"first": {"contrast_1e3": 263.0, "phi_ceiling": 774.0}, "counts": {"contrast_1e3": 876, "phi_ceiling": 507}, "maxima": [2291.288594304929, 1000000.0, 0.0, 3872768970.182144], "samples": {"0": [0.9, 0.5, 0.0, 0.00029431682328479123], "64": [1.1498581585301466, 0.5263840439911681, 0.0, 0.0003514155599217994], "256": [134.6460527814572, 248.2408859588238, 0.0, 414.81092902759275], "512": [1621.2104008230926, 209620.55895694962, 0.0, 139164909.2670086], "1024": [2003.410935449796, 1000000.0, 0.0, 1342751703.5310183], "1280": [1687.8647727859866, 1000000.0, 0.0, 0.0]}, "obs_min": 0.0, "obs_max": 3872768970.182144}, "half": {"first": {"contrast_1e3": 260.0, "phi_ceiling": 769.5}, "counts": {"contrast_1e3": 1755, "phi_ceiling": 1022}, "maxima": [2297.528080682287, 1000000.0, 0.0, 3897864044.8861194], "samples": {"0": [0.9, 0.5, 0.0, 0.00029431682328479123], "64": [1.1588867767152975, 0.5266099116178694, 0.0, 0.0003520615706553605], "256": [145.90967020665775, 295.68995513661787, 0.0, 590.8935336515369], "512": [1638.2741114689675, 216130.2437628026, 0.0, 150760096.54238984], "1024": [1993.6633960164133, 1000000.0, 0.0, 1299367217.381309], "1280": [1690.5356209495703, 1000000.0, 0.0, 0.0]}, "obs_min": 0.0, "obs_max": 3897712279.04269}}, {"mu": false, "fixture": 2, "legacy": {"first": {"contrast_1e3": 286.0, "phi_ceiling": 795.0}, "counts": {"contrast_1e3": 876, "phi_ceiling": 486}, "maxima": [2289.899870620187, 1000000.0, 0.0, 3973651427.4885993], "samples": {"0": [0.7999999999999999, 0.5, 0.0, 0.00030675701844963185], "64": [0.9379213633120964, 0.5075374231639742, 0.0, 0.0002988942607984816], "256": [54.34254149491244, 30.297520584929632, 0.0, 5.707410282878966], "512": [1510.9735011010414, 164533.38388914085, 0.0, 77356032.94680546], "1024": [2019.229166653983, 1000000.0, 0.0, 1696471130.639969], "1280": [1691.3477036491076, 1000000.0, 0.0, 0.0]}, "obs_min": 0.0, "obs_max": 3973651427.4885993}, "half": {"first": {"contrast_1e3": 283.5, "phi_ceiling": 791.0}, "counts": {"contrast_1e3": 1752, "phi_ceiling": 979}, "maxima": [2294.59149220834, 1000000.0, 0.0, 4027569831.5053816], "samples": {"0": [0.7999999999999999, 0.5, 0.0, 0.00030675701844963185], "64": [0.9438329401736621, 0.5075720148768103, 0.0, 0.0002991276760637392], "256": [61.424086282489604, 37.934769481490726, 0.0, 9.102047090157715], "512": [1528.6492803542071, 170197.2267190686, 0.0, 84440611.14981472], "1024": [2017.6697624653946, 1000000.0, 0.0, 1670867886.2387962], "1280": [1693.3294693510077, 1000000.0, 0.0, 0.0]}, "obs_min": 0.0, "obs_max": 4027569831.5053816}}, {"mu": true, "fixture": 0, "legacy": {"first": {"mu_ceiling": 105.0, "contrast_1e3": 174.0, "phi_ceiling": 972.0}, "counts": {"mu_ceiling": 1176, "contrast_1e3": 1107, "phi_ceiling": 309}, "maxima": [1894.6165439859574, 1000000.0, 10.0, 5648960588.80956], "samples": {"0": [0.9999999999999999, 0.5, 0.0, 0.0002905652368131391], "64": [1.6681001682151904, 0.5721417076178106, 0.5483806118555182, 0.00047295490237343936], "256": [732.1881542428508, 15426.154362638154, 10.0, 2378251.767262103], "512": [1662.7292007299454, 383096.14446525683, 10.0, 1153808248.7106566], "1024": [1889.4661754099711, 1000000.0, 10.0, 5479880149.283201], "1280": [1725.4562723442582, 1000000.0, 10.0, 146762985.21139246]}, "obs_min": 2516855.4482611744, "obs_max": 5648960588.80956}, "half": {"first": {"mu_ceiling": 103.5, "contrast_1e3": 172.0, "phi_ceiling": 973.5}, "counts": {"mu_ceiling": 2354, "contrast_1e3": 2217, "phi_ceiling": 614}, "maxima": [1956.9705103285005, 1000000.0, 10.0, 5080551564.698691], "samples": {"0": [0.9999999999999999, 0.5, 0.0, 0.0002905652368131391], "64": [1.6955894744115416, 0.5731095457161803, 0.5568497688341909, 0.0004754593049505507], "256": [750.2046120104882, 16398.294083878005, 10.0, 2719930.290368694], "512": [1658.906678449534, 385968.7519940827, 10.0, 1188429925.1618974], "1024": [1946.006796209006, 1000000.0, 10.0, 4890095602.888847], "1280": [1721.30211342197, 1000000.0, 10.0, 61117759.387235366]}, "obs_min": 2874534.785260936, "obs_max": 5080551564.698691}}, {"mu": true, "fixture": 1, "legacy": {"first": {"mu_ceiling": 122.0, "contrast_1e3": 190.0, "phi_ceiling": 1069.0}, "counts": {"mu_ceiling": 1159, "contrast_1e3": 1091, "phi_ceiling": 212}, "maxima": [1716.4228250314463, 1000000.0, 10.0, 4401129408.2323065], "samples": {"0": [0.9, 0.5, 0.0, 0.00029431682328479123], "64": [1.3007307014530953, 0.5296646056487648, 0.3545867336117236, 0.0003610730196297489], "256": [622.3242409335622, 9739.731493687723, 10.0, 896834.7176443], "512": [1615.703566922754, 353246.17129779595, 10.0, 1050881429.1021954], "1024": [1692.28180804176, 892844.8883482119, 10.0, 4324889678.067956], "1280": [1665.1535091123465, 1000000.0, 10.0, 809452476.6415036]}, "obs_min": 960587.0944124678, "obs_max": 4401129408.2323065}, "half": {"first": {"mu_ceiling": 120.5, "contrast_1e3": 188.0, "phi_ceiling": 1046.0}, "counts": {"mu_ceiling": 2320, "contrast_1e3": 2185, "phi_ceiling": 469}, "maxima": [1814.987698443058, 1000000.0, 10.0, 4763737661.516769], "samples": {"0": [0.9, 0.5, 0.0, 0.00029431682328479123], "64": [1.3161280901423886, 0.5299697808982723, 0.35806358810312156, 0.00036198928719738985], "256": [640.6862038082807, 10463.787817940616, 10.0, 1054650.6517070576], "512": [1613.3501947487223, 357464.2913205011, 10.0, 1082286951.3835282], "1024": [1800.094104760591, 940083.3006152777, 10.0, 4523865924.614119], "1280": [1642.0262427486298, 1000000.0, 10.0, 735417199.5938644]}, "obs_min": 1127691.4894508342, "obs_max": 4763737661.516769}}, {"mu": true, "fixture": 2, "legacy": {"first": {"mu_ceiling": 145.0, "contrast_1e3": 212.0, "phi_ceiling": 1014.0}, "counts": {"mu_ceiling": 1136, "contrast_1e3": 1069, "phi_ceiling": 267}, "maxima": [1902.7244631229448, 1000000.0, 10.0, 5737388101.217994], "samples": {"0": [0.7999999999999999, 0.5, 0.0, 0.00030675701844963185], "64": [1.014255489811504, 0.5078498612832062, 0.23472620514314513, 0.0003010547213712013], "256": [463.8425329317511, 4519.32183010996, 10.0, 174477.08634106186], "512": [1631.9869254048986, 320356.832196241, 10.0, 832500681.966606], "1024": [1893.1788143018348, 1000000.0, 10.0, 5734816226.079487], "1280": [1732.5818329016183, 1000000.0, 10.0, 465201974.711704]}, "obs_min": 190494.7995590701, "obs_max": 5737388101.217994}, "half": {"first": {"mu_ceiling": 143.0, "contrast_1e3": 209.5, "phi_ceiling": 1017.5}, "counts": {"mu_ceiling": 2275, "contrast_1e3": 2142, "phi_ceiling": 526}, "maxima": [1955.3734510373263, 1000000.0, 10.0, 5154374633.99443], "samples": {"0": [0.7999999999999999, 0.5, 0.0, 0.00030675701844963185], "64": [1.0228128272989492, 0.5078867662501493, 0.23633809910181328, 0.0003013377549792906], "256": [485.4529484158563, 4994.548341984382, 10.0, 215033.2495723377], "512": [1631.286770803705, 323973.4867370904, 10.0, 865194517.0140772], "1024": [1947.1206220903723, 1000000.0, 10.0, 5148169076.1034355], "1280": [1733.8411417673558, 1000000.0, 10.0, 354815219.6319813]}, "obs_min": 234292.2300624249, "obs_max": 5154176206.099358}}]}
+```
+
+## Checkpoint 25 — fixed-domain pre-ceiling spatial refinement, preregistration (2026-12-19)
+
+**Version:** 0.1.26. Keep the original question: before considering any comparison with Riemann-zero spacings, check whether the numerical field behaviour persists under a finer mesh. This is not a memory/association test or an arithmetic comparison. Use the same three initial profiles and two μ modes on the unchanged exact NumPy solver (`bb877021810691223a0eb960a45493a2e351112a`), at dt=0.5 with time-scaled φ diffusion as in Checkpoint 24. Fix domain length 16 in each direction and compare 16×16 (h=1) and 32×32 (h=0.5). Rescale the existing diffusivities by 1/h² and the existing drift coefficient by 1/h; keep mode coupling, default LAP4 and all other coefficients fixed. This is a declared diagnostic scaling convention, not a proof of continuum equivalence. In particular, keep the same existing finite-edge gradient code and periodic diffusion; their mixed boundary convention remains a limitation. No resizing of live state or source edits.
+
+**Frozen observation:** t=0,16,32,48,64 only, before observed ceilings in the old runs; check safety at every step and refuse the comparison on any ceiling, ψ reset, or non-finite value. Exact equality of initial fields on shared coordinates, six exact coarse final readbacks against the previous dt=0.5 receipt, and uniform-field controls at both sizes are mandatory. Observe φ contrast on the same 16×16 physical sample coordinates (fine grid restricted by stride two) to avoid confusing more pixels with greater variation. Also report full-grid ranges and the normalized L2 difference of shared-site φ. For each fixture ask if both t=64 contrasts rise above the shared t=0 value, then report if the fine/coarse t=64 contrast ratio is within the fixed [0.75, 1.25] pilot band. Neither agreement nor disagreement establishes a convergence order or proves that a stable rhythm exists. No prime/zero data enter the run.
+
+**Reproduction:** exact `mesh.py` SHA-256 `c029dbf57c15567d3cfbcb5a6e45194ce6e59ea6e5e5a0c8524d9d499408c247`, copy the following block with one trailing newline. Run in CPython 3.12.16/NumPy 2.3.5 beside the source-pinned `core_pinned.py` and the previous `ranges-results.json` receipt. Retain the actual output and the narrow decision before advancing any new comparison.
+
+```python
+import contextlib, io, json, os, runpy
+from dataclasses import replace
+import numpy as np
+assert np.__version__=='2.3.5'
+os.environ['LINEUM_DEVICE']='numpy'
+api=runpy.run_path('core_pinned.py')
+assert not api['ExecutionPolicy'].uses_pytorch()
+step=api['step_core']
+names=('psi','phi','kappa','mu')
+def initial(n,j):
+    y,x=np.indices((n,n),dtype=float)*(16/n)
+    p=.1+(.9-.1*j)*np.exp(-((x-6-j)**2+(y-8)**2)/20)
+    f=.3+.2*np.exp(-((x-4)**2+(y-7+j)**2)/18)
+    return dict(psi=(p*np.exp(1j*(x-y)/(9+j))).astype(np.complex128),
+                phi=f,kappa=np.ones_like(f),mu=np.zeros_like(f))
+def contrast(q):
+    return float(sum(np.mean((q-np.roll(q,1,axis=a))**2) for a in (0,1))/2)
+def run(n,j,on,constant=False):
+    base=api['CoreConfig'](disable_quantum_noise=True)
+    s=initial(n,j)
+    if constant: s['psi'].fill(0);s['phi'].fill(.25)
+    h=16/n; stride=n//16
+    c=replace(base,use_mu=on,dt=.5,phi_diffusion_scales_with_dt=True,
+              psi_diffusion=base.psi_diffusion/h**2,phi_diffusion=base.phi_diffusion/h**2,
+              drift_strength=base.drift_strength/h)
+    assert c.use_mode_coupling and c.stencil_type=='LAP4'
+    data={}; out=io.StringIO()
+    for i in range(129):
+        if i:
+            with contextlib.redirect_stdout(out):
+                s=step({k:s[k].copy() for k in names},c)
+            assert not s['telemetry']['is_nan']
+        assert all(np.isfinite(s[k]).all() for k in names)
+        assert not out.getvalue() and np.max(s['phi'])<c.phi_cap and np.max(s['mu'])<c.mu_cap
+        if i in (0,32,64,96,128):
+            q=s['phi'][::stride,::stride].copy()
+            data[str(i//2)]=(q,[float(np.max(np.abs(s[k]))) for k in ('psi','phi','mu')]+[contrast(s['phi'])])
+    return data
+def main():
+    old=json.load(open('ranges-results.json'))
+    rows=[]
+    for n in (16,32):
+        a=run(n,0,False,True)
+        assert all(np.array_equal(q,np.full((16,16),.25)) and d==[0.,.25,0.,0.] for q,d in a.values())
+    for item in old['rows']:
+        on=item['mu']; j=item['fixture']
+        coarse=run(16,j,on); fine=run(32,j,on)
+        assert all(np.array_equal(initial(16,j)[k],initial(32,j)[k][::2,::2]) for k in names)
+        assert coarse['64'][1]==item['half']['samples']['64']
+        times={}
+        for t,(a,ar) in coarse.items():
+            b,br=fine[t]
+            v,w=contrast(a),contrast(b)
+            times[t]=dict(coarse=ar,fine=br,common_contrast=[v,w],
+                          common_relative_rms=float(np.linalg.norm(b-a)/np.linalg.norm(a)))
+        v,w=times['64']['common_contrast']; start=times['0']['common_contrast'][0]
+        rows.append(dict(mu=on,fixture=j,times=times,
+          same_growth=(v>start and w>start),close_ratio=(.75<=w/v<=1.25)))
+    print(json.dumps(dict(old_readbacks=6,constant_controls=2,rows=rows)))
+if __name__=='__main__':main()
 ```
