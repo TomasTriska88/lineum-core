@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.14\
+**Version:** 0.1.15\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -622,3 +622,13 @@ This reproduces the selected outputs for one original finite trajectory, not its
 **Version:** 0.1.14. Replayed the remaining eleven original seeds (2026245001–2026245011) against their own checksum-verified archived rows, using the unchanged runner/runtime and the same eight preregistered checks and tolerance as the first seed in Checkpoint 12. New batch: **11/11 rows and 88/88 checks matched**; exit 0. Maximum absolute late-window mean defect count difference in this batch: **0**. Cumulative including the independent first execution: **12/12 rows and 96/96 checks**. Final counts spanned 8–22; all twelve passed the late-window transport rule and none passed the overall transport rule. These are selected archived outputs, not full bytewise state comparisons.
 
 This is a successful reproduction of the C0 formation-only baseline for this archive and build, not a replay of the other schedule/family cells and not evidence for a stable particle. It is not the missing RNB event time series. Before any zeta comparison, separately define observable return events and controls against the original spatial archive; if that archive does not support a time axis, do not treat its last snapshot as a sequence. No zeta comparison, P4 intervention, solver change, whitepaper or live operation occurred.
+
+## Checkpoint 14 — a different historical run has a verified sampled time axis (2026-12-19)
+
+**Version:** 0.1.15. The retained archive at Git commit `afe590c44fffa52569ed0b1e894070b4b84bbde7`, directory `output_wp/archive/spec6_false_s41_20260215_023130/`, does contain the complete locally readable LFS object `spec6_false_s41_frames_phi.npy`. Its Git LFS pointer blob is `4d2f4f356384862488b3b4438273cbb32cb1241d`; the local object matched the pointer's byte size 26,214,528 and SHA-256 `1e31456039c9d45676d8de4259c34c2f4704d3764c64721faf77f7132ee1a082`. The float32 data have shape (400,128,128) and all values are finite.
+
+**Independent time-axis check:** the companion center CSV contains contiguous steps 0–1999. Every one of the 400 NPY center values matched the logged center at steps 0,5,...,1995 exactly after rounding the CSV reference to float32. The checked current reader/exporter `lineum.py` has the same configurable stride with default 5. The final stored frame is not the final simulation state: the center differs from step 1999 by 7.81787109375, and the 49 positions sampled by the final CSV differ by up to 7.909807432739399. The manifest identifies run 6 / false / seed 41. Its recorded code fingerprint did not match `lineum.py` at either of the two tested revisions (`afe590c` and archive-ingest commit `712bef9`); time-index validation is based on the observed archive and companion log rather than inferred source identity.
+
+**Observer boundary:** a candidate fixed-site re-entry must follow an observed prior above-threshold visit and a later observed departure, and happens on the next observed crossing from at-or-below to above. A first visit, an initially high frame, persistent high occupancy, and an unfinished departure are not extra returns. Invalid values or gaps in the sampling indices disqualify that segment. Nine synthetic checks passed, including repeated excursions, initial occupancy, equality, invalid samples and skipped indices. This validates only the provisional bookkeeping. It cannot resolve excursions between the five-step samples, recover phase from an absolute-value export, identify a tracked object from a fixed pixel, or establish that a historical return score is valid. Before evaluating any site, freeze the field representation, probe set and report thresholds without viewing candidate gap values. The native source known for the older unpinned route modifies phi before its snapshot; historical driven runs cannot substitute for an uninjected test.
+
+**Scope:** recovered usable sampled time data for a distinct run, not the missing `spec7_true` return series, not the P2 replay, and not a test of the zeta hypothesis. No Lineum simulation or zeta comparison was run here.
