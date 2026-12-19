@@ -1,8 +1,8 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.7  
-**Evidence cutoff:** 2026-11-22  
+**Version:** 0.1.8\
+**Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
 **Prior HEAD:** `c03b9746f8b5867c35265ee79810433706eab3c7`  
@@ -469,3 +469,116 @@ Targeted read-only ClickUp reads in the authorized Lineum Dynamics workspace `90
 - **ClickUp mode:** read-only, no task write or status change in this checkpoint. **Whitepaper handoff:** none.
 
 **Integrity/continuity:** This receipt records a precise blocker and its tests so that the next workspace can resolve the actual source recovery rather than replaying the same unsupported zeta or toy-grid analogy.
+
+## Checkpoint 7 — archived return-point evidence and the comparison boundary (2026-12-19)
+
+- Status: active (observational link untested)
+- Version: 0.1.8
+- Evidence cutoff: 2026-12-19
+- Lineage: same active report, after Checkpoint 6; no change to the inherited P2/P4 gate.
+- Scope: whether Lineum's archived spatial measurements can support a finite comparison with already published zeta-zero ordinates. This record neither tests nor interprets a proof of the Riemann hypothesis. Confidence: high in the archive schema finding; insufficient for a Lineum–zeta association.
+
+### Question and evidence
+
+Owner scope: investigate only the relationship between the external zeta research and native Lineum evidence; keep repository and web maintenance out of this lane.
+
+The original draft reported Pearson r = 0.9842 and Euclidean distance 0.7254 for a `spec7_true` comparison against the first 49 known ordinates. The underlying comparison CSV and precise transformation were not recovered in the inspected sources. These two values are historical claims, not independently reproduced results.
+
+Source: [Tříska–Smeták draft, Feb 2026](https://github.com/TomasTriska88/lineum-core/blob/8c4ff12af79b218fce8938497f56f75c4567195e/whitepapers/3-ontology/hypotheses/03-ontology-hyp-zeta-resonance.md).
+The [later Lineum audit, May 2026](https://github.com/TomasTriska88/lineum-core/blob/712bef9de273948515e67c63869ff0d068262f55/whitepapers/3-ontology/hypotheses/03-ontology-hyp-zeta-resonance.md) reports negative findings for its tested formulations. Those are not a replay of the missing spatial-return comparison and do not establish or exclude a general link.
+
+The [four-page public note by Levent Alpöge](https://alpo.ge/remark.pdf) is a reference for the separate mathematical claim under discussion. For the Lineum comparison, the useful common object is a fixed list of already known zero ordinates, not the proof method, primality, prediction of new zeros, or a mechanism imported into Core.
+
+### Archived data check
+
+The file below is from a **different run**, `spec6_false_s41`, and is identical at the two checked Core revisions (main `8c4ff12`, develop `712bef9`). The [historical exporter](https://github.com/TomasTriska88/lineum-core/blob/793e0b09a5f500acdaae435546978f955dcfb363/lineum_no_artefacts.py#L1195-L1206) takes absolute field magnitudes from the **last** simulated state, samples coordinates at stride 20, and retains rows with field magnitude above 0.25. It does not record departure, reappearance, or elapsed time. The [archived CSV](https://github.com/TomasTriska88/lineum-core/blob/8c4ff12af79b218fce8938497f56f75c4567195e/output_wp/archive/spec6_false_s41_20260215_023130/spec6_false_s41_phi_grid_dejavu.csv) has 49 distinct points on a 7 by 7 spatial grid, all above the cutoff, and no time column. The matching row count is therefore not evidence of 49 recurrences.
+
+Coordinates are integer lattice positions and `phi` is the exported field magnitude in simulation units. No measured observation of the physical universe is inferred. A stationary structure and a structure that disappears and reappears can have the same final frame. The archive is adequate to check the export format, but cannot distinguish these histories.
+
+### Portable input and check
+
+Run this block with Python 3 (standard library only). It includes all values needed for the archive verdict. Expected output is the JSON shown below.
+
+```python
+import csv
+import io
+import json
+
+raw = """y,x,phi
+0,0,4443.679228982491
+0,20,4457.578374517192
+0,40,4421.5118184629855
+0,60,4431.833202131976
+0,80,4449.317197206206
+0,100,4377.752092588989
+0,120,4414.587094679007
+20,0,4444.4066312894465
+20,20,4414.813008245482
+20,40,4411.351102605196
+20,60,4461.228232457295
+20,80,4466.989872117189
+20,100,4421.311131402771
+20,120,4419.273664938885
+40,0,4447.808028762896
+40,20,4456.110883413298
+40,40,4417.539896957662
+40,60,4427.706663651798
+40,80,4464.390384412779
+40,100,4437.521637260515
+40,120,4451.188257456656
+60,0,4430.8637705867395
+60,20,4419.82505041658
+60,40,4407.44000418612
+60,60,4425.53414116175
+60,80,4474.344494256571
+60,100,4469.400652964025
+60,120,4457.275618774757
+80,0,4419.723502172169
+80,20,4440.127668990423
+80,40,4461.399401589771
+80,60,4434.290140180611
+80,80,4433.3291987349085
+80,100,4423.469637609081
+80,120,4443.670408962303
+100,0,4450.1663872349745
+100,20,4458.918767045305
+100,40,4443.831656297989
+100,60,4446.182656587299
+100,80,4451.29527468788
+100,100,4440.294616890905
+100,120,4458.26204007693
+120,0,4475.708316019392
+120,20,4450.220997836793
+120,40,4446.428218693416
+120,60,4419.791163989013
+120,80,4443.633974974793
+120,100,4400.178929106454
+120,120,4439.454748352997"""
+parsed = csv.DictReader(io.StringIO(raw))
+assert parsed.fieldnames == ["y", "x", "phi"]
+rows = [(int(r["y"]), int(r["x"]), float(r["phi"])) for r in parsed]
+positions = {(y, x) for y, x, _ in rows}
+axis = tuple(range(0, 121, 20))
+assert positions == {(y, x) for y in axis for x in axis}
+assert len(rows) == len(positions) == 49
+assert all(v > 0.25 for _, _, v in rows)
+never_left = (True, True, True)
+left_and_returned = (True, False, True)
+assert never_left[-1] == left_and_returned[-1]
+assert never_left != left_and_returned
+print(json.dumps({
+    "archive_rows": len(rows),
+    "grid_shape": [len(axis), len(axis)],
+    "above_cutoff": sum(v > 0.25 for _, _, v in rows),
+    "has_event_time": False,
+    "recurrence_identifiable_from_archive": False
+}, sort_keys=True))
+```
+
+```json
+{"above_cutoff": 49, "archive_rows": 49, "grid_shape": [7, 7], "has_event_time": false, "recurrence_identifiable_from_archive": false}
+```
+
+### Next gate, without changing Core
+
+The previously declared upstream P2/P4 entry gate is still in force and was **not reverified in this checkpoint**. The acquisition of a byte-faithful checkout enables read-only recovery of the retained package; it does not establish that the package is complete. Recover and verify the prerequisite evidence before authorizing any new solver run or scored zeta comparison. When the relevant prerequisite permits a new experiment, first demonstrate that a time-resolved observer classifies disappearance followed by reappearance differently from continuous occupancy, a new arrival, and a passing structure. Freeze the observer, the spatial and temporal tolerances, and matching criteria before running a simulation. Log observations and exclusions over time. Only after these controls pass, choose a fixed observable and compare against fixed published reference data and matched controls, with a retained holdout. A failed observer stops the comparison; agreement with a finite reference would be an empirical result, not a proof or a physical interpretation. This checkpoint makes no change to simulation equations, public whitepapers, or releases.
