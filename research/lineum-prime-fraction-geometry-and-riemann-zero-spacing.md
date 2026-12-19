@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.38\
+**Version:** 0.1.39\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1356,3 +1356,80 @@ The exact preregistered executable and source pin from `e9ea085b25e9367ccc7bfff4
 **Interpretation.** The 32-node stock reference was preserved at every checked step, and the 64-node experimental mask really acted at the intended runtime boundary substep: the inside stayed unchanged there, the strip was damped exactly as specified on this fixture, and the declared wall remained zero through each completed update. The original 64-node code did not put the wall at that same position. Disabling the mask and selecting diffusion preserved stock output. This closes the isolated mask integration check, not solver convergence, reflection characterization, or a detection of a rhythm.
 
 **Next gate:** freeze and run a separately scoped physical-control calibration (known free-wave response and a matched nonoscillating diffusion response), with observables in model units and explicit no-go thresholds, before looking at coupled response spectra. Check attenuation/reflection behavior for a propagating packet and comparability under spatial/time refinement; the present eight-step nonzero fixture verifies operation placement, not modal stability. Explanatory visuals should show what is actually measured and distinguish schematic controls from observed response. No arithmetic comparator or zero-spacing run in this checkpoint.
+
+## Checkpoint 39 — preregistration: known phase rotation and nonoscillating diffusion controls (2026-12-19)
+
+**Question.** Does the real native solver and observation distinguish an analytically prescribed phase rotation from decay without phase rotation? Calibrate the readout in a homogeneous periodic control independently of any resonance hypothesis. Here the absorbing wall is deliberately OFF, both fields have no active nonperiodic coupling terms, and this does not repeat the validated wall integration. It does not characterize reflections in the coupled finite box; that remains a separate next gate.
+
+**Frozen design.** CPU PyTorch, exact Core math blob `bb877021810691223a0eb960a45493a2e351112a`, Python 3.12.16 / NumPy 2.3.5 / torch 2.9.1+cpu, deterministic single thread. Unit side carrier, two grid sizes (32, 64), two times per step (1/8, 1/16), two known spatial input modes (one and two cycles along one axis), two backend paths (wave and diffusion), same duration 2 model time units. Fixed coefficient D=.01 in model units with cell-space rescaling. Initial amplitude .1, no noise, no active drift/phi reaction/mu, no filter, no wall. This is a linear calibration control of a known operator, not inference of new frequencies.
+
+**Exact predictions and thresholds.** For mode k at n cells, LAP4 eigenvalue lambda=-4 sin²(pi k/n). The wave multiplier per step is exp(i D n² lambda dt), so signed phase at time t is D n² lambda t and amplitude stays 1 relative to input. The stock diffusion multiplier is 1+dt(D n² lambda-.005), positive in all cases: its phase stays zero and its amplitude rises to the power of the completed step count. Compare the entire complex field and complex modal projection to the discrete predictions; thresholds, continuous-limit consistency, no-alias gates and machine guards are frozen in the exact harness. The expected finer-grid improvement is a discretization check, not a law discovery. Stop if checks fail; do not retune. Run twice, require byte-identical complete JSON, and keep two signed phase/amplitude traces (same settings) for an explanatory figure labeled as calibration. No scientific execution at registration; pinned source and syntax checked.
+
+Harness SHA-256 `637fdb9f78a51afd7772442106a87131123815e538ff603ab4aed091cf42f6f9` including final newline. Its only argument is the exact stock math file. No repo code or production changes.
+
+```python
+import hashlib, json, os, sys, types
+from pathlib import Path
+import numpy as np
+import torch
+
+os.environ["LINEUM_DEVICE"] = "torch-cpu"
+torch.set_num_threads(1)
+torch.use_deterministic_algorithms(True)
+assert sys.version.split()[0]=="3.12.16" and np.__version__=="2.3.5" and torch.__version__=="2.9.1+cpu"
+data=Path(sys.argv[1]).read_bytes()
+blob=hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+assert blob=="bb877021810691223a0eb960a45493a2e351112a"
+m=types.ModuleType("lineum_calibration_core")
+sys.modules[m.__name__]=m
+exec(compile(data,m.__name__,"exec"),m.__dict__)
+assert m.ExecutionPolicy.uses_pytorch() and str(m.ExecutionPolicy.get_device())=="cpu"
+D=.01
+T=2
+rows=[]
+series={}
+for n in (32,64):
+    x=np.arange(n)/n
+    for dt in (1/8,1/16):
+        for k in (1,2):
+            basis=np.broadcast_to(np.exp(2j*np.pi*k*x)[None,:],(n,n)).copy()
+            init=.1*basis
+            lam=-4*np.sin(np.pi*k/n)**2
+            omega=D*n**2*lam
+            for mode in ("wave_baseline","diffusion"):
+                cfg=m.CoreConfig(dt=dt,psi_diffusion=D*n**2,drift_strength=0.,reaction_strength=0.,
+                    use_mode_coupling=False,use_mu=False,disable_quantum_noise=True,
+                    disable_pml=True,wave_lpf_enabled=False,physics_mode_psi=mode,stencil_type="LAP4")
+                z=np.zeros((n,n))
+                s=dict(psi=init.copy(),phi=z.copy(),kappa=np.ones((n,n)),mu=z.copy())
+                phase=0.
+                prev=1.+0j
+                max_field_error=0.
+                max_phase_step=0.
+                guards=False
+                trace=[[0.,0.,1.]]
+                for step in range(1,int(T/dt)+1):
+                    s=m.step_core(s,cfg)
+                    amp=np.vdot(basis,s["psi"])/(.1*n*n)
+                    angle=float(np.angle(amp*np.conj(prev)))
+                    phase+=angle
+                    prev=amp
+                    t=step*dt
+                    observed_expected=np.exp(1j*omega*t) if mode=="wave_baseline" else (1+dt*(omega-.005))**step
+                    max_field_error=max(max_field_error,float(np.max(np.abs(s["psi"]-init*observed_expected))))
+                    max_phase_step=max(max_phase_step,abs(angle))
+                    tele=s["telemetry"]
+                    guards=bool(guards or tele["is_nan"] or tele["cap_triggers"] or tele["fold_triggers"] or not np.isfinite(s["psi"]).all() or np.any(s["phi"]!=0))
+                    trace.append([t,phase,float(abs(amp))])
+                expect_phase=omega*T if mode=="wave_baseline" else 0.
+                expect_amp=1. if mode=="wave_baseline" else (1+dt*(omega-.005))**int(T/dt)
+                passed=bool(not guards and max_field_error<1e-10 and abs(phase-expect_phase)<1e-10 and abs(abs(amp)-expect_amp)<1e-10 and max_phase_step<np.pi/2 and abs(amp)>0.01)
+                rows.append(dict(n=n,dt=dt,k=k,mode=mode,measured_phase=phase,expect_phase=float(expect_phase),measured_amp=float(abs(amp)),expect_amp=float(expect_amp),max_field_error=max_field_error,pass_case=passed))
+                if n==64 and dt==1/16 and k==2:
+                    series[mode]={"points":trace,"omega":float(omega)}
+cont=[dict(n=n,k=k,error=float(abs((-4*D*n**2*np.sin(np.pi*k/n)**2)/(-D*(2*np.pi*k)**2)-1))) for n in (32,64) for k in (1,2)]
+refine=all(cont[k+2]["error"]<cont[k]["error"]<.02 for k in range(2))
+passed=len(rows)==16 and all(r["pass_case"] for r in rows) and refine
+print(json.dumps(dict(pass_all=passed,better_with_refinement=bool(refine),continuous_phase_rate_errors=cont,rows=rows,series=series,blob=blob,env=dict(python=sys.version.split()[0],numpy=np.__version__,torch=torch.__version__)),sort_keys=True,allow_nan=False))
+raise SystemExit(0 if passed else 1)
+```
