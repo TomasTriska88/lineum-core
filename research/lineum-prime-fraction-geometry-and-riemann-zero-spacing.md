@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.35\
+**Version:** 0.1.36\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -1186,3 +1186,46 @@ Exact receipt (single JSON line plus LF), SHA-256 `bb30716b02de3a4a94bae20059cbf
   return {checks,stockMismatch,matchedMismatch,fixedCellsMismatch,movingWallMismatch,coarse,fine,dt:DT,rate:RATE,factor:f};
 })()
 ```
+
+## Checkpoint 36 — isolated boundary geometry unit check: PASS (2026-12-19)
+
+Exact JS from checkpoint 35 at `2614fa0329543493f6bc60222a7bbaddf8ab7315` ran twice in hosted V8. Both serialized receipts were identical; all nine checks passed. The geometry mask exactly matched the coarse reference and preserved every shared sample (1,024/1,024) across refinement. The two deliberately wrong alternatives were detected: fixed six cells on the fine mesh disagreed at 276 shared samples, and moving the wall to its last sampled node disagreed at 61. Counts distinguish hard wall, exterior, absorbing interior, and unchanged interior. The damping factor itself is analytically prescribed, not fitted.
+
+```json
+{
+  "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "stockMismatch": 0,
+  "matchedMismatch": 0,
+  "fixedCellsMismatch": 276,
+  "movingWallMismatch": 61,
+  "coarse": {
+    "zero": 124,
+    "damped": 500,
+    "clear": 400,
+    "outside": 0,
+    "wall": 124
+  },
+  "fine": {
+    "zero": 375,
+    "damped": 2200,
+    "clear": 1521,
+    "outside": 127,
+    "wall": 248
+  },
+  "dt": 0.125,
+  "rate": 20,
+  "factor": 0.0820849986238988
+}
+```
+
+**What this resolves:** the geometry implementation has a viable, independently checkable matched-mask construction without a production Core change. **What it does not resolve:** no wave was propagated and there is no measured frequency, reflection limit, convergence claim, or cross-model inference. This unit check does not exercise injection into the actual solver, the periodic carrier seam, or coupled gradients. Next, in a separate pinned test, verify that an isolated experimental solver copy actually applies this profile at the intended substep and preserves its declared boundary at every time step; validate against the stock 32-grid wave update and analytic free-wave/diffusion controls before any decision-relevant spectroscopy. Do not treat equality of mask samples as equality of the full simulation. No Lineum Core, public whitepapers, or deployments changed.
