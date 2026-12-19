@@ -1,7 +1,7 @@
 # Prime-fraction geometry, wave descriptions, and Riemann-zero spacings in Lineum
 
 **Status:** active (preregistered, not validated)  
-**Version:** 0.1.10\
+**Version:** 0.1.11\
 **Evidence cutoff:** 2026-12-19\
 **Programme membership:** standalone; no inherited root programme is asserted  
 **Repository / branch at registration:** `TomasTriska88/lineum-core` / `develop`  
@@ -598,3 +598,9 @@ At public Core commit `8e14be5a5c92d0d8b4afce1fb3946a83cbbb1255`, a tracked-tree
 **Version:** 0.1.10. CPython 3.11.15 and NumPy 1.26.4 were imported together on Windows x86-64 in an isolated workspace. The official PyPI wheel was checked against its published SHA-256 before extraction. A small independent arithmetic smoke test passed; no system package or live service was changed. SciPy and the full historical solver stack were not checked in this step.
 
 This establishes that the minimal pair can run, not that it reproduces the retained run. Before any historical trajectory replay, lock the exact archived runner, configuration and saved reference. Verify the original fixed simulation inputs against the retained baseline with no changes to architecture, parameters or reference selection after inspecting the output. Record an explicit match, mismatch, or unavailable reference. A mismatch or missing reference blocks treating a later trajectory as a replay. Do not start a zero-spacing comparison from the final-frame export or mark P4 as validated on this evidence.
+
+## Checkpoint 10 — archived simulation-input stream reproduced (2026-12-19)
+
+**Version:** 0.1.11. The frozen control in the P2 retained-package recovery report was run in isolation: CPython 3.11.15, NumPy 1.26.4, Windows AMD64, little-endian; the extracted package bytes matched the verified official wheel. Both methods used the same archived simulation seed, step count, shapes and draw order. A streaming digest and a separate freshly initialized buffered replay each processed 9,830,400 bytes and independently returned the archived digest `e86d4ff0c713c8d0508e77307c1d9fbaa38b6a32c7c8c6d4b4df7a8576b17a9a`. Scope is the input stream only.
+
+This closes the exact input-stream control for this build; prior mismatches in other environments remain valid observations and the difference is not isolated to one cause. No P2 field trajectory, P4 intervention, zero-spacing comparison, or live service was run. Next, before replay, materialize the fully pinned original runner in the isolated environment, verify its bytes, add and verify the specified SciPy package locally, and freeze which original output rows and observer invariants will be compared. The original missing RNB time series remains missing.
